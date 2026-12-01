@@ -6,6 +6,7 @@
 <title>BHUMIWANU | Digital Land Information System</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
@@ -61,6 +62,8 @@ button {
     margin: auto;
 }
 
+/* NAVIGATION */
+
 .navbar {
     background: var(--dark);
     color: white;
@@ -94,16 +97,21 @@ button {
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
     list-style: none;
 }
 
 .nav-menu a {
     font-size: 12px;
     font-weight: 600;
+    transition: color .2s ease;
 }
 
 .nav-menu a:hover {
+    color: var(--gold);
+}
+
+.nav-smart {
     color: var(--gold);
 }
 
@@ -118,6 +126,11 @@ button {
     color: var(--dark);
     padding: 10px 20px;
     border-radius: 6px;
+}
+
+.nav-menu .nav-login:hover {
+    color: var(--dark);
+    background: #E6D7BC;
 }
 
 #userName {
@@ -145,6 +158,8 @@ button {
     border: 0;
     font-size: 24px;
 }
+
+/* HERO */
 
 .hero {
     background: var(--primary);
@@ -211,6 +226,11 @@ button {
     border-radius: 7px;
     font-size: 12px;
     font-weight: 700;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
 }
 
 .btn-gold {
@@ -218,14 +238,26 @@ button {
     color: var(--dark);
 }
 
+.btn-gold:hover {
+    background: #E6D7BC;
+}
+
 .btn-outline {
     border: 1px solid var(--gold);
     color: var(--gold);
 }
 
+.btn-outline:hover {
+    background: #ffffff10;
+}
+
 .btn-green {
     background: var(--primary);
     color: white;
+}
+
+.btn-green:hover {
+    background: #164C36;
 }
 
 .hero-panel {
@@ -269,6 +301,8 @@ button {
     font-size: 15px;
 }
 
+/* SECTION */
+
 section {
     padding: 65px 0;
 }
@@ -296,6 +330,8 @@ section {
     font-size: 13px;
     max-width: 780px;
 }
+
+/* DASHBOARD */
 
 .stats-grid {
     display: grid;
@@ -442,6 +478,8 @@ section {
     flex-shrink: 0;
 }
 
+/* LAND CHARACTERISTICS */
+
 .land-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -542,6 +580,8 @@ section {
     font-size: 18px;
     color: #8C7959;
 }
+
+/* SPATIAL STATISTICS */
 
 .chart-container {
     position: relative;
@@ -646,15 +686,35 @@ section {
     border-radius: 0 6px 6px 0;
 }
 
-.services-grid,
+/* SPATIAL SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
 .management-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
 
-.service-card i,
-.management-card i {
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #092E2010;
+}
+
+.service-card > i,
+.management-card > i {
     color: var(--primary);
     font-size: 27px;
     margin-bottom: 15px;
@@ -664,6 +724,7 @@ section {
 .management-card h3 {
     color: var(--primary);
     margin-bottom: 8px;
+    font-size: 18px;
 }
 
 .service-card p,
@@ -672,6 +733,51 @@ section {
     font-size: 13px;
     margin-bottom: 18px;
 }
+
+.service-card .btn {
+    margin-top: auto;
+}
+
+.service-card.smart-service {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.smart-service > i,
+.smart-service h3 {
+    color: var(--gold);
+}
+
+.smart-service p {
+    color: #D1DED5;
+}
+
+.service-caption {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.smart-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.smart-features span {
+    padding: 4px 9px;
+    border: 1px solid #ffffff30;
+    border-radius: 5px;
+    font-size: 10px;
+    color: #D1DED5;
+}
+
+/* DATA CATALOG */
 
 .layer-grid {
     display: grid;
@@ -710,6 +816,8 @@ section {
     color: var(--primary);
 }
 
+/* ABOUT */
+
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -729,6 +837,10 @@ section {
     border-bottom: 1px solid var(--border);
 }
 
+.role-card:last-child {
+    border-bottom: 0;
+}
+
 .role-card i {
     color: var(--primary);
     padding-top: 5px;
@@ -737,6 +849,8 @@ section {
 .role-card h4 {
     font-size: 13px;
 }
+
+/* ACCOUNT */
 
 .account-section {
     background: var(--primary);
@@ -759,6 +873,8 @@ section {
     color: #D1DED5;
     font-size: 13px;
 }
+
+/* FOOTER */
 
 footer {
     background: var(--dark);
@@ -789,12 +905,18 @@ footer {
     list-style: none;
 }
 
+.footer-grid a:hover {
+    color: var(--gold);
+}
+
 .footer-bottom {
     border-top: 1px solid #ffffff20;
     padding-top: 20px;
     font-size: 11px;
     text-align: center;
 }
+
+/* RESPONSIVE */
 
 @media(max-width: 1350px) {
     .menu-toggle {
@@ -829,6 +951,14 @@ footer {
     .dashboard-grid,
     .spatial-grid {
         grid-template-columns: 1fr;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .smart-service {
+        grid-column: 1 / -1;
     }
 }
 
@@ -898,6 +1028,30 @@ footer {
     .stat-card h3 {
         font-size: 25px;
     }
+
+    .hero .button-group .btn {
+        width: 100%;
+    }
+
+    .znt-summary strong {
+        font-size: 15px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn,
+    .service-card {
+        transition: none;
+    }
+
+    .btn:hover,
+    .service-card:hover {
+        transform: none;
+    }
 }
 </style>
 </head>
@@ -919,31 +1073,60 @@ footer {
         <button class="menu-toggle"
                 id="menuToggle"
                 aria-label="Buka navigasi"
+                aria-controls="navMenu"
                 aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
         </button>
 
         <ul class="nav-menu" id="navMenu">
+
             <li><a href="#beranda">Beranda</a></li>
-            <li><a href="#dashboard">Profil &amp; Statistik</a></li>
-            <li><a href="./peta.html">Ruang Peta</a></li>
-            <li><a href="./olah_spasial.html">Olah Spasial</a></li>
-            <li><a href="#data-spasial">Katalog Data</a></li>
-            <li><a href="#tentang">Tentang</a></li>
+
+            <li>
+                <a href="#dashboard">
+                    Profil &amp; Statistik
+                </a>
+            </li>
+
+            <li>
+                <a href="./peta.html">Ruang Peta</a>
+            </li>
+
+            <li>
+                <a href="./olah_spasial.html">Olah Spasial</a>
+            </li>
+
+            <li>
+                <a href="./smart_land.html" class="nav-smart">
+                    Smart Land Finder
+                </a>
+            </li>
+
+            <li>
+                <a href="#data-spasial">Katalog Data</a>
+            </li>
+
+            <li>
+                <a href="#tentang">Tentang</a>
+            </li>
 
             <li id="adminLink" hidden>
                 <a href="./admin.html">Kelola Data</a>
             </li>
 
             <li id="superAdminLink" hidden>
-                <a href="./super_admin.html">Kelola Pengguna</a>
+                <a href="./super_admin.html">
+                    Kelola Pengguna
+                </a>
             </li>
 
             <li class="auth-menu">
+
                 <a href="./login.html"
                    class="nav-login"
                    id="loginLink">
-                    <i class="fa-solid fa-user"></i> Masuk
+                    <i class="fa-solid fa-user"></i>
+                    Masuk
                 </a>
 
                 <div>
@@ -951,7 +1134,10 @@ footer {
                     <div id="userRole" hidden></div>
                 </div>
 
-                <button id="logoutButton" hidden>Keluar</button>
+                <button id="logoutButton" hidden>
+                    Keluar
+                </button>
+
             </li>
         </ul>
     </div>
@@ -961,38 +1147,50 @@ footer {
 
 <section class="hero" id="beranda">
     <div class="container hero-grid">
+
         <div>
             <div class="eyebrow">
                 Sistem Informasi Pertanahan Digital
             </div>
 
             <h1>BHUMIWANU</h1>
+
             <div class="gold-line"></div>
 
-            <h2>Digital Land Information System of Wanurejo</h2>
+            <h2>
+                Digital Land Information System of Wanurejo
+            </h2>
 
             <p class="hero-description">
                 Platform informasi pertanahan berbasis WebGIS
                 untuk mendukung akses informasi bidang tanah,
-                zona nilai tanah, rencana pola ruang, dan
-                pengelolaan data spasial Desa Wanurejo
-                secara terintegrasi.
+                zona nilai tanah, rencana pola ruang,
+                pengolahan data spasial, serta rekomendasi
+                bidang tanah di Desa Wanurejo secara terintegrasi.
             </p>
 
             <div class="button-group">
+
                 <a href="./peta.html" class="btn btn-gold">
                     <i class="fa-solid fa-map-location-dot"></i>
                     Jelajahi Peta
+                </a>
+
+                <a href="./smart_land.html" class="btn btn-outline">
+                    <i class="fa-solid fa-magnifying-glass-location"></i>
+                    Cari Bidang Tanah
                 </a>
 
                 <a href="#dashboard" class="btn btn-outline">
                     <i class="fa-solid fa-chart-column"></i>
                     Lihat Dashboard
                 </a>
+
             </div>
         </div>
 
         <div class="hero-panel">
+
             <h3>Wilayah Cakupan Sistem</h3>
 
             <div class="hero-info">
@@ -1026,6 +1224,7 @@ footer {
                     <strong>Jawa Tengah</strong>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -1036,13 +1235,19 @@ footer {
     <div class="container">
 
         <div class="section-heading">
-            <div class="section-label">Land Information Dashboard</div>
+
+            <div class="section-label">
+                Land Information Dashboard
+            </div>
+
             <h2>Profil &amp; Statistik Pertanahan</h2>
+
             <p>
                 Ringkasan karakteristik bidang tanah,
                 kualitas data, zona nilai tanah, dan
                 rencana pola ruang Desa Wanurejo.
             </p>
+
         </div>
 
         <div class="stats-grid">
@@ -1090,14 +1295,19 @@ footer {
             <!-- KELENGKAPAN DATA -->
 
             <article class="panel">
+
                 <div class="panel-label">Data Quality</div>
+
                 <h3>Kelengkapan Data</h3>
+
                 <p class="panel-description">
                     Kualitas atribut bidang tanah
                 </p>
 
                 <div class="quality-layout">
+
                     <div class="donut-container">
+
                         <canvas id="qualityChart"
                                 aria-label="Diagram kelengkapan data"
                                 role="img"></canvas>
@@ -1106,6 +1316,7 @@ footer {
                             <strong id="qualityPercent">—%</strong>
                             <small>Lengkap</small>
                         </div>
+
                     </div>
 
                     <div class="quality-details">
@@ -1128,18 +1339,24 @@ footer {
                             Total
                             <strong id="qualityTotal">—</strong>
                         </div>
+
                     </div>
                 </div>
 
                 <div class="panel-footer">
                     Berdasarkan atribut status_data.
                 </div>
+
             </article>
 
             <!-- JENIS TANAH -->
 
             <article class="panel">
-                <div class="panel-label">Land Characteristics</div>
+
+                <div class="panel-label">
+                    Land Characteristics
+                </div>
+
                 <h3>Distribusi Jenis Tanah</h3>
 
                 <p class="panel-description">
@@ -1159,6 +1376,7 @@ footer {
                     Total bidang:
                     <strong id="landTotal">—</strong>
                 </div>
+
             </article>
 
         </div>
@@ -1168,6 +1386,7 @@ footer {
             <!-- ZONA NILAI TANAH -->
 
             <article class="panel">
+
                 <div class="panel-label" style="color:#802638">
                     Land Value Distribution
                 </div>
@@ -1179,6 +1398,7 @@ footer {
                 </p>
 
                 <div class="znt-summary">
+
                     <div>
                         <small>Rentang terendah</small>
                         <strong>Rp100.000</strong>
@@ -1188,6 +1408,7 @@ footer {
                         <small>Rentang tertinggi</small>
                         <strong>Rp5.000.000</strong>
                     </div>
+
                 </div>
 
                 <div class="chart-container">
@@ -1212,12 +1433,16 @@ footer {
                 <div class="panel-footer" id="zntFooter">
                     Memuat distribusi ZNT...
                 </div>
+
             </article>
 
             <!-- RENCANA POLA RUANG -->
 
             <article class="panel">
-                <div class="panel-label">Spatial Planning Overview</div>
+
+                <div class="panel-label">
+                    Spatial Planning Overview
+                </div>
 
                 <h3>Distribusi Rencana Pola Ruang</h3>
 
@@ -1233,60 +1458,120 @@ footer {
                     Acuan simbolisasi: Permen ATR/BPN
                     Nomor 14 Tahun 2021.
                 </div>
+
             </article>
 
         </div>
 
-        <div class="data-note" id="dashboardStatus"
-             role="status" aria-live="polite">
+        <div class="data-note"
+             id="dashboardStatus"
+             role="status"
+             aria-live="polite">
             Sedang memuat dataset spasial...
         </div>
 
     </div>
 </section>
 
-<!-- LAYANAN -->
+<!-- LAYANAN INFORMASI SPASIAL -->
 
-<section style="background:#FFFFFF">
+<section id="layanan" style="background:#FFFFFF">
     <div class="container">
 
         <div class="section-heading">
-            <div class="section-label">Spatial Services</div>
+
+            <div class="section-label">
+                Spatial Services
+            </div>
+
             <h2>Layanan Informasi Spasial</h2>
+
             <p>
-                Eksplorasi dan pengolahan informasi pertanahan
-                dalam satu sistem.
+                Eksplorasi, pengolahan, dan pencarian
+                informasi pertanahan berbasis spasial
+                dalam satu sistem terintegrasi.
             </p>
+
         </div>
 
         <div class="services-grid">
 
+            <!-- RUANG PETA -->
+
             <article class="service-card">
+
                 <i class="fa-solid fa-map-location-dot"></i>
+
                 <h3>Ruang Peta</h3>
+
                 <p>
                     Eksplorasi bidang tanah, batas administrasi,
                     zona nilai tanah, jaringan jalan, sungai,
-                    dan rencana pola ruang.
+                    dan rencana pola ruang melalui peta interaktif.
                 </p>
+
                 <a href="./peta.html" class="btn btn-green">
                     Buka Ruang Peta
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
+
             </article>
 
+            <!-- OLAH SPASIAL -->
+
             <article class="service-card">
+
                 <i class="fa-solid fa-draw-polygon"></i>
+
                 <h3>Olah Data Spasial</h3>
+
                 <p>
-                    Ruang kerja pengolahan dan digitasi
+                    Ruang kerja pengolahan, digitasi,
+                    identifikasi, pengukuran, dan ekspor
                     data spasial berbasis peta digital.
                 </p>
+
                 <a href="./olah_spasial.html" class="btn btn-green">
                     Buka Olah Spasial
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
+
+            </article>
+
+            <!-- SMART LAND FINDER -->
+
+            <article class="service-card smart-service">
+
+                <i class="fa-solid fa-magnifying-glass-location"></i>
+
+                <div class="service-caption">
+                    Spatial Decision Support System
+                </div>
+
+                <h3>Smart Land Finder</h3>
+
+                <p>
+                    Temukan rekomendasi bidang tanah sesuai
+                    kebutuhan berdasarkan luas tanah,
+                    karakteristik bidang, nilai tanah,
+                    aksesibilitas, dan peruntukan ruang.
+                </p>
+
+                <div class="smart-features">
+                    <span>Pencarian Cepat</span>
+                    <span>Filter Opsional</span>
+                    <span>Rekomendasi Spasial</span>
+                </div>
+
+                <a href="./smart_land.html" class="btn btn-gold">
+                    Cari Bidang Tanah
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
             </article>
 
         </div>
+
     </div>
 </section>
 
@@ -1296,12 +1581,18 @@ footer {
     <div class="container">
 
         <div class="section-heading">
-            <div class="section-label">Spatial Data Catalog</div>
+
+            <div class="section-label">
+                Spatial Data Catalog
+            </div>
+
             <h2>Katalog Data Spasial</h2>
+
             <p>
                 Inventarisasi dataset yang terintegrasi
                 dalam sistem BHUMIWANU.
             </p>
+
         </div>
 
         <div class="layer-grid" id="layerCatalog"></div>
@@ -1318,12 +1609,18 @@ footer {
     <div class="container">
 
         <div class="section-heading">
-            <div class="section-label">Management Workspace</div>
+
+            <div class="section-label">
+                Management Workspace
+            </div>
+
             <h2>Pengelolaan Sistem</h2>
+
             <p>
                 Layanan pengelolaan berdasarkan
                 hak akses pengguna.
             </p>
+
         </div>
 
         <div class="management-grid">
@@ -1331,29 +1628,39 @@ footer {
             <article class="management-card"
                      data-roles="admin,super_admin"
                      hidden>
+
                 <i class="fa-solid fa-database"></i>
+
                 <h3>Kelola Data</h3>
+
                 <p>
                     Pengelolaan informasi dan catatan
                     internal data pertanahan.
                 </p>
+
                 <a href="./admin.html" class="btn btn-green">
                     Buka Halaman Admin
                 </a>
+
             </article>
 
             <article class="management-card"
                      data-roles="super_admin"
                      hidden>
+
                 <i class="fa-solid fa-users-gear"></i>
+
                 <h3>Kelola Pengguna</h3>
+
                 <p>
                     Pengaturan peran dan status
                     akun pengguna BHUMIWANU.
                 </p>
+
                 <a href="./super_admin.html" class="btn btn-green">
                     Buka Super Admin
                 </a>
+
             </article>
 
         </div>
@@ -1366,13 +1673,19 @@ footer {
     <div class="container">
 
         <div class="section-heading">
-            <div class="section-label">About The System</div>
+
+            <div class="section-label">
+                About The System
+            </div>
+
             <h2>Tentang BHUMIWANU</h2>
+
         </div>
 
         <div class="about-grid">
 
             <article class="panel">
+
                 <h3>Informasi Pertanahan Terintegrasi</h3>
 
                 <p>
@@ -1380,19 +1693,31 @@ footer {
                     sistem informasi pertanahan digital
                     berbasis WebGIS yang dikembangkan untuk
                     mendukung inventarisasi, visualisasi,
-                    dan akses informasi spasial
+                    pengolahan, dan akses informasi spasial
                     Desa Wanurejo, Kecamatan Borobudur,
                     Kabupaten Magelang.
                 </p>
 
+                <p style="margin-top:12px">
+                    Sistem dilengkapi Smart Land Finder
+                    sebagai perangkat pendukung pengambilan
+                    keputusan spasial untuk mengidentifikasi
+                    bidang tanah berdasarkan kriteria
+                    kebutuhan pengguna.
+                </p>
+
                 <div class="data-note">
-                    Informasi dalam sistem bersifat akademik
-                    dan indikatif, bukan pengganti dokumen
-                    pertanahan atau tata ruang resmi.
+                    Informasi dan rekomendasi dalam sistem
+                    bersifat akademik dan indikatif, bukan
+                    pengganti dokumen pertanahan, informasi
+                    ketersediaan tanah, atau ketentuan tata
+                    ruang resmi.
                 </div>
+
             </article>
 
             <article class="panel">
+
                 <h3>Hak Akses Pengguna</h3>
 
                 <div class="role-card">
@@ -1401,7 +1726,8 @@ footer {
                         <h4>Super Admin</h4>
                         <p>
                             Pengelolaan pengguna, peran,
-                            dan administrasi sistem.
+                            administrasi sistem, dan
+                            akses impor data spasial.
                         </p>
                     </div>
                 </div>
@@ -1411,7 +1737,8 @@ footer {
                     <div>
                         <h4>Admin</h4>
                         <p>
-                            Pengelolaan data dan informasi internal.
+                            Pengelolaan data, informasi
+                            internal, dan impor data spasial.
                         </p>
                     </div>
                 </div>
@@ -1421,13 +1748,29 @@ footer {
                     <div>
                         <h4>User</h4>
                         <p>
-                            Eksplorasi informasi pertanahan publik.
+                            Eksplorasi informasi pertanahan,
+                            digitasi, dan pencarian
+                            rekomendasi bidang tanah.
                         </p>
                     </div>
                 </div>
+
+                <div class="role-card">
+                    <i class="fa-solid fa-globe"></i>
+                    <div>
+                        <h4>Pengunjung Publik</h4>
+                        <p>
+                            Akses dashboard, Ruang Peta,
+                            digitasi lokal, dan Smart Land Finder
+                            tanpa harus masuk ke akun.
+                        </p>
+                    </div>
+                </div>
+
             </article>
 
         </div>
+
     </div>
 </section>
 
@@ -1437,15 +1780,19 @@ footer {
     <div class="container">
 
         <div class="account-card" id="guestSection">
+
             <div>
                 <h2>Terhubung dengan BHUMIWANU</h2>
+
                 <p>
                     Buat akun untuk mengakses layanan pengguna.
-                    Informasi publik tetap dapat dijelajahi tanpa login.
+                    Informasi publik tetap dapat dijelajahi
+                    tanpa login.
                 </p>
             </div>
 
             <div class="button-group">
+
                 <a href="./register.html" class="btn btn-gold">
                     Daftar Akun
                 </a>
@@ -1453,23 +1800,39 @@ footer {
                 <a href="./login.html" class="btn btn-outline">
                     Masuk
                 </a>
+
             </div>
+
         </div>
 
         <div class="account-card" id="memberSection" hidden>
+
             <div>
+
                 <h2>
                     Selamat Datang,
                     <span id="welcomeName"></span>
                 </h2>
+
                 <p>
-                    Jelajahi layanan informasi pertanahan BHUMIWANU.
+                    Jelajahi layanan informasi pertanahan
+                    BHUMIWANU.
                 </p>
+
             </div>
 
-            <a href="./peta.html" class="btn btn-gold">
-                Buka Ruang Peta
-            </a>
+            <div class="button-group">
+
+                <a href="./peta.html" class="btn btn-gold">
+                    Buka Ruang Peta
+                </a>
+
+                <a href="./smart_land.html" class="btn btn-outline">
+                    Cari Bidang Tanah
+                </a>
+
+            </div>
+
         </div>
 
     </div>
@@ -1483,30 +1846,69 @@ footer {
         <div class="footer-grid">
 
             <div>
+
                 <div class="brand-title">BHUMIWANU</div>
-                <p>Digital Land Information System of Wanurejo</p>
+
+                <p>
+                    Digital Land Information System of Wanurejo
+                </p>
+
                 <p>
                     Desa Wanurejo, Kecamatan Borobudur,
                     Kabupaten Magelang, Jawa Tengah.
                 </p>
+
             </div>
 
             <div>
+
                 <h4>Navigasi</h4>
+
                 <ul>
-                    <li><a href="#dashboard">Profil &amp; Statistik</a></li>
-                    <li><a href="./peta.html">Ruang Peta</a></li>
-                    <li><a href="./olah_spasial.html">Olah Spasial</a></li>
-                    <li><a href="#data-spasial">Katalog Data</a></li>
+
+                    <li>
+                        <a href="#dashboard">
+                            Profil &amp; Statistik
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./peta.html">
+                            Ruang Peta
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./olah_spasial.html">
+                            Olah Spasial
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./smart_land.html">
+                            Smart Land Finder
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#data-spasial">
+                            Katalog Data
+                        </a>
+                    </li>
+
                 </ul>
+
             </div>
 
             <div>
+
                 <h4>Pengembang</h4>
+
                 <p>Kelompok 4</p>
                 <p>Perencanaan Wilayah dan Kota</p>
                 <p>Universitas Diponegoro</p>
                 <p>Prototype Akademik 2026</p>
+
             </div>
 
         </div>
@@ -1529,16 +1931,37 @@ footer {
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.getElementById("navMenu");
 
+function closeNavigation() {
+    navMenu.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+}
+
 menuToggle.addEventListener("click", () => {
     const isOpen = navMenu.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+    );
 });
 
 document.querySelectorAll("#navMenu a").forEach(link => {
-    link.addEventListener("click", () => {
-        navMenu.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", closeNavigation);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeNavigation();
+    }
+});
+
+document.addEventListener("click", event => {
+    if (
+        !navMenu.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        closeNavigation();
+    }
 });
 
 /* ==================================================
@@ -1681,7 +2104,10 @@ const percentFormat = new Intl.NumberFormat("id-ID", {
 
 function setText(id, value) {
     const element = document.getElementById(id);
-    if (element) element.textContent = value;
+
+    if (element) {
+        element.textContent = value;
+    }
 }
 
 function normalize(value) {
@@ -1689,13 +2115,16 @@ function normalize(value) {
 }
 
 function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]
+    );
 }
 
 function percentage(value, total) {
@@ -1707,7 +2136,10 @@ function percentage(value, total) {
 ================================================== */
 
 async function loadGeoJSON(id) {
-    const response = await fetch(`./data/${id}.geojson`);
+
+    const response = await fetch(
+        `./data/${id}.geojson`
+    );
 
     if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
@@ -1726,9 +2158,11 @@ async function loadGeoJSON(id) {
 }
 
 function renderCatalog() {
+
     const catalog = document.getElementById("layerCatalog");
 
     catalog.innerHTML = layers.map(layer => {
+
         const dataset = datasets[layer.id];
 
         const count = dataset
@@ -1738,13 +2172,19 @@ function renderCatalog() {
         return `
             <article class="layer-card">
                 <i class="fa-solid ${layer.icon}"></i>
+
                 <div>
                     <h4>${escapeHTML(layer.name)}</h4>
+
                     <p>${escapeHTML(layer.description)}</p>
-                    <div class="layer-count">${count}</div>
+
+                    <div class="layer-count">
+                        ${count}
+                    </div>
                 </div>
             </article>
         `;
+
     }).join("");
 }
 
@@ -1753,10 +2193,15 @@ function renderCatalog() {
 ================================================== */
 
 function renderParcelStatistics() {
+
     const dataset = datasets.persil_wanurejo;
 
     if (!dataset) {
-        setText("landCards", "Data persil tidak berhasil dimuat.");
+        setText(
+            "landCards",
+            "Data persil tidak berhasil dimuat."
+        );
+
         return;
     }
 
@@ -1764,7 +2209,9 @@ function renderParcelStatistics() {
     const total = features.length;
 
     const complete = features.filter(feature =>
-        normalize(feature.properties?.status_data) === "LENGKAP"
+        normalize(
+            feature.properties?.status_data
+        ) === "LENGKAP"
     ).length;
 
     const verify = total - complete;
@@ -1777,49 +2224,81 @@ function renderParcelStatistics() {
     setText("qualityComplete", numberFormat.format(complete));
     setText("qualityVerify", numberFormat.format(verify));
     setText("qualityTotal", numberFormat.format(total));
-    setText("qualityPercent",
+
+    setText(
+        "qualityPercent",
         total ? decimalFormat.format(percent) + "%" : "—"
     );
 
     if (window.Chart && total > 0) {
-        new Chart(document.getElementById("qualityChart"), {
-            type: "doughnut",
-            data: {
-                labels: ["Lengkap", "Perlu Verifikasi"],
-                datasets: [{
-                    data: [complete, verify],
-                    backgroundColor: ["#092E20", "#D5C3A0"],
-                    borderWidth: 0,
-                    hoverOffset: 3
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                cutout: "79%",
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: context =>
-                                context.label + ": " +
-                                numberFormat.format(context.raw) +
-                                " bidang"
+
+        new Chart(
+            document.getElementById("qualityChart"),
+            {
+                type: "doughnut",
+
+                data: {
+                    labels: [
+                        "Lengkap",
+                        "Perlu Verifikasi"
+                    ],
+
+                    datasets: [{
+                        data: [complete, verify],
+                        backgroundColor: [
+                            "#092E20",
+                            "#D5C3A0"
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 3
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: "79%",
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        },
+
+                        tooltip: {
+                            callbacks: {
+                                label: context =>
+                                    context.label + ": " +
+                                    numberFormat.format(
+                                        context.raw
+                                    ) +
+                                    " bidang"
+                            }
                         }
+
                     }
                 }
             }
-        });
+        );
     }
 
     const years = [...new Set(
         features
             .map(f => f.properties?.tahun_data)
-            .filter(v => v !== null && v !== undefined && v !== "")
+            .filter(v =>
+                v !== null &&
+                v !== undefined &&
+                v !== ""
+            )
             .map(String)
     )].sort();
 
-    setText("dataYear", years.length ? years.join(", ") : "Tidak tersedia");
+    setText(
+        "dataYear",
+        years.length
+            ? years.join(", ")
+            : "Tidak tersedia"
+    );
 
     renderLandTypes(features);
 }
@@ -1829,11 +2308,17 @@ function renderParcelStatistics() {
 ================================================== */
 
 function classifyLandType(value) {
+
     const text = normalize(value);
 
     if (
         !text ||
-        ["-", "NULL", "N/A", "TIDAK DIKETAHUI"].includes(text)
+        [
+            "-",
+            "NULL",
+            "N/A",
+            "TIDAK DIKETAHUI"
+        ].includes(text)
     ) {
         return "Belum Teridentifikasi";
     }
@@ -1854,75 +2339,104 @@ function classifyLandType(value) {
 }
 
 function renderLandTypes(features) {
+
     const total = features.length;
     const counts = new Map();
 
     features.forEach(feature => {
+
         const type = classifyLandType(
             feature.properties?.jenis_tanah
         );
 
-        counts.set(type, (counts.get(type) || 0) + 1);
+        counts.set(
+            type,
+            (counts.get(type) || 0) + 1
+        );
+
     });
 
     const categories = [...counts.entries()]
-        .filter(([name]) => name !== "Belum Teridentifikasi")
+        .filter(([name]) =>
+            name !== "Belum Teridentifikasi"
+        )
         .sort((a, b) => b[1] - a[1]);
 
-    const unknown = counts.get("Belum Teridentifikasi") || 0;
+    const unknown =
+        counts.get("Belum Teridentifikasi") || 0;
 
-    const container = document.getElementById("landCards");
+    const container =
+        document.getElementById("landCards");
 
-    container.innerHTML = categories.map(([name, count], index) => {
-        const percent = percentage(count, total);
+    container.innerHTML = categories.map(
+        ([name, count], index) => {
 
-        const icon = name === "Tanah dan Bangunan"
-            ? "fa-house"
-            : name === "Tanah Kosong"
-            ? "fa-draw-polygon"
-            : "fa-map";
+            const percent = percentage(count, total);
 
-        return `
-            <div class="land-card ${index === 0 ? "primary" : ""}">
-                <i class="fa-solid ${icon}"></i>
+            const icon =
+                name === "Tanah dan Bangunan"
+                    ? "fa-house"
+                    : name === "Tanah Kosong"
+                        ? "fa-draw-polygon"
+                        : "fa-map";
 
-                <h4>${escapeHTML(name)}</h4>
+            return `
+                <div class="land-card ${index === 0 ? "primary" : ""}">
 
-                <div class="land-percent">
-                    ${percentFormat.format(percent)}%
-                </div>
+                    <i class="fa-solid ${icon}"></i>
 
-                <div class="land-count">
-                    ${numberFormat.format(count)} bidang tanah
-                </div>
+                    <h4>${escapeHTML(name)}</h4>
 
-                <div class="progress-track">
-                    <div class="progress-fill"
-                         style="width:${percent}%">
+                    <div class="land-percent">
+                        ${percentFormat.format(percent)}%
                     </div>
+
+                    <div class="land-count">
+                        ${numberFormat.format(count)} bidang tanah
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill"
+                             style="width:${percent}%">
+                        </div>
+                    </div>
+
                 </div>
-            </div>
-        `;
-    }).join("");
+            `;
+        }
+    ).join("");
 
     if (!categories.length) {
-        container.textContent = "Belum ada kategori teridentifikasi.";
+        container.textContent =
+            "Belum ada kategori teridentifikasi.";
     }
 
     document.getElementById("landOther").innerHTML = `
         <div class="land-other">
+
             <i class="fa-solid fa-file-circle-question"></i>
+
             <div>
                 <h4>Belum Teridentifikasi</h4>
-                <small>${numberFormat.format(unknown)} bidang tanah</small>
+
+                <small>
+                    ${numberFormat.format(unknown)} bidang tanah
+                </small>
             </div>
+
             <strong>
-                ${percentFormat.format(percentage(unknown, total))}%
+                ${percentFormat.format(
+                    percentage(unknown, total)
+                )}%
             </strong>
+
         </div>
     `;
 
-    setText("landTotal", numberFormat.format(total));
+    setText(
+        "landTotal",
+        numberFormat.format(total)
+    );
 }
 
 /* ==================================================
@@ -1932,47 +2446,72 @@ function renderLandTypes(features) {
 let villageBoundary = null;
 
 function prepareVillageBoundary() {
+
     if (!window.turf || !datasets.adm_wanurejo) {
         return;
     }
 
-    const polygons = datasets.adm_wanurejo.features.filter(
-        feature => ["Polygon", "MultiPolygon"].includes(
-            feature.geometry?.type
-        )
-    );
+    const polygons =
+        datasets.adm_wanurejo.features.filter(
+            feature =>
+                ["Polygon", "MultiPolygon"].includes(
+                    feature.geometry?.type
+                )
+        );
 
-    if (!polygons.length) return;
+    if (!polygons.length) {
+        return;
+    }
 
     try {
-        villageBoundary = polygons.length === 1
-            ? polygons[0]
-            : turf.union(turf.featureCollection(polygons));
+
+        villageBoundary =
+            polygons.length === 1
+                ? polygons[0]
+                : turf.union(
+                    turf.featureCollection(polygons)
+                );
+
     } catch (error) {
-        console.warn("Batas desa gagal digabungkan:", error);
+
+        console.warn(
+            "Batas desa gagal digabungkan:",
+            error
+        );
+
     }
 }
 
 function calculateAreaHa(feature) {
+
     if (!window.turf) {
         throw new Error("Turf.js tidak tersedia");
     }
 
-    if (!["Polygon", "MultiPolygon"].includes(
-        feature.geometry?.type
-    )) {
+    if (
+        !["Polygon", "MultiPolygon"].includes(
+            feature.geometry?.type
+        )
+    ) {
         throw new Error("Geometri bukan poligon");
     }
 
     if (!villageBoundary) {
-        throw new Error("Batas Desa Wanurejo tidak tersedia");
+        throw new Error(
+            "Batas Desa Wanurejo tidak tersedia"
+        );
     }
 
     const clipped = turf.intersect(
-        turf.featureCollection([feature, villageBoundary])
+        turf.featureCollection([
+            feature,
+            villageBoundary
+        ])
     );
 
-    if (!clipped) return 0;
+    if (!clipped) {
+        return 0;
+    }
 
     const area = turf.area(clipped) / 10000;
 
@@ -1988,6 +2527,7 @@ function calculateAreaHa(feature) {
 ================================================== */
 
 function normalizeZNT(value) {
+
     return String(value ?? "")
         .replace(/[.,\s]/g, "")
         .replace(/Rp/gi, "")
@@ -1996,13 +2536,20 @@ function normalizeZNT(value) {
 }
 
 function renderZNT() {
+
     const dataset = datasets.znt_wanurejo;
 
-    if (!dataset || !window.Chart || !villageBoundary) {
+    if (
+        !dataset ||
+        !window.Chart ||
+        !villageBoundary
+    ) {
+
         setText(
             "zntFooter",
             "Grafik belum tersedia. Periksa dataset, batas desa, dan pustaka grafik."
         );
+
         return;
     }
 
@@ -2015,107 +2562,187 @@ function renderZNT() {
     let unmatchedArea = 0;
 
     dataset.features.forEach(feature => {
-        const key = normalizeZNT(feature.properties?.ZNT);
+
+        const key = normalizeZNT(
+            feature.properties?.ZNT
+        );
 
         try {
+
             const area = calculateAreaHa(feature);
 
             if (areas.has(key)) {
-                areas.set(key, areas.get(key) + area);
+
+                areas.set(
+                    key,
+                    areas.get(key) + area
+                );
+
             } else {
+
                 unmatched++;
                 unmatchedArea += area;
+
             }
+
         } catch (error) {
+
             invalid++;
-            console.warn("Geometri ZNT gagal dihitung:", error);
+
+            console.warn(
+                "Geometri ZNT gagal dihitung:",
+                error
+            );
+
         }
     });
 
-    const values = zntClasses.map(item => areas.get(item.key));
+    const values = zntClasses.map(
+        item => areas.get(item.key)
+    );
 
-    const total = values.reduce((sum, value) => sum + value, 0)
-        + unmatchedArea;
+    const total =
+        values.reduce(
+            (sum, value) => sum + value,
+            0
+        ) + unmatchedArea;
 
-    new Chart(document.getElementById("zntChart"), {
-        type: "bar",
-        data: {
-            labels: zntClasses.map(item => item.label),
-            datasets: [{
-                label: "Luas (ha)",
-                data: values,
-                backgroundColor: zntClasses.map(item => item.color),
-                borderColor: [
-                    "#D8CBCD",
-                    "#E7BCC5",
-                    "#DFA0AB",
-                    "#BB596C",
-                    "#802638"
-                ],
-                borderWidth: 1,
-                borderRadius: 5,
-                borderSkipped: false,
-                maxBarThickness: 55
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            layout: {
-                padding: { top: 10 }
+    new Chart(
+        document.getElementById("zntChart"),
+        {
+            type: "bar",
+
+            data: {
+
+                labels: zntClasses.map(
+                    item => item.label
+                ),
+
+                datasets: [{
+                    label: "Luas (ha)",
+                    data: values,
+
+                    backgroundColor: zntClasses.map(
+                        item => item.color
+                    ),
+
+                    borderColor: [
+                        "#D8CBCD",
+                        "#E7BCC5",
+                        "#DFA0AB",
+                        "#BB596C",
+                        "#802638"
+                    ],
+
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    borderSkipped: false,
+                    maxBarThickness: 55
+                }]
             },
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    backgroundColor: "#802638",
-                    padding: 12,
-                    callbacks: {
-                        title: items =>
-                            zntClasses[items[0].dataIndex].full,
-                        label: context =>
-                            "Luas: " +
-                            decimalFormat.format(context.raw) +
-                            " ha",
-                        afterLabel: context =>
-                            "Proporsi: " +
-                            decimalFormat.format(
-                                percentage(context.raw, total)
-                            ) + "%"
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    grid: { display: false },
-                    ticks: {
-                        color: "#68756D",
-                        font: { size: 10 }
-                    },
-                    title: {
-                        display: true,
-                        text: "Rentang nilai tanah (ribu rupiah)",
-                        color: "#68756D"
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                layout: {
+                    padding: {
+                        top: 10
                     }
                 },
-                y: {
-                    beginAtZero: true,
-                    grid: { color: "#EEE9E7" },
-                    title: {
-                        display: true,
-                        text: "Luas (ha)"
+
+                plugins: {
+
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+
+                        backgroundColor: "#802638",
+                        padding: 12,
+
+                        callbacks: {
+
+                            title: items =>
+                                zntClasses[
+                                    items[0].dataIndex
+                                ].full,
+
+                            label: context =>
+                                "Luas: " +
+                                decimalFormat.format(
+                                    context.raw
+                                ) +
+                                " ha",
+
+                            afterLabel: context =>
+                                "Proporsi: " +
+                                decimalFormat.format(
+                                    percentage(
+                                        context.raw,
+                                        total
+                                    )
+                                ) +
+                                "%"
+                        }
+                    }
+                },
+
+                scales: {
+
+                    x: {
+
+                        grid: {
+                            display: false
+                        },
+
+                        ticks: {
+                            color: "#68756D",
+                            font: {
+                                size: 10
+                            }
+                        },
+
+                        title: {
+                            display: true,
+                            text: "Rentang nilai tanah (ribu rupiah)",
+                            color: "#68756D"
+                        }
+                    },
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        grid: {
+                            color: "#EEE9E7"
+                        },
+
+                        title: {
+                            display: true,
+                            text: "Luas (ha)"
+                        }
                     }
                 }
             }
         }
-    });
+    );
 
-    let note = "Total luas terhitung: " +
+    let note =
+        "Total luas terhitung: " +
         decimalFormat.format(total) +
         " ha. Satuan harga per m² perlu dikonfirmasi dari metadata sumber.";
 
     if (unmatched > 0) {
-        note += ` ${unmatched} fitur tidak cocok dengan lima kelas.`;
-        note += ` Luasnya ${decimalFormat.format(unmatchedArea)} ha.`;
+
+        note +=
+            ` ${unmatched} fitur tidak cocok dengan lima kelas.`;
+
+        note +=
+            ` Luasnya ${decimalFormat.format(unmatchedArea)} ha.`;
+
     }
 
     if (invalid > 0) {
@@ -2125,7 +2752,11 @@ function renderZNT() {
     setText("zntFooter", note);
 
     if (unmatched || invalid) {
-        spatialWarnings.push("Distribusi ZNT perlu verifikasi.");
+
+        spatialWarnings.push(
+            "Distribusi ZNT perlu verifikasi."
+        );
+
     }
 }
 
@@ -2134,41 +2765,65 @@ function renderZNT() {
 ================================================== */
 
 function renderSpatialPlan() {
+
     const dataset = datasets.pola_ruang;
-    const container = document.getElementById("zoneList");
+
+    const container =
+        document.getElementById("zoneList");
 
     if (!dataset || !villageBoundary) {
+
         container.textContent =
             "Data pola ruang atau batas desa belum tersedia.";
+
         return;
     }
 
     const zones = new Map();
+
     let invalid = 0;
 
     dataset.features.forEach(feature => {
-        const properties = feature.properties || {};
-        const code = normalize(properties.KODE_ZON) || "UNKNOWN";
 
-        const name = zoneNames[code] ||
-            String(properties.NAMA_ZON || "Belum Teridentifikasi");
+        const properties =
+            feature.properties || {};
+
+        const code =
+            normalize(properties.KODE_ZON) ||
+            "UNKNOWN";
+
+        const name =
+            zoneNames[code] ||
+            String(
+                properties.NAMA_ZON ||
+                "Belum Teridentifikasi"
+            );
 
         try {
+
             const area = calculateAreaHa(feature);
 
             if (!zones.has(code)) {
+
                 zones.set(code, {
                     code,
                     name,
                     area: 0
                 });
+
             }
 
             zones.get(code).area += area;
 
         } catch (error) {
+
             invalid++;
-            console.warn("Geometri pola ruang gagal dihitung:", error);
+
+            console.warn(
+                "Geometri pola ruang gagal dihitung:",
+                error
+            );
+
         }
     });
 
@@ -2176,7 +2831,8 @@ function renderSpatialPlan() {
         .sort((a, b) => b.area - a.area);
 
     const total = result.reduce(
-        (sum, item) => sum + item.area, 0
+        (sum, item) => sum + item.area,
+        0
     );
 
     const maximum = Math.max(
@@ -2185,39 +2841,56 @@ function renderSpatialPlan() {
     );
 
     container.innerHTML = result.map(item => {
-        const color = zoneColors[item.code] || "#A4AAA5";
 
-        const width = maximum > 0
-            ? item.area / maximum * 100
-            : 0;
+        const color =
+            zoneColors[item.code] || "#A4AAA5";
 
-        const percent = percentage(item.area, total);
+        const width =
+            maximum > 0
+                ? item.area / maximum * 100
+                : 0;
+
+        const percent =
+            percentage(item.area, total);
 
         return `
             <div class="zone-item">
+
                 <div class="zone-heading">
-                    <span>${escapeHTML(item.name)}</span>
+
+                    <span>
+                        ${escapeHTML(item.name)}
+                    </span>
+
                     <strong>
                         ${decimalFormat.format(item.area)} ha
                     </strong>
+
                 </div>
 
                 <div class="zone-track"
                      title="${escapeHTML(item.code)}">
+
                     <div class="zone-fill"
                          style="width:${width}%;background:${color}">
                     </div>
+
                 </div>
 
                 <div class="zone-percentage">
                     ${decimalFormat.format(percent)}%
                 </div>
+
             </div>
         `;
+
     }).join("");
 
     if (!result.length) {
-        container.textContent = "Tidak ada luas zona yang berhasil dihitung.";
+
+        container.textContent =
+            "Tidak ada luas zona yang berhasil dihitung.";
+
     }
 
     let note =
@@ -2227,8 +2900,14 @@ function renderSpatialPlan() {
         `Warna netral menandakan simbolisasi sementara.`;
 
     if (invalid > 0) {
-        note += ` ${invalid} fitur gagal dihitung.`;
-        spatialWarnings.push("Sebagian geometri pola ruang gagal dihitung.");
+
+        note +=
+            ` ${invalid} fitur gagal dihitung.`;
+
+        spatialWarnings.push(
+            "Sebagian geometri pola ruang gagal dihitung."
+        );
+
     }
 
     setText("zoneFooter", note);
@@ -2239,53 +2918,89 @@ function renderSpatialPlan() {
 ================================================== */
 
 async function initializeDashboard() {
+
     if (window.Chart) {
-        Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+
+        Chart.defaults.font.family =
+            "'Plus Jakarta Sans', sans-serif";
+
         Chart.defaults.color = "#68756D";
+
     }
 
     await Promise.allSettled(
+
         layers.map(async layer => {
+
             try {
-                datasets[layer.id] = await loadGeoJSON(layer.id);
+
+                datasets[layer.id] =
+                    await loadGeoJSON(layer.id);
+
             } catch (error) {
+
                 errors.push(layer.name);
-                console.error(layer.id, error);
+
+                console.error(
+                    layer.id,
+                    error
+                );
+
             }
+
         })
+
     );
 
     setText(
         "totalLayer",
-        numberFormat.format(Object.keys(datasets).length)
+        numberFormat.format(
+            Object.keys(datasets).length
+        )
     );
 
     renderCatalog();
+
     renderParcelStatistics();
+
     prepareVillageBoundary();
+
     renderZNT();
+
     renderSpatialPlan();
 
     const messages = [];
 
     if (errors.length) {
+
         messages.push(
-            "Dataset gagal dimuat: " + errors.join(", ") + "."
+            "Dataset gagal dimuat: " +
+            errors.join(", ") +
+            "."
         );
+
     } else {
-        messages.push("Seluruh dataset berhasil dimuat.");
+
+        messages.push(
+            "Seluruh dataset berhasil dimuat."
+        );
+
     }
 
     if (!villageBoundary) {
+
         messages.push(
             "Batas desa tidak tersedia atau gagal diproses."
         );
+
     }
 
     if (!window.Chart || !window.turf) {
+
         messages.push(
             "Pustaka grafik atau pengolahan spasial gagal dimuat."
         );
+
     }
 
     messages.push(...spatialWarnings);
@@ -2296,16 +3011,24 @@ async function initializeDashboard() {
         "Kemungkinan tumpang tindih antarfitur belum divalidasi."
     );
 
-    setText("dashboardStatus", messages.join(" "));
+    setText(
+        "dashboardStatus",
+        messages.join(" ")
+    );
 }
 
 initializeDashboard().catch(error => {
-    console.error("Dashboard error:", error);
+
+    console.error(
+        "Dashboard error:",
+        error
+    );
 
     setText(
         "dashboardStatus",
         "Dashboard mengalami kendala. Periksa koneksi dan Console browser."
     );
+
 });
 
 </script>
