@@ -1,0 +1,3775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BHUMIWANU | Olah Data Spasial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css">
+
+<style>
+
+:root {
+    --green: #092E20;
+    --dark: #061D15;
+    --gold: #D5C3A0;
+    --ivory: #F4F3EE;
+    --white: #FFFFFF;
+    --text: #23372D;
+    --muted: #68756D;
+    --border: #DDE2D9;
+    --sage: #E5EBE1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    font-size: 13px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(.94);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* HEADER */
+
+header {
+    min-height: 76px;
+    background: var(--dark);
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    font-family: "Cinzel", serif;
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 10px;
+    color: #CCD9D0;
+    margin-top: 3px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nav a:hover,
+.nav-active {
+    color: var(--gold);
+}
+
+/* WORKSPACE */
+
+.workspace {
+    display: flex;
+    height: calc(100dvh - 108px);
+    min-height: 450px;
+}
+
+.sidebar {
+    width: 300px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    background: white;
+    padding: 18px;
+    border-right: 1px solid var(--border);
+}
+
+.rightbar {
+    width: 280px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    background: white;
+    border-left: 1px solid var(--border);
+}
+
+.map-container {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    background: #DDE2D9;
+}
+
+.workspace-heading {
+    color: var(--green);
+    font-size: 20px;
+    margin: 0 0 8px;
+    font-weight: 800;
+}
+
+.eyebrow {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.panel {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+}
+
+.panel:last-child {
+    border-bottom: none;
+}
+
+.panel h3 {
+    color: var(--green);
+    font-size: 13px;
+    margin: 0 0 13px;
+    font-weight: 800;
+}
+
+.panel h3 i {
+    margin-right: 5px;
+}
+
+label {
+    display: block;
+    margin: 10px 0 7px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--ivory);
+    color: var(--text);
+    outline-color: var(--green);
+    font-size: 12px;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+    accent-color: var(--green);
+}
+
+input[type="color"] {
+    width: 46px;
+    height: 34px;
+    padding: 2px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 5px;
+}
+
+input[type="file"] {
+    width: 100%;
+    font-size: 10px;
+}
+
+input[type="range"] {
+    width: 100%;
+}
+
+.color-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    margin: 9px 0 0;
+}
+
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+
+.btn {
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--green);
+}
+
+.btn-light {
+    background: var(--sage);
+    color: var(--green);
+}
+
+.btn-outline {
+    background: white;
+    color: var(--green);
+    border-color: var(--border);
+}
+
+.btn-danger {
+    background: #F8E9E9;
+    color: #9E3038;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.tool {
+    padding: 13px 5px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tool i {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.tool.active {
+    background: var(--green);
+    color: var(--gold);
+}
+
+/* LAYER REFERENSI */
+
+.reference-item {
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 7px;
+}
+
+.reference-item label {
+    margin: 0;
+}
+
+.reference-count {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 5px 0 0 24px;
+}
+
+/* PANEL KANAN */
+
+.detail-header {
+    background: var(--green);
+    padding: 22px 18px;
+    color: white;
+}
+
+.detail-header small {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1.3px;
+}
+
+.detail-header h2 {
+    margin: 8px 0 0;
+    font-size: 18px;
+}
+
+.right-content {
+    padding: 18px;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.stat-card {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 13px;
+}
+
+.stat-card i {
+    color: var(--green);
+    font-size: 15px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 23px;
+    color: var(--green);
+    margin: 7px 0 4px;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+}
+
+.stat-row strong {
+    color: var(--green);
+    text-align: right;
+}
+
+.status-box {
+    background: var(--ivory);
+    color: var(--green);
+    border-left: 3px solid var(--gold);
+    padding: 12px;
+    border-radius: 4px;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.empty-state {
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.8;
+    padding: 20px 5px;
+}
+
+.empty-state i {
+    display: block;
+    font-size: 28px;
+    color: #A2B4A8;
+    margin-bottom: 10px;
+}
+
+.object-detail {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.object-detail span {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.object-detail strong {
+    font-size: 12px;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+/* MAP OVERLAY */
+
+.map-title {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 500;
+    background: white;
+    border: 1px solid var(--border);
+    padding: 12px 15px;
+    border-radius: 7px;
+    pointer-events: none;
+}
+
+.map-title strong {
+    display: block;
+    color: var(--green);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.map-title span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.north-arrow {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: var(--green);
+    text-align: center;
+    font-weight: 800;
+}
+
+.north-arrow i {
+    display: block;
+    font-size: 23px;
+    margin-top: 5px;
+}
+
+.map-mode {
+    position: absolute;
+    bottom: 45px;
+    left: 12px;
+    z-index: 500;
+    background: var(--green);
+    color: white;
+    border-radius: 5px;
+    padding: 9px 12px;
+    font-size: 10px;
+    pointer-events: none;
+}
+
+footer {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    background: var(--dark);
+    color: #D0D9D3;
+    font-size: 10px;
+}
+
+/* ATTRIBUTE TABLE */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #061D1580;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    width: 1150px;
+    max-width: 100%;
+    max-height: 85vh;
+    overflow: auto;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: var(--green);
+    font-size: 18px;
+}
+
+.modal-header button {
+    width: auto;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 11px;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: var(--green);
+    color: white;
+    white-space: nowrap;
+}
+
+tr:nth-child(even) {
+    background: var(--ivory);
+}
+
+td input[type="text"] {
+    min-width: 120px;
+    background: white;
+}
+
+.table-action {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--green);
+    padding: 7px 9px;
+    border-radius: 5px;
+    margin: 2px;
+}
+
+.table-action.danger {
+    color: #9E3038;
+}
+
+.table-search {
+    margin-bottom: 12px;
+}
+
+.leaflet-popup-content {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.leaflet-popup-content strong {
+    color: var(--green);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+
+    .sidebar {
+        width: 255px;
+        padding: 14px;
+    }
+
+    .rightbar {
+        width: 240px;
+    }
+
+    .nav {
+        gap: 12px;
+    }
+
+}
+
+@media(max-width: 760px) {
+
+    header {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    .workspace {
+        height: auto;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-height: 420px;
+    }
+
+    .map-container {
+        height: 65vh;
+        min-height: 350px;
+        flex: none;
+    }
+
+    .rightbar {
+        width: 100%;
+    }
+
+    footer {
+        height: auto;
+        padding: 10px;
+        gap: 10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <a href="./index.html">
+        <div class="brand">BHUMIWANU</div>
+
+        <div class="subtitle">
+            Digital Land Information System of Wanurejo
+        </div>
+    </a>
+
+    <nav class="nav">
+
+        <a href="./index.html">
+            <i class="fa-solid fa-house"></i>
+            Beranda
+        </a>
+
+        <a href="./index.html#dashboard">
+            Dashboard
+        </a>
+
+        <a href="./peta.html">
+            Ruang Peta
+        </a>
+
+        <a href="./olah_spasial.html" class="nav-active">
+            Olah Spasial
+        </a>
+
+    </nav>
+
+</header>
+
+<main class="workspace">
+
+<!-- PANEL KIRI -->
+
+<aside class="sidebar">
+
+    <div class="eyebrow">SPATIAL WORKSPACE</div>
+
+    <h1 class="workspace-heading">
+        Olah Data Spasial
+    </h1>
+
+    <p class="description">
+        Workspace GIS untuk digitasi, pengolahan atribut,
+        pengukuran geometri, dan ekspor data spasial.
+    </p>
+
+    <!-- PETA DASAR -->
+
+    <section class="panel">
+
+        <h3>
+            <i class="fa-solid fa-map"></i>
+            Peta Dasar
+        </h3>
+
+        <select id="basemap">
+            <option value="satellite">
+                Citra Satelit
+            </option>
+
+            <option value="osm">
+                OpenStreetMap
+            </option>
+        </select>
+
+        <button class="btn btn-outline" onclick="goHome()">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            Kembali ke Wanurejo
+        </button>
+
+        <p class="hint">
+            Zoom maksimum 22. Ketajaman citra mengikuti
+            resolusi sumber basemap.
+        </p>
+
+    </section>
+
+    <!-- DIGITASI -->
+
+    <section class="panel">
+
+        <h3>
+            <i class="fa-solid fa-pen-ruler"></i>
+            Digitasi Objek
+        </h3>
+
+        <label for="objectName">Nama Objek</label>
+
+        <input type="text"
+               id="objectName"
+               maxlength="150"
+               placeholder="Contoh: Bidang Tanah A">
+
+        <label for="category">Kategori Objek</label>
+
+        <select id="category">
+            <option>Bangunan</option>
+            <option>Bidang Tanah</option>
+            <option>Jalan</option>
+            <option>Sungai</option>
+            <option>Pertanian</option>
+            <option>Permukiman</option>
+            <option>Pariwisata</option>
+            <option>Fasilitas Umum</option>
+            <option>Ruang Terbuka Hijau</option>
+            <option>Lainnya</option>
+        </select>
+
+        <label for="objectColor">Warna Objek</label>
+
+        <div class="color-row">
+
+            <input type="color"
+                   id="objectColor"
+                   value="#D5C3A0">
+
+            <span id="colorValue">#D5C3A0</span>
+
+        </div>
+
+        <label for="lineWeight">Ketebalan Garis</label>
+
+        <select id="lineWeight">
+            <option value="1">Sangat Tipis</option>
+            <option value="2">Tipis</option>
+            <option value="3" selected>Normal</option>
+            <option value="5">Tebal</option>
+            <option value="7">Sangat Tebal</option>
+        </select>
+
+        <label for="fillOpacity">
+            Transparansi Isian:
+            <span id="opacityValue">35%</span>
+        </label>
+
+        <input type="range"
+               id="fillOpacity"
+               min="0"
+               max="100"
+               value="35">
+
+        <div class="button-grid">
+
+            <button class="tool"
+                    data-tool="marker"
+                    onclick="startDraw('marker')">
+
+                <i class="fa-solid fa-location-dot"></i>
+                Titik
+
+            </button>
+
+            <button class="tool"
+                    data-tool="polyline"
+                    onclick="startDraw('polyline')">
+
+                <i class="fa-solid fa-bezier-curve"></i>
+                Garis
+
+            </button>
+
+            <button class="tool"
+                    data-tool="polygon"
+                    onclick="startDraw('polygon')">
+
+                <i class="fa-solid fa-draw-polygon"></i>
+                Poligon
+
+            </button>
+
+            <button class="tool"
+                    data-tool="rectangle"
+                    onclick="startDraw('rectangle')">
+
+                <i class="fa-regular fa-square"></i>
+                Persegi
+
+            </button>
+
+        </div>
+
+        <button class="btn btn-outline" onclick="cancelMode()">
+            Batalkan Mode Aktif
+        </button>
+
+        <p class="hint">
+            Klik peta untuk menggambar titik.
+            Untuk garis, klik vertex terakhir.
+            Untuk poligon, klik kembali vertex pertama.
+            Untuk persegi, klik dan tarik pada peta.
+        </p>
+
+    </section>
+
+    <!-- SNAPPING -->
+
+    <section class="panel">
+
+        <h3>
+            <i class="fa-solid fa-magnet"></i>
+            Snapping
+        </h3>
+
+        <label class="check-row">
+
+            <input type="checkbox" id="snapToggle" checked>
+
+            Aktifkan snapping vertex
+
+        </label>
+
+        <label for="snapDistance">
+            Toleransi snapping (piksel)
+        </label>
+
+        <select id="snapDistance">
+            <option value="8">8 piksel</option>
+            <option value="12" selected>12 piksel</option>
+            <option value="20">20 piksel</option>
+        </select>
+
+        <p class="hint">
+            Snapping diterapkan pada vertex hasil digitasi
+            dan layer referensi aktif setelah objek dibuat
+            atau geometri disimpan.
+        </p>
+
+    </section>
+
+    <!-- EDIT -->
+
+    <section class="panel">
+
+        <h3>
+            <i class="fa-solid fa-pen-to-square"></i>
+            Pengelolaan Objek
+        </h3>
+
+        <button class="btn btn-light" onclick="startEdit()">
+            Edit Geometri
+        </button>
+
+        <button class="btn btn-primary" onclick="saveMode()">
+            Simpan Perubahan
+        </button>
+
+        <button class="btn btn-outline" onclick="startDelete()">
+            Pilih dan Hapus Objek
+        </button>
+
+        <button class="btn btn-danger" onclick="clearObjects()">
+            Hapus Semua Digitasi
+        </button>
+
+        <label class="check-row">
+
+            <input type="checkbox" id="showObjects" checked>
+
+            Tampilkan hasil digitasi
+
+        </label>
+
+    </section>
+
+    <!-- REFERENSI -->
+
+    <section class="panel">
+
+        <h3>
+            <i class="fa-solid fa-layer-group"></i>
+            Layer Referensi
+        </h3>
+
+        <div id="referenceLayers"></div>
+
+        <p class="hint">
+            Layer referensi bersifat baca saja.
+            Pengeditan tidak mengubah dataset utama BHUMIWANU.
+        </p>
+
+    </section>
+
+    <!-- IMPORT -->
+
+    <section class="panel">
+
+        <h3>
+            <i class="fa-solid fa-file-import"></i>
+            Import Data
+        </h3>
+
+        <input type="file"
+               id="importFile"
+               accept=".geojson,.json">
+
+        <button class="btn btn-light" onclick="importGeoJSON()">
+            Import GeoJSON
+        </button>
+
+        <p class="hint">
+            Gunakan GeoJSON WGS 84 (EPSG:4326).
+            Data impor ditambahkan ke workspace lokal.
+        </p>
+
+    </section>
+
+    <!-- EXPORT -->
+
+    <section class="panel">
+
+        <h3>
+            <i class="fa-solid fa-file-export"></i>
+            Ekspor Data
+        </h3>
+
+        <button class="btn btn-primary" onclick="downloadGeoJSON()">
+            <i class="fa-solid fa-download"></i>
+            Download GeoJSON
+        </button>
+
+        <button class="btn btn-gold" onclick="downloadShapefile()">
+            <i class="fa-solid fa-file-zipper"></i>
+            Download Shapefile ZIP
+        </button>
+
+        <button class="btn btn-outline" onclick="downloadCSV()">
+            Download Tabel CSV
+        </button>
+
+        <p class="hint">
+            Sistem koordinat WGS 84 (EPSG:4326).
+            Hasil dapat digunakan kembali dalam QGIS.
+        </p>
+
+    </section>
+
+</aside>
+
+<!-- PETA -->
+
+<section class="map-container">
+
+    <div id="map"></div>
+
+    <div class="map-title">
+
+        <strong>Spatial Workspace</strong>
+
+        <span>
+            Desa Wanurejo, Borobudur, Magelang
+        </span>
+
+    </div>
+
+    <div class="map-mode" id="mapMode">
+        Mode: Navigasi
+    </div>
+
+</section>
+
+<!-- PANEL KANAN -->
+
+<aside class="rightbar">
+
+    <div class="detail-header">
+
+        <small>BHUMIWANU GIS</small>
+
+        <h2>Informasi Workspace</h2>
+
+    </div>
+
+    <div class="right-content">
+
+        <!-- STATISTIK -->
+
+        <section class="panel">
+
+            <h3>Statistik Digitasi</h3>
+
+            <div class="stat-grid">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    <strong id="totalCount">0</strong>
+
+                    <span>Total Objek</span>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <strong id="pointCount">0</strong>
+
+                    <span>Titik</span>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-bezier-curve"></i>
+
+                    <strong id="lineCount">0</strong>
+
+                    <span>Garis</span>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-draw-polygon"></i>
+
+                    <strong id="polygonCount">0</strong>
+
+                    <span>Poligon</span>
+
+                </div>
+
+            </div>
+
+            <div class="stat-row">
+
+                <span>Total Luas</span>
+
+                <strong id="totalArea">0 m²</strong>
+
+            </div>
+
+            <div class="stat-row">
+
+                <span>Total Luas (ha)</span>
+
+                <strong id="totalHectare">0 ha</strong>
+
+            </div>
+
+            <div class="stat-row">
+
+                <span>Total Panjang Garis</span>
+
+                <strong id="totalLength">0 m</strong>
+
+            </div>
+
+            <button class="btn btn-light" onclick="zoomObjects()">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Zoom ke Semua Objek
+
+            </button>
+
+            <button class="btn btn-primary" onclick="showTable()">
+
+                <i class="fa-solid fa-table"></i>
+                Buka Tabel Atribut
+
+            </button>
+
+        </section>
+
+        <!-- OBJEK TERPILIH -->
+
+        <section class="panel">
+
+            <h3>Objek Terpilih</h3>
+
+            <div id="selectedInfo">
+
+                <div class="empty-state">
+
+                    <i class="fa-solid fa-arrow-pointer"></i>
+
+                    Klik objek hasil digitasi pada peta
+                    untuk melihat atribut.
+
+                </div>
+
+            </div>
+
+            <button class="btn btn-outline"
+                    id="applyAttributes"
+                    onclick="applySelectedAttributes()"
+                    disabled>
+
+                Terapkan Atribut dan Simbolisasi
+
+            </button>
+
+            <button class="btn btn-outline"
+                    onclick="clearSelection()">
+
+                Lepaskan Pilihan
+
+            </button>
+
+        </section>
+
+        <!-- KOORDINAT -->
+
+        <section class="panel">
+
+            <h3>
+                <i class="fa-solid fa-location-crosshairs"></i>
+                Koordinat
+            </h3>
+
+            <div class="status-box" id="coordinateInfo">
+
+                Klik lokasi pada peta untuk
+                melihat koordinat.
+
+            </div>
+
+            <button class="btn btn-outline" onclick="locateMe()">
+
+                Lokasi Saya
+
+            </button>
+
+        </section>
+
+        <!-- STATUS -->
+
+        <section class="panel">
+
+            <h3>Status Workspace</h3>
+
+            <div class="status-box" id="status" role="status">
+
+                Memuat workspace...
+
+            </div>
+
+            <p class="hint">
+                Hasil digitasi tersimpan secara lokal
+                pada browser ini, bukan pada database
+                utama BHUMIWANU.
+            </p>
+
+            <p class="hint">
+                Hindari memasukkan data pribadi atau
+                data pertanahan rahasia pada perangkat bersama.
+                Unduh GeoJSON sebagai cadangan.
+            </p>
+
+        </section>
+
+    </div>
+
+</aside>
+
+</main>
+
+<footer>
+
+    <span>BHUMIWANU | Prototype Akademik 2026</span>
+
+    <span id="coordinates">Koordinat: —</span>
+
+</footer>
+
+<!-- MODAL TABEL ATRIBUT -->
+
+<div class="modal"
+     id="attributeModal"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Tabel atribut">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Tabel Atribut Hasil Digitasi</h2>
+
+            <button class="btn btn-danger" onclick="closeTable()">
+
+                Tutup <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="table-search">
+
+            <input type="text"
+                   id="tableSearch"
+                   placeholder="Cari nama atau kategori objek..."
+                   oninput="renderTable()">
+
+        </div>
+
+        <p class="hint">
+
+            Nama dan kategori dapat diedit langsung.
+            Klik ikon simpan pada baris terkait.
+
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>No.</th>
+                        <th>Nama Objek</th>
+                        <th>Kategori</th>
+                        <th>Geometri</th>
+                        <th>Luas (m²)</th>
+                        <th>Panjang (m)</th>
+                        <th>Warna</th>
+                        <th>Aksi</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="attributeBody"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT LIBRARIES -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@mapbox/shp-write@0.4.3/shpwrite.js"></script>
+
+<script>
+
+"use strict";
+
+// ======================================
+// 1. KONFIGURASI
+// ======================================
+
+const HOME = [-7.61, 110.22];
+
+const STORAGE_KEY = "sip_wanurejo_digitasi_v1";
+
+const $ = id => document.getElementById(id);
+
+const numberFormat = new Intl.NumberFormat("id-ID", {
+    maximumFractionDigits: 2
+});
+
+let activeMode = null;
+let modeType = null;
+let selectedLayer = null;
+let objectNumber = 1;
+let boundaryLayer = null;
+let locationLayer = null;
+
+const referenceData = {};
+const referenceGroups = {};
+
+function setStatus(message) {
+    $("status").textContent = message;
+}
+
+function setMode(message) {
+    $("mapMode").textContent = "Mode: " + message;
+}
+
+function safeColor(value) {
+    return /^#[0-9a-f]{6}$/i.test(String(value))
+        ? String(value)
+        : "#D5C3A0";
+}
+
+function safeWeight(value) {
+    const n = Number(value);
+    return Number.isFinite(n)
+        ? Math.max(1, Math.min(10, n))
+        : 3;
+}
+
+function safeOpacity(value) {
+    const n = Number(value ?? 0.35);
+    return Number.isFinite(n)
+        ? Math.max(0, Math.min(1, n))
+        : 0.35;
+}
+
+// ======================================
+// 2. INISIALISASI PETA
+// ======================================
+
+const map = L.map("map", {
+    minZoom: 8,
+    maxZoom: 22
+}).setView(HOME, 15);
+
+const satellite = L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {
+        maxZoom: 22,
+        maxNativeZoom: 19,
+        attribution: "Tiles &copy; Esri and imagery providers"
+    }
+);
+
+const osm = L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom: 22,
+        maxNativeZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+    }
+);
+
+let currentBase = satellite.addTo(map);
+
+$("basemap").onchange = event => {
+
+    map.removeLayer(currentBase);
+
+    currentBase =
+        event.target.value === "satellite"
+        ? satellite
+        : osm;
+
+    currentBase.addTo(map);
+
+};
+
+L.control.scale({
+    imperial: false,
+    metric: true,
+    position: "bottomleft"
+}).addTo(map);
+
+const northControl = L.control({
+    position: "bottomright"
+});
+
+northControl.onAdd = function () {
+
+    const div = L.DomUtil.create("div", "north-arrow");
+
+    div.innerHTML = `
+        N
+        <i class="fa-solid fa-location-arrow"
+           style="transform:rotate(-45deg)"></i>
+    `;
+
+    return div;
+
+};
+
+northControl.addTo(map);
+
+map.createPane("referencePane");
+map.getPane("referencePane").style.zIndex = 350;
+map.getPane("referencePane").style.pointerEvents = "none";
+
+const drawnItems = new L.FeatureGroup().addTo(map);
+
+// ======================================
+// 3. LAYER REFERENSI
+// ======================================
+
+const references = [
+
+    {
+        id: "adm_wanurejo",
+        name: "Batas Desa Wanurejo",
+        color: "#D5C3A0",
+        visible: true,
+        fill: false,
+        weight: 3,
+        dashArray: "8 5"
+    },
+
+    {
+        id: "adm_borobudur",
+        name: "Administrasi Borobudur",
+        color: "#B5B5B5",
+        visible: false,
+        fill: false,
+        weight: 2
+    },
+
+    {
+        id: "persil_wanurejo",
+        name: "Bidang Tanah",
+        color: "#79C9EF",
+        visible: false,
+        fill: false,
+        weight: 1
+    },
+
+    {
+        id: "jaringan_jalan",
+        name: "Jaringan Jalan",
+        color: "#E5A335",
+        visible: false,
+        fill: false,
+        weight: 2
+    },
+
+    {
+        id: "sungai",
+        name: "Jaringan Sungai",
+        color: "#329DD9",
+        visible: false,
+        fill: true,
+        weight: 2
+    },
+
+    {
+        id: "pola_ruang",
+        name: "Rencana Pola Ruang",
+        color: "#A4AAA5",
+        visible: false,
+        fill: true,
+        weight: 1
+    },
+
+    {
+        id: "znt_wanurejo",
+        name: "Zona Nilai Tanah",
+        color: "#DFA0AB",
+        visible: false,
+        fill: true,
+        weight: 1
+    }
+
+];
+
+const zntColors = {
+    "100000-200000": "#FFF9F8",
+    "200000-500000": "#F4D5DA",
+    "500000-1000000": "#DFA0AB",
+    "1000000-2000000": "#BB596C",
+    "2000000-5000000": "#802638"
+};
+
+const zoneColors = {
+    BA: "#97DBF2",
+    "K-3": "#FFA5A5",
+    KT: "#9B9B9B",
+    "PL-3": "#FFC869",
+    "R-3": "#FFF005",
+    "SPU-2": "#9B329B",
+    "SPU-3": "#B94BB9",
+    W: "#FFA5FF"
+};
+
+function referenceStyle(def, feature) {
+
+    const p = feature.properties || {};
+
+    let color = def.color;
+
+    if (def.id === "znt_wanurejo") {
+
+        const key = String(p.ZNT ?? "")
+            .replace(/Rp/gi, "")
+            .replace(/[.,\s]/g, "")
+            .replace(/[–—−]/g, "-");
+
+        color = zntColors[key] || "#CCCCCC";
+
+    }
+
+    if (def.id === "pola_ruang") {
+
+        const code = String(
+            p.KODE_SUBZ || p.KODE_ZON || ""
+        ).trim().toUpperCase();
+
+        color = zoneColors[code] || "#A4AAA5";
+
+    }
+
+    return {
+        pane: "referencePane",
+        color,
+        fillColor: color,
+        weight: def.weight,
+        fill: def.fill,
+        fillOpacity: 0.45,
+        opacity: 0.9,
+        dashArray: def.dashArray || null,
+        interactive: false
+    };
+
+}
+
+async function loadReference(def, checkbox, countText) {
+
+    checkbox.disabled = true;
+
+    countText.textContent = "Memuat...";
+
+    try {
+
+        if (!referenceGroups[def.id]) {
+
+            const response = await fetch(
+                "./data/" + def.id + ".geojson"
+            );
+
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+
+            const data = await response.json();
+
+            if (
+                data.type !== "FeatureCollection" ||
+                !Array.isArray(data.features)
+            ) {
+                throw new Error("GeoJSON tidak valid.");
+            }
+
+            const group = L.geoJSON(data, {
+
+                pane: "referencePane",
+
+                interactive: false,
+
+                style: feature =>
+                    referenceStyle(def, feature),
+
+                pointToLayer: (feature, latlng) =>
+                    L.circleMarker(latlng, {
+                        ...referenceStyle(def, feature),
+                        radius: 3
+                    })
+
+            });
+
+            referenceData[def.id] = data;
+            referenceGroups[def.id] = group;
+
+        }
+
+        const group = referenceGroups[def.id];
+
+        if (checkbox.checked) {
+            group.addTo(map);
+        }
+
+        countText.textContent =
+            numberFormat.format(
+                referenceData[def.id].features.length
+            ) + " fitur";
+
+        if (def.id === "adm_wanurejo") {
+            boundaryLayer = group;
+        }
+
+    } catch (error) {
+
+        checkbox.checked = false;
+
+        countText.textContent =
+            "Gagal dimuat: " + error.message;
+
+    } finally {
+
+        checkbox.disabled = false;
+
+    }
+
+}
+
+function initializeReferences() {
+
+    const tasks = [];
+
+    references.forEach(def => {
+
+        const item = document.createElement("div");
+        item.className = "reference-item";
+
+        const label = document.createElement("label");
+        label.className = "check-row";
+
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.checked = def.visible;
+
+        const countText = document.createElement("div");
+        countText.className = "reference-count";
+        countText.textContent = "Belum dimuat";
+
+        label.append(
+            checkbox,
+            document.createTextNode(def.name)
+        );
+
+        item.append(label, countText);
+
+        $("referenceLayers").append(item);
+
+        checkbox.onchange = async () => {
+
+            if (checkbox.checked) {
+
+                await loadReference(
+                    def,
+                    checkbox,
+                    countText
+                );
+
+            } else if (referenceGroups[def.id]) {
+
+                map.removeLayer(
+                    referenceGroups[def.id]
+                );
+
+            }
+
+        };
+
+        if (def.visible) {
+
+            tasks.push(
+                loadReference(
+                    def,
+                    checkbox,
+                    countText
+                )
+            );
+
+        }
+
+    });
+
+    return Promise.all(tasks);
+
+}
+
+function goHome() {
+
+    if (boundaryLayer?.getBounds().isValid()) {
+
+        map.fitBounds(
+            boundaryLayer.getBounds(),
+            { padding: [25, 25] }
+        );
+
+    } else {
+
+        map.setView(HOME, 15);
+
+    }
+
+}
+
+// ======================================
+// 4. STYLE OBJEK
+// ======================================
+
+function getStyle() {
+
+    return {
+        color: safeColor($("objectColor").value),
+        fillColor: safeColor($("objectColor").value),
+        weight: safeWeight($("lineWeight").value),
+        fillOpacity: Number($("fillOpacity").value) / 100
+    };
+
+}
+
+$("objectColor").oninput = event => {
+
+    $("colorValue").textContent =
+        event.target.value.toUpperCase();
+
+};
+
+$("fillOpacity").oninput = event => {
+
+    $("opacityValue").textContent =
+        event.target.value + "%";
+
+};
+
+function createPointIcon(color) {
+
+    const dot = document.createElement("div");
+
+    dot.style.cssText =
+        "width:16px;height:16px;" +
+        "border:2px solid white;" +
+        "border-radius:50%;" +
+        "box-shadow:0 1px 4px #0008;";
+
+    dot.style.backgroundColor = safeColor(color);
+
+    return L.divIcon({
+        className: "",
+        html: dot,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8]
+    });
+
+}
+
+function applyObjectStyle(layer) {
+
+    const p = layer.feature?.properties || {};
+
+    const style = {
+        color: safeColor(p.warna),
+        fillColor: safeColor(p.warna),
+        weight: safeWeight(p.tebal),
+        fillOpacity: safeOpacity(p.opasitas)
+    };
+
+    if (layer instanceof L.Marker) {
+
+        layer.setIcon(
+            createPointIcon(style.color)
+        );
+
+    } else if (layer.setStyle) {
+
+        layer.setStyle(style);
+
+    }
+
+}
+
+// ======================================
+// 5. MODE DIGITASI
+// ======================================
+
+function updateToolButtons(type = null) {
+
+    document.querySelectorAll("[data-tool]")
+        .forEach(button => {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.tool === type
+            );
+
+        });
+
+}
+
+function ensureVisible() {
+
+    if (!map.hasLayer(drawnItems)) {
+        drawnItems.addTo(map);
+    }
+
+    $("showObjects").checked = true;
+
+}
+
+function cancelMode(silent = false) {
+
+    if (activeMode) {
+
+        if (
+            modeType === "edit" ||
+            modeType === "delete"
+        ) {
+
+            activeMode.revertLayers?.();
+
+        }
+
+        activeMode.disable();
+
+        activeMode = null;
+        modeType = null;
+
+        drawnItems.eachLayer(refreshAttributes);
+
+        updateStatistics();
+
+    }
+
+    updateToolButtons();
+
+    setMode("Navigasi");
+
+    if (!silent) {
+        setStatus("Mode aktif dibatalkan.");
+    }
+
+}
+
+function startDraw(type) {
+
+    cancelMode(true);
+    clearSelection();
+    ensureVisible();
+
+    const style = getStyle();
+
+    if (type === "marker") {
+
+        activeMode = new L.Draw.Marker(map, {
+            icon: createPointIcon(style.color)
+        });
+
+    }
+
+    if (type === "polyline") {
+
+        activeMode = new L.Draw.Polyline(map, {
+            shapeOptions: style
+        });
+
+    }
+
+    if (type === "polygon") {
+
+        activeMode = new L.Draw.Polygon(map, {
+            allowIntersection: false,
+            showArea: true,
+            shapeOptions: style
+        });
+
+    }
+
+    if (type === "rectangle") {
+
+        activeMode = new L.Draw.Rectangle(map, {
+            shapeOptions: style
+        });
+
+    }
+
+    if (!activeMode) return;
+
+    modeType = "draw";
+
+    activeMode.enable();
+
+    updateToolButtons(type);
+
+    const names = {
+        marker: "Digitasi Titik",
+        polyline: "Digitasi Garis",
+        polygon: "Digitasi Poligon",
+        rectangle: "Digitasi Persegi"
+    };
+
+    setMode(names[type]);
+
+    setStatus(
+        "Mode digitasi aktif. Silakan gambar objek pada peta."
+    );
+
+}
+
+// ======================================
+// 6. SNAPPING VERTEX
+// ======================================
+
+function collectCoordinates(coords, output) {
+
+    if (!Array.isArray(coords)) return;
+
+    if (
+        typeof coords[0] === "number" &&
+        typeof coords[1] === "number"
+    ) {
+
+        output.push(
+            L.latLng(coords[1], coords[0])
+        );
+
+        return;
+
+    }
+
+    coords.forEach(item =>
+        collectCoordinates(item, output)
+    );
+
+}
+
+function collectFeatureVertices(feature, output) {
+
+    if (!feature?.geometry) return;
+
+    if (feature.geometry.type === "GeometryCollection") {
+
+        feature.geometry.geometries.forEach(geometry => {
+
+            collectFeatureVertices(
+                { geometry },
+                output
+            );
+
+        });
+
+        return;
+
+    }
+
+    collectCoordinates(
+        feature.geometry.coordinates,
+        output
+    );
+
+}
+
+function getSnapCandidates(excludedLayer) {
+
+    const vertices = [];
+
+    drawnItems.eachLayer(layer => {
+
+        if (layer !== excludedLayer) {
+
+            collectFeatureVertices(
+                layer.toGeoJSON(),
+                vertices
+            );
+
+        }
+
+    });
+
+    Object.entries(referenceGroups)
+        .forEach(([id, group]) => {
+
+            if (!map.hasLayer(group)) return;
+
+            referenceData[id]?.features.forEach(feature => {
+
+                collectFeatureVertices(
+                    feature,
+                    vertices
+                );
+
+            });
+
+        });
+
+    const bounds = map.getBounds().pad(0.15);
+
+    return vertices
+        .filter(latlng => bounds.contains(latlng))
+        .map(latlng => ({
+            latlng,
+            point: map.latLngToContainerPoint(latlng)
+        }));
+
+}
+
+function nearestSnap(latlng, candidates) {
+
+    const tolerance = Number(
+        $("snapDistance").value
+    );
+
+    const origin = map.latLngToContainerPoint(latlng);
+
+    let best = latlng;
+    let distance = tolerance;
+
+    for (const candidate of candidates) {
+
+        const d = origin.distanceTo(
+            candidate.point
+        );
+
+        if (d < distance) {
+
+            best = candidate.latlng;
+            distance = d;
+
+        }
+
+    }
+
+    return L.latLng(best.lat, best.lng);
+
+}
+
+function snapNested(latlngs, candidates) {
+
+    return latlngs.map(item => {
+
+        if (Array.isArray(item)) {
+
+            return snapNested(
+                item,
+                candidates
+            );
+
+        }
+
+        return nearestSnap(
+            item,
+            candidates
+        );
+
+    });
+
+}
+
+function snapLayer(layer) {
+
+    if (!$("snapToggle").checked) return true;
+
+    if (layer instanceof L.Rectangle) {
+
+        // Pertahankan bentuk persegi panjang.
+        return true;
+
+    }
+
+    const candidates = getSnapCandidates(layer);
+
+    if (!candidates.length) return true;
+
+    if (layer instanceof L.Marker) {
+
+        layer.setLatLng(
+            nearestSnap(
+                layer.getLatLng(),
+                candidates
+            )
+        );
+
+        return true;
+
+    }
+
+    if (!layer.getLatLngs) return true;
+
+    const original = layer.getLatLngs();
+
+    layer.setLatLngs(
+        snapNested(original, candidates)
+    );
+
+    try {
+
+        const feature = layer.toGeoJSON();
+
+        if (
+            feature.geometry.type === "Polygon" &&
+            (
+                turf.area(feature) <= 0 ||
+                turf.kinks(feature).features.length
+            )
+        ) {
+
+            throw new Error(
+                "Snapping menghasilkan poligon tidak valid."
+            );
+
+        }
+
+        if (
+            feature.geometry.type === "LineString" &&
+            turf.length(feature) <= 0
+        ) {
+
+            throw new Error(
+                "Snapping menghasilkan garis tanpa panjang."
+            );
+
+        }
+
+        return true;
+
+    } catch (error) {
+
+        layer.setLatLngs(original);
+
+        return false;
+
+    }
+
+}
+
+// ======================================
+// 7. PERHITUNGAN GEOMETRI
+// ======================================
+
+function calculateGeometry(feature) {
+
+    const type = feature.geometry.type;
+
+    let area = 0;
+    let length = 0;
+
+    if (
+        type === "Polygon" ||
+        type === "MultiPolygon"
+    ) {
+
+        area = turf.area(feature);
+
+    }
+
+    if (
+        type === "LineString" ||
+        type === "MultiLineString"
+    ) {
+
+        length = turf.length(feature, {
+            units: "kilometers"
+        }) * 1000;
+
+    }
+
+    return {
+        area_m2: Number(area.toFixed(2)),
+        area_ha: Number((area / 10000).toFixed(6)),
+        length_m: Number(length.toFixed(2)),
+        length_km: Number((length / 1000).toFixed(6))
+    };
+
+}
+
+function refreshAttributes(layer) {
+
+    const feature = layer.toGeoJSON();
+
+    const properties =
+        layer.feature?.properties || {};
+
+    layer.feature = {
+        type: "Feature",
+        geometry: feature.geometry,
+        properties: {
+            ...properties,
+            geometry: feature.geometry.type,
+            ...calculateGeometry(feature)
+        }
+    };
+
+    bindObjectPopup(layer);
+
+}
+
+function bindObjectPopup(layer) {
+
+    const p = layer.feature.properties;
+
+    const div = document.createElement("div");
+
+    const title = document.createElement("strong");
+
+    title.textContent = p.nama || "Objek";
+
+    div.append(title);
+
+    const rows = [
+        ["Kategori", p.kategori],
+        ["Geometri", p.geometry],
+        ["Luas", numberFormat.format(p.area_m2) + " m²"],
+        ["Panjang", numberFormat.format(p.length_m) + " m"]
+    ];
+
+    rows.forEach(([label, value]) => {
+
+        const row = document.createElement("div");
+
+        row.textContent = label + ": " + value;
+
+        div.append(row);
+
+    });
+
+    layer.bindPopup(div);
+
+}
+
+function bindSelection(layer) {
+
+    layer.on("click", () => {
+
+        if (activeMode) {
+            layer.closePopup?.();
+            return;
+        }
+
+        selectObject(layer);
+
+    });
+
+}
+
+// ======================================
+// 8. OBJEK BARU
+// ======================================
+
+map.on(L.Draw.Event.CREATED, event => {
+
+    const layer = event.layer;
+    const style = getStyle();
+
+    const snapSuccess = snapLayer(layer);
+
+    const name = $("objectName").value.trim();
+
+    layer.feature = {
+
+        type: "Feature",
+
+        properties: {
+
+            nama: name || "Objek " + objectNumber,
+
+            kategori: $("category").value,
+
+            warna: style.color,
+
+            tebal: style.weight,
+
+            opasitas: style.fillOpacity,
+
+            bentuk: event.layerType,
+
+            tanggal: new Date().toISOString()
+
+        }
+
+    };
+
+    objectNumber++;
+
+    applyObjectStyle(layer);
+
+    drawnItems.addLayer(layer);
+
+    refreshAttributes(layer);
+
+    bindSelection(layer);
+
+    activeMode = null;
+    modeType = null;
+
+    updateToolButtons();
+
+    setMode("Navigasi");
+
+    updateStatistics();
+
+    selectObject(layer);
+
+    saveLocal(
+        snapSuccess
+            ? "Objek berhasil didigitasi."
+            : "Objek dibuat tanpa snapping karena hasil snapping tidak valid."
+    );
+
+});
+
+// ======================================
+// 9. EDIT DAN HAPUS
+// ======================================
+
+function startEdit() {
+
+    cancelMode(true);
+    clearSelection();
+
+    if (!drawnItems.getLayers().length) {
+
+        setStatus("Belum ada objek untuk diedit.");
+
+        return;
+
+    }
+
+    ensureVisible();
+
+    activeMode = new L.EditToolbar.Edit(map, {
+
+        featureGroup: drawnItems,
+
+        selectedPathOptions: {
+            maintainColor: true,
+            opacity: 0.8
+        }
+
+    });
+
+    modeType = "edit";
+
+    activeMode.enable();
+
+    setMode("Edit Geometri");
+
+    setStatus(
+        "Geser titik atau vertex objek, kemudian klik Simpan Perubahan."
+    );
+
+}
+
+function startDelete() {
+
+    cancelMode(true);
+    clearSelection();
+
+    if (!drawnItems.getLayers().length) {
+
+        setStatus("Belum ada objek untuk dihapus.");
+
+        return;
+
+    }
+
+    ensureVisible();
+
+    activeMode = new L.EditToolbar.Delete(map, {
+        featureGroup: drawnItems
+    });
+
+    modeType = "delete";
+
+    activeMode.enable();
+
+    setMode("Hapus Objek");
+
+    setStatus(
+        "Klik objek yang ingin dihapus, lalu klik Simpan Perubahan."
+    );
+
+}
+
+function saveMode() {
+
+    if (
+        !activeMode ||
+        !["edit", "delete"].includes(modeType)
+    ) {
+
+        setStatus(
+            "Tidak ada perubahan geometri yang perlu disimpan."
+        );
+
+        return;
+
+    }
+
+    let snapFailures = 0;
+
+    if (modeType === "edit") {
+
+        const editedLayers = drawnItems.getLayers()
+            .filter(layer => layer.edited);
+
+        editedLayers.forEach(layer => {
+
+            if (!snapLayer(layer)) {
+                snapFailures++;
+            }
+
+        });
+
+        for (const layer of editedLayers) {
+
+            const feature = layer.toGeoJSON();
+
+            if (
+                feature.geometry.type === "Polygon" &&
+                (
+                    turf.area(feature) <= 0 ||
+                    turf.kinks(feature).features.length
+                )
+            ) {
+
+                setStatus(
+                    "Poligon tidak valid. Perbaiki vertex sebelum menyimpan."
+                );
+
+                return;
+
+            }
+
+            if (
+                feature.geometry.type === "LineString" &&
+                turf.length(feature) <= 0
+            ) {
+
+                setStatus(
+                    "Garis tidak valid. Perbaiki vertex sebelum menyimpan."
+                );
+
+                return;
+
+            }
+
+        }
+
+    }
+
+    activeMode.save();
+    activeMode.disable();
+
+    activeMode = null;
+    modeType = null;
+
+    drawnItems.eachLayer(layer => {
+
+        refreshAttributes(layer);
+        applyObjectStyle(layer);
+
+    });
+
+    clearSelection();
+
+    updateStatistics();
+
+    setMode("Navigasi");
+
+    saveLocal(
+        snapFailures
+            ? "Perubahan disimpan. Sebagian snapping dibatalkan karena geometri tidak valid."
+            : "Perubahan berhasil disimpan."
+    );
+
+}
+
+function clearObjects() {
+
+    cancelMode(true);
+
+    if (!confirm(
+        "Hapus seluruh hasil digitasi dari workspace lokal?"
+    )) return;
+
+    drawnItems.clearLayers();
+
+    clearSelection();
+
+    updateStatistics();
+
+    saveLocal("Seluruh objek digitasi telah dihapus.");
+
+}
+
+$("showObjects").onchange = event => {
+
+    cancelMode(true);
+    clearSelection();
+
+    if (event.target.checked) {
+
+        drawnItems.addTo(map);
+
+    } else {
+
+        map.removeLayer(drawnItems);
+
+    }
+
+};
+
+// ======================================
+// 10. SELEKSI DAN EDIT ATRIBUT
+// ======================================
+
+function selectObject(layer) {
+
+    if (activeMode) return;
+
+    selectedLayer = layer;
+
+    const p = layer.feature.properties;
+
+    $("objectName").value = p.nama || "";
+
+    const category = $("category");
+
+    if (
+        p.kategori &&
+        !Array.from(category.options)
+            .some(option => option.value === p.kategori)
+    ) {
+
+        category.add(
+            new Option(p.kategori, p.kategori)
+        );
+
+    }
+
+    category.value = p.kategori || "Lainnya";
+
+    $("objectColor").value = safeColor(p.warna);
+
+    $("colorValue").textContent =
+        safeColor(p.warna).toUpperCase();
+
+    const weight = String(safeWeight(p.tebal));
+
+    if (
+        !Array.from($("lineWeight").options)
+            .some(option => option.value === weight)
+    ) {
+
+        $("lineWeight").add(
+            new Option(weight, weight)
+        );
+
+    }
+
+    $("lineWeight").value = weight;
+
+    $("fillOpacity").value =
+        Math.round(safeOpacity(p.opasitas) * 100);
+
+    $("opacityValue").textContent =
+        $("fillOpacity").value + "%";
+
+    $("applyAttributes").disabled = false;
+
+    renderSelectedInfo();
+
+}
+
+function renderSelectedInfo() {
+
+    if (!selectedLayer) return;
+
+    const p = selectedLayer.feature.properties;
+
+    const container = $("selectedInfo");
+
+    container.replaceChildren();
+
+    const rows = [
+        ["Nama Objek", p.nama],
+        ["Kategori", p.kategori],
+        ["Geometri", p.geometry],
+        ["Luas", numberFormat.format(p.area_m2) + " m²"],
+        ["Panjang", numberFormat.format(p.length_m) + " m"],
+        ["Warna", p.warna]
+    ];
+
+    rows.forEach(([label, value]) => {
+
+        const row = document.createElement("div");
+        row.className = "object-detail";
+
+        const caption = document.createElement("span");
+        caption.textContent = label;
+
+        const text = document.createElement("strong");
+        text.textContent = value ?? "—";
+
+        row.append(caption, text);
+
+        container.append(row);
+
+    });
+
+}
+
+function applySelectedAttributes() {
+
+    if (!selectedLayer || activeMode) {
+
+        setStatus(
+            "Pilih objek dan selesaikan mode aktif terlebih dahulu."
+        );
+
+        return;
+
+    }
+
+    const p = selectedLayer.feature.properties;
+    const style = getStyle();
+
+    p.nama = $("objectName").value.trim() || p.nama;
+    p.kategori = $("category").value;
+    p.warna = style.color;
+    p.tebal = style.weight;
+    p.opasitas = style.fillOpacity;
+
+    applyObjectStyle(selectedLayer);
+
+    refreshAttributes(selectedLayer);
+
+    renderSelectedInfo();
+
+    saveLocal(
+        "Atribut dan simbolisasi berhasil diperbarui."
+    );
+
+}
+
+function clearSelection() {
+
+    selectedLayer = null;
+
+    $("applyAttributes").disabled = true;
+
+    map.closePopup();
+
+    $("selectedInfo").innerHTML = `
+        <div class="empty-state">
+            <i class="fa-solid fa-arrow-pointer"></i>
+            Klik objek hasil digitasi untuk melihat atribut.
+        </div>
+    `;
+
+}
+
+// ======================================
+// 11. STATISTIK WORKSPACE
+// ======================================
+
+function updateStatistics() {
+
+    let points = 0;
+    let lines = 0;
+    let polygons = 0;
+    let area = 0;
+    let length = 0;
+
+    drawnItems.eachLayer(layer => {
+
+        const feature = layer.toGeoJSON();
+
+        const type = feature.geometry.type;
+
+        const p = calculateGeometry(feature);
+
+        if (type === "Point") points++;
+
+        if (type === "LineString") lines++;
+
+        if (type === "Polygon") polygons++;
+
+        area += p.area_m2;
+        length += p.length_m;
+
+    });
+
+    $("totalCount").textContent =
+        numberFormat.format(
+            drawnItems.getLayers().length
+        );
+
+    $("pointCount").textContent =
+        numberFormat.format(points);
+
+    $("lineCount").textContent =
+        numberFormat.format(lines);
+
+    $("polygonCount").textContent =
+        numberFormat.format(polygons);
+
+    $("totalArea").textContent =
+        numberFormat.format(area) + " m²";
+
+    $("totalHectare").textContent =
+        (area / 10000).toLocaleString("id-ID", {
+            maximumFractionDigits: 6
+        }) + " ha";
+
+    $("totalLength").textContent =
+        numberFormat.format(length) + " m";
+
+}
+
+function zoomObjects() {
+
+    ensureVisible();
+
+    const bounds = drawnItems.getBounds();
+
+    if (bounds.isValid()) {
+
+        map.fitBounds(bounds, {
+            padding: [35, 35],
+            maxZoom: 20
+        });
+
+    } else {
+
+        setStatus("Belum ada objek digitasi.");
+
+    }
+
+}
+
+function zoomLayer(layer) {
+
+    ensureVisible();
+
+    if (layer.getBounds?.().isValid()) {
+
+        map.fitBounds(layer.getBounds(), {
+            padding: [35, 35],
+            maxZoom: 20
+        });
+
+    } else if (layer.getLatLng) {
+
+        map.setView(layer.getLatLng(), 20);
+
+    }
+
+    closeTable();
+
+    selectObject(layer);
+
+    layer.openPopup?.();
+
+}
+
+// ======================================
+// 12. TABEL ATRIBUT
+// ======================================
+
+function showTable() {
+
+    if (activeMode) {
+
+        setStatus(
+            "Selesaikan atau batalkan mode aktif terlebih dahulu."
+        );
+
+        return;
+
+    }
+
+    $("tableSearch").value = "";
+
+    renderTable();
+
+    $("attributeModal").style.display = "flex";
+
+}
+
+function closeTable() {
+
+    $("attributeModal").style.display = "none";
+
+}
+
+function createCell(value) {
+
+    const td = document.createElement("td");
+
+    td.textContent = value ?? "—";
+
+    return td;
+
+}
+
+function createAction(icon, title, handler, danger = false) {
+
+    const button = document.createElement("button");
+
+    button.className =
+        "table-action" + (danger ? " danger" : "");
+
+    button.title = title;
+
+    button.setAttribute("aria-label", title);
+
+    const i = document.createElement("i");
+
+    i.className = icon;
+
+    button.append(i);
+
+    button.onclick = handler;
+
+    return button;
+
+}
+
+function renderTable() {
+
+    const tbody = $("attributeBody");
+
+    tbody.replaceChildren();
+
+    const query = $("tableSearch")
+        .value.trim().toLowerCase();
+
+    let no = 1;
+
+    drawnItems.eachLayer(layer => {
+
+        const p = layer.feature.properties;
+
+        const searchable =
+            String(p.nama || "") + " " +
+            String(p.kategori || "");
+
+        if (
+            query &&
+            !searchable.toLowerCase().includes(query)
+        ) return;
+
+        const tr = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        const categoryCell = document.createElement("td");
+        const colorCell = document.createElement("td");
+        const actions = document.createElement("td");
+
+        const nameInput = document.createElement("input");
+
+        nameInput.type = "text";
+        nameInput.maxLength = 150;
+        nameInput.value = p.nama || "";
+
+        const categoryInput = document.createElement("input");
+
+        categoryInput.type = "text";
+        categoryInput.maxLength = 100;
+        categoryInput.value = p.kategori || "";
+
+        const colorInput = document.createElement("input");
+
+        colorInput.type = "color";
+        colorInput.value = safeColor(p.warna);
+
+        nameCell.append(nameInput);
+        categoryCell.append(categoryInput);
+        colorCell.append(colorInput);
+
+        actions.append(
+
+            createAction(
+                "fa-solid fa-floppy-disk",
+                "Simpan atribut",
+                () => {
+
+                    p.nama =
+                        nameInput.value.trim() ||
+                        p.nama ||
+                        "Objek";
+
+                    p.kategori =
+                        categoryInput.value.trim() ||
+                        "Lainnya";
+
+                    p.warna = safeColor(colorInput.value);
+
+                    applyObjectStyle(layer);
+
+                    refreshAttributes(layer);
+
+                    if (selectedLayer === layer) {
+                        selectObject(layer);
+                    }
+
+                    saveLocal("Atribut objek berhasil disimpan.");
+
+                    renderTable();
+
+                }
+            ),
+
+            createAction(
+                "fa-solid fa-magnifying-glass",
+                "Zoom ke objek",
+                () => zoomLayer(layer)
+            ),
+
+            createAction(
+                "fa-solid fa-trash",
+                "Hapus objek",
+                () => {
+
+                    if (!confirm("Hapus objek ini?")) return;
+
+                    drawnItems.removeLayer(layer);
+
+                    if (selectedLayer === layer) {
+                        clearSelection();
+                    }
+
+                    updateStatistics();
+
+                    saveLocal("Objek berhasil dihapus.");
+
+                    renderTable();
+
+                },
+                true
+            )
+
+        );
+
+        tr.append(
+
+            createCell(no++),
+
+            nameCell,
+
+            categoryCell,
+
+            createCell(p.geometry),
+
+            createCell(
+                numberFormat.format(p.area_m2)
+            ),
+
+            createCell(
+                numberFormat.format(p.length_m)
+            ),
+
+            colorCell,
+
+            actions
+
+        );
+
+        tbody.append(tr);
+
+    });
+
+    if (!tbody.children.length) {
+
+        const tr = document.createElement("tr");
+
+        const td = document.createElement("td");
+
+        td.colSpan = 8;
+
+        td.textContent =
+            "Tidak ada objek yang dapat ditampilkan.";
+
+        tr.append(td);
+
+        tbody.append(tr);
+
+    }
+
+}
+
+$("attributeModal").onclick = event => {
+
+    if (event.target === $("attributeModal")) {
+        closeTable();
+    }
+
+};
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeTable();
+    }
+
+});
+
+// ======================================
+// 13. KOORDINAT DAN LOKASI
+// ======================================
+
+map.on("mousemove", event => {
+
+    $("coordinates").textContent =
+        "Lintang: " +
+        event.latlng.lat.toFixed(6) +
+        " | Bujur: " +
+        event.latlng.lng.toFixed(6);
+
+});
+
+map.on("click", event => {
+
+    $("coordinateInfo").textContent =
+        "Latitude: " +
+        event.latlng.lat.toFixed(6) +
+        "\nLongitude: " +
+        event.latlng.lng.toFixed(6);
+
+});
+
+function locateMe() {
+
+    setStatus("Mencari lokasi perangkat...");
+
+    map.locate({
+        setView: true,
+        maxZoom: 17,
+        enableHighAccuracy: true,
+        timeout: 15000
+    });
+
+}
+
+map.on("locationfound", event => {
+
+    if (locationLayer) {
+        map.removeLayer(locationLayer);
+    }
+
+    locationLayer = L.layerGroup([
+
+        L.circle(event.latlng, {
+            radius: event.accuracy,
+            color: "#092E20",
+            fillColor: "#D5C3A0",
+            fillOpacity: 0.2
+        }),
+
+        L.circleMarker(event.latlng, {
+            radius: 7,
+            color: "white",
+            weight: 3,
+            fillColor: "#092E20",
+            fillOpacity: 1
+        }).bindPopup("Lokasi perangkat")
+
+    ]).addTo(map);
+
+    setStatus(
+        "Lokasi ditemukan. Akurasi sekitar " +
+        numberFormat.format(event.accuracy) +
+        " meter."
+    );
+
+});
+
+map.on("locationerror", () => {
+
+    setStatus(
+        "Lokasi tidak tersedia. Periksa izin lokasi browser."
+    );
+
+});
+
+// ======================================
+// 14. PENYIMPANAN LOKAL
+// ======================================
+
+function getGeoJSON() {
+
+    return drawnItems.toGeoJSON(10);
+
+}
+
+function saveLocal(message = "Workspace tersimpan.") {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(getGeoJSON())
+        );
+
+        setStatus(message);
+
+        return true;
+
+    } catch (error) {
+
+        setStatus(
+            "Perubahan ada pada workspace, tetapi gagal disimpan " +
+            "ke browser. Segera unduh GeoJSON sebagai cadangan."
+        );
+
+        return false;
+
+    }
+
+}
+
+// ======================================
+// 15. VALIDASI GEOJSON
+// ======================================
+
+function validCoordinates(coords) {
+
+    if (!Array.isArray(coords)) return false;
+
+    if (typeof coords[0] === "number") {
+
+        return (
+            coords.length >= 2 &&
+            Number.isFinite(coords[0]) &&
+            Number.isFinite(coords[1]) &&
+            Math.abs(coords[0]) <= 180 &&
+            Math.abs(coords[1]) <= 90
+        );
+
+    }
+
+    return coords.length > 0 &&
+           coords.every(validCoordinates);
+
+}
+
+function addGeoJSON(data) {
+
+    const features = turf.flatten(data).features;
+
+    const supported = [
+        "Point",
+        "LineString",
+        "Polygon"
+    ];
+
+    if (!features.length) {
+
+        throw new Error("GeoJSON tidak memiliki fitur.");
+
+    }
+
+    if (features.length > 10000) {
+
+        throw new Error(
+            "Maksimum 10.000 fitur per proses impor."
+        );
+
+    }
+
+    features.forEach(feature => {
+
+        if (
+            !feature.geometry ||
+            !supported.includes(feature.geometry.type)
+        ) {
+
+            throw new Error(
+                "Terdapat geometri yang tidak didukung."
+            );
+
+        }
+
+        if (
+            !validCoordinates(
+                feature.geometry.coordinates
+            )
+        ) {
+
+            throw new Error(
+                "Koordinat tidak valid. Gunakan WGS 84."
+            );
+
+        }
+
+        if (
+            feature.geometry.type === "LineString" &&
+            (
+                feature.geometry.coordinates.length < 2 ||
+                turf.length(feature) <= 0
+            )
+        ) {
+
+            throw new Error(
+                "Terdapat geometri garis yang tidak valid."
+            );
+
+        }
+
+        if (
+            feature.geometry.type === "Polygon" &&
+            (
+                turf.area(feature) <= 0 ||
+                turf.kinks(feature).features.length
+            )
+        ) {
+
+            throw new Error(
+                "Terdapat geometri poligon yang tidak valid."
+            );
+
+        }
+
+    });
+
+    const group = L.geoJSON({
+
+        type: "FeatureCollection",
+
+        features
+
+    }, {
+
+        style: feature => ({
+
+            color: safeColor(feature.properties?.warna),
+
+            fillColor: safeColor(feature.properties?.warna),
+
+            weight: safeWeight(feature.properties?.tebal),
+
+            fillOpacity: safeOpacity(
+                feature.properties?.opasitas
+            )
+
+        }),
+
+        pointToLayer: (feature, latlng) =>
+
+            L.marker(latlng, {
+
+                icon: createPointIcon(
+                    feature.properties?.warna
+                )
+
+            })
+
+    });
+
+    group.eachLayer(layer => {
+
+        const p = layer.feature.properties || {};
+
+        layer.feature.properties = {
+
+            ...p,
+
+            nama: String(
+                p.nama || "Objek " + objectNumber
+            ),
+
+            kategori: String(
+                p.kategori || "Lainnya"
+            ),
+
+            warna: safeColor(p.warna),
+
+            tebal: safeWeight(p.tebal),
+
+            opasitas: safeOpacity(p.opasitas)
+
+        };
+
+        objectNumber++;
+
+        refreshAttributes(layer);
+
+        bindSelection(layer);
+
+    });
+
+    group.eachLayer(layer => {
+
+        drawnItems.addLayer(layer);
+
+    });
+
+    updateStatistics();
+
+    return features.length;
+
+}
+
+function restoreLocal() {
+
+    try {
+
+        const saved = localStorage.getItem(
+            STORAGE_KEY
+        );
+
+        if (!saved) return true;
+
+        const data = JSON.parse(saved);
+
+        if (data.features?.length) {
+
+            addGeoJSON(data);
+
+        }
+
+        return true;
+
+    } catch (error) {
+
+        setStatus(
+            "Data lokal lama gagal dipulihkan: " +
+            error.message
+        );
+
+        return false;
+
+    }
+
+}
+
+// ======================================
+// 16. IMPORT GEOJSON
+// ======================================
+
+async function importGeoJSON() {
+
+    const file = $("importFile").files[0];
+
+    if (!file) {
+
+        setStatus(
+            "Pilih file GeoJSON terlebih dahulu."
+        );
+
+        return;
+
+    }
+
+    if (file.size > 25 * 1024 * 1024) {
+
+        setStatus(
+            "Ukuran file maksimum 25 MB."
+        );
+
+        return;
+
+    }
+
+    try {
+
+        cancelMode(true);
+
+        const data = JSON.parse(
+            await file.text()
+        );
+
+        const count = addGeoJSON(data);
+
+        ensureVisible();
+
+        zoomObjects();
+
+        $("importFile").value = "";
+
+        saveLocal(
+            count + " fitur berhasil diimpor."
+        );
+
+    } catch (error) {
+
+        setStatus(
+            "Import gagal: " + error.message
+        );
+
+    }
+
+}
+
+// ======================================
+// 17. DOWNLOAD FILE
+// ======================================
+
+function downloadFile(blob, filename) {
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    document.body.append(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 2000);
+
+}
+
+function checkExport() {
+
+    if (activeMode) {
+
+        setStatus(
+            "Selesaikan atau batalkan mode aktif sebelum ekspor."
+        );
+
+        return false;
+
+    }
+
+    if (!drawnItems.getLayers().length) {
+
+        setStatus(
+            "Belum ada hasil digitasi untuk diekspor."
+        );
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+// ======================================
+// 18. EXPORT GEOJSON
+// ======================================
+
+function downloadGeoJSON() {
+
+    if (!checkExport()) return;
+
+    const data = getGeoJSON();
+
+    const blob = new Blob(
+
+        [JSON.stringify(data, null, 2)],
+
+        { type: "application/geo+json" }
+
+    );
+
+    downloadFile(
+        blob,
+        "BHUMIWANU_Digitasi.geojson"
+    );
+
+    setStatus("GeoJSON berhasil disiapkan.");
+
+}
+
+// ======================================
+// 19. EXPORT SHAPEFILE
+// ======================================
+
+async function downloadShapefile() {
+
+    if (!checkExport()) return;
+
+    try {
+
+        const writer = window.shpwrite;
+
+        if (!writer || typeof writer.zip !== "function") {
+
+            throw new Error(
+                "Library Shapefile tidak berhasil dimuat."
+            );
+
+        }
+
+        const data = getGeoJSON();
+
+        data.features.forEach(feature => {
+
+            const p = feature.properties;
+
+            feature.properties = {
+
+                nama: String(p.nama || ""),
+
+                kategori: String(p.kategori || ""),
+
+                warna: String(p.warna || ""),
+
+                tebal: Number(p.tebal || 3),
+
+                luas_m2: Number(p.area_m2 || 0),
+
+                luas_ha: Number(p.area_ha || 0),
+
+                panjang_m: Number(p.length_m || 0)
+
+            };
+
+        });
+
+        const result = await writer.zip(data, {
+
+            folder: "BHUMIWANU",
+
+            outputType: "blob",
+
+            compression: "DEFLATE",
+
+            types: {
+
+                point: "Titik_Wanurejo",
+
+                polyline: "Garis_Wanurejo",
+
+                polygon: "Poligon_Wanurejo"
+
+            }
+
+        });
+
+        let blob;
+
+        if (result instanceof Blob) {
+
+            blob = result;
+
+        } else if (
+            result instanceof ArrayBuffer ||
+            ArrayBuffer.isView(result)
+        ) {
+
+            blob = new Blob(
+                [result],
+                { type: "application/zip" }
+            );
+
+        } else {
+
+            throw new Error(
+                "Format keluaran ZIP tidak dikenali."
+            );
+
+        }
+
+        const signature = new Uint8Array(
+            await blob.slice(0, 4).arrayBuffer()
+        );
+
+        if (
+            signature[0] !== 80 ||
+            signature[1] !== 75
+        ) {
+
+            throw new Error(
+                "File keluaran bukan arsip ZIP yang valid."
+            );
+
+        }
+
+        downloadFile(
+            blob,
+            "BHUMIWANU_Shapefile.zip"
+        );
+
+        setStatus(
+            "Shapefile ZIP berhasil disiapkan."
+        );
+
+    } catch (error) {
+
+        setStatus(
+            "Ekspor Shapefile gagal: " +
+            error.message +
+            ". Gunakan GeoJSON sebagai alternatif."
+        );
+
+    }
+
+}
+
+// ======================================
+// 20. EXPORT CSV
+// ======================================
+
+function csvCell(value) {
+
+    let text = String(value ?? "");
+
+    // Mencegah interpretasi formula pada spreadsheet.
+
+    if (/^[\s]*[=+\-@]/.test(text)) {
+        text = "'" + text;
+    }
+
+    return '"' + text.replace(/"/g, '""') + '"';
+
+}
+
+function downloadCSV() {
+
+    if (!checkExport()) return;
+
+    const fields = [
+        "nama",
+        "kategori",
+        "geometry",
+        "area_m2",
+        "area_ha",
+        "length_m",
+        "length_km",
+        "warna",
+        "tebal"
+    ];
+
+    const rows = [
+        fields.map(csvCell).join(",")
+    ];
+
+    getGeoJSON().features.forEach(feature => {
+
+        const p = feature.properties || {};
+
+        rows.push(
+            fields.map(field =>
+                csvCell(p[field])
+            ).join(",")
+        );
+
+    });
+
+    const blob = new Blob(
+
+        ["\uFEFF" + rows.join("\r\n")],
+
+        { type: "text/csv;charset=utf-8" }
+
+    );
+
+    downloadFile(
+        blob,
+        "BHUMIWANU_Tabel_Atribut.csv"
+    );
+
+    setStatus(
+        "Tabel atribut CSV berhasil disiapkan."
+    );
+
+}
+
+// ======================================
+// 21. INISIALISASI WORKSPACE
+// ======================================
+
+async function initializeWorkspace() {
+
+    if (!window.turf || !L.Draw) {
+
+        setStatus(
+            "Library GIS gagal dimuat. " +
+            "Periksa koneksi internet dan muat ulang halaman."
+        );
+
+        return;
+
+    }
+
+    const restored = restoreLocal();
+
+    updateStatistics();
+
+    await initializeReferences();
+
+    if (drawnItems.getLayers().length) {
+
+        zoomObjects();
+
+    } else {
+
+        goHome();
+
+    }
+
+    map.invalidateSize();
+
+    if (restored) {
+
+        setStatus(
+            "Workspace siap digunakan.\n" +
+            drawnItems.getLayers().length +
+            " objek tersedia pada penyimpanan lokal."
+        );
+
+    }
+
+}
+
+window.addEventListener("resize", () => {
+
+    map.invalidateSize();
+
+});
+
+initializeWorkspace();
+
+</script>
+
+</body>
+</html>

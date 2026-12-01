@@ -1,0 +1,2928 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BHUMIWANU | Peta Interaktif</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+:root {
+    --green: #092E20;
+    --dark: #061D15;
+    --gold: #D5C3A0;
+    --ivory: #F4F3EE;
+    --white: #FFFFFF;
+    --text: #23372D;
+    --muted: #68756D;
+    --border: #DDE2D9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--ivory);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: .85;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+header {
+    min-height: 76px;
+    background: var(--dark);
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold);
+}
+
+.subtitle {
+    font-size: 10px;
+    color: #CCD9D0;
+    margin-top: 3px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.nav a:hover,
+.nav-active {
+    color: var(--gold);
+}
+
+main {
+    display: flex;
+    height: calc(100dvh - 108px);
+    min-height: 400px;
+}
+
+.sidebar {
+    width: 285px;
+    flex-shrink: 0;
+    overflow: auto;
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 20px;
+}
+
+.rightbar {
+    width: 310px;
+    flex-shrink: 0;
+    overflow: auto;
+    background: white;
+    border-left: 1px solid var(--border);
+}
+
+.map-wrapper {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green);
+    margin: 0 0 13px;
+}
+
+.section-title i {
+    margin-right: 5px;
+}
+
+.section {
+    padding-bottom: 19px;
+    margin-bottom: 19px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section:last-child {
+    border-bottom: none;
+}
+
+.search-box {
+    display: flex;
+    gap: 6px;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--border);
+    padding: 11px;
+    border-radius: 6px;
+    background: var(--ivory);
+    outline-color: var(--green);
+}
+
+.search-box button {
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 13px;
+}
+
+#searchMessage {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 9px;
+    line-height: 1.6;
+}
+
+.layer-item {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px;
+    margin-bottom: 8px;
+}
+
+.layer-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--green);
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.layer-count {
+    color: var(--muted);
+    font-size: 10px;
+    margin: 5px 0 0 25px;
+}
+
+.opacity-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 9px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+input[type="range"] {
+    accent-color: var(--green);
+    width: 100%;
+    min-width: 0;
+}
+
+select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    background: white;
+    color: var(--text);
+}
+
+.primary-button {
+    width: 100%;
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 9px;
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.tool-button {
+    background: white;
+    color: var(--green);
+    border: 1px solid var(--border);
+    padding: 12px 5px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.tool-button i {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.tool-button.active {
+    background: var(--green);
+    color: var(--gold);
+}
+
+.measure-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.measure-actions button {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--border);
+    background: var(--ivory);
+    color: var(--green);
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+#measureResult {
+    font-size: 11px;
+    color: var(--green);
+    line-height: 1.7;
+    padding: 10px;
+    margin-top: 10px;
+    background: var(--ivory);
+    border-radius: 6px;
+    white-space: pre-line;
+}
+
+.legend-group {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    padding: 10px;
+}
+
+.legend-group summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--green);
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 9px 0;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.swatch {
+    width: 23px;
+    height: 13px;
+    border: 1px solid #999;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.legend-line {
+    width: 23px;
+    flex-shrink: 0;
+}
+
+.legend-note {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 9px;
+}
+
+#status {
+    background: var(--ivory);
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 11px;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.detail-header {
+    background: var(--green);
+    color: white;
+    padding: 23px 20px;
+}
+
+.detail-header small {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.detail-header h2 {
+    margin: 9px 0 0;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.detail-content {
+    padding: 20px;
+}
+
+.empty-state {
+    padding: 35px 8px;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 12px;
+}
+
+.empty-state i {
+    font-size: 38px;
+    color: #A2B4A8;
+    margin-bottom: 15px;
+}
+
+.detail-row {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.detail-label {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.detail-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+.status-complete {
+    color: #216E43;
+    background: #E8F3EA;
+    padding: 5px 9px;
+    border-radius: 4px;
+    display: inline-block;
+    font-size: 11px;
+}
+
+.status-verify {
+    color: #80611D;
+    background: #F5EEDB;
+    padding: 5px 9px;
+    border-radius: 4px;
+    display: inline-block;
+    font-size: 11px;
+}
+
+.detail-note {
+    margin-top: 20px;
+    background: var(--ivory);
+    padding: 13px;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+    border-left: 3px solid var(--gold);
+}
+
+.clear-button {
+    margin-top: 16px;
+    border: 1px solid var(--border);
+    color: var(--green);
+    background: white;
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.map-info {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 500;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px 15px;
+    font-size: 10px;
+    line-height: 1.7;
+    pointer-events: none;
+}
+
+.map-info strong {
+    display: block;
+    color: var(--green);
+    font-size: 13px;
+}
+
+.north-arrow {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    text-align: center;
+    padding: 8px 12px;
+    color: var(--green);
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.north-arrow i {
+    display: block;
+    font-size: 23px;
+    margin-top: 4px;
+}
+
+.popup-title {
+    font-weight: 800;
+    color: var(--green);
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+
+.popup-row {
+    font-size: 11px;
+    margin: 6px 0;
+}
+
+.leaflet-popup-content {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-width: 180px;
+}
+
+.insight-card {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 20px;
+}
+
+.insight-card h3 {
+    font-size: 13px;
+    color: var(--green);
+    margin: 0 0 8px;
+}
+
+.insight-card h4 {
+    font-size: 11px;
+    color: var(--green);
+    margin: 15px 0 8px;
+}
+
+.insight-card p {
+    font-size: 10px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.insight-row {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.insight-label {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.insight-value {
+    font-size: 10px;
+    color: var(--muted);
+    margin: 5px 0;
+}
+
+.insight-track {
+    background: #DDE2D9;
+    height: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.insight-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+footer {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    background: var(--dark);
+    color: #D0D9D3;
+    font-size: 10px;
+}
+
+.error {
+    color: #B42318;
+}
+
+#printLegend {
+    display: none;
+}
+
+@media(max-width: 1100px) {
+    .sidebar {
+        width: 240px;
+        padding: 15px;
+    }
+
+    .rightbar {
+        width: 255px;
+    }
+
+    .nav {
+        gap: 12px;
+    }
+}
+
+@media(max-width: 760px) {
+    header {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .nav {
+        font-size: 10px;
+        flex-wrap: wrap;
+    }
+
+    main {
+        height: auto;
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-height: 330px;
+    }
+
+    .map-wrapper {
+        height: 60vh;
+        min-height: 350px;
+        flex: none;
+    }
+
+    .rightbar {
+        width: 100%;
+        max-height: 600px;
+    }
+
+    footer {
+        height: auto;
+        padding: 10px;
+        gap: 10px;
+    }
+}
+
+@page {
+    size: A4 landscape;
+    margin: 10mm;
+}
+
+@media print {
+    header,
+    footer,
+    .sidebar,
+    .rightbar,
+    .leaflet-control-zoom {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    body::before {
+        content: "BHUMIWANU | Peta Indikatif Desa Wanurejo";
+        display: block;
+        color: #092E20;
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    main {
+        display: block;
+        height: 125mm;
+        min-height: 0;
+    }
+
+    .map-wrapper {
+        width: 100%;
+        height: 125mm;
+    }
+
+    #printLegend {
+        display: block;
+        font-size: 9px;
+        margin-top: 8px;
+        columns: 4;
+    }
+
+    #printLegend .legend-group {
+        break-inside: avoid;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <a href="./index.html">
+        <div class="brand">BHUMIWANU</div>
+        <div class="subtitle">
+            Digital Land Information System of Wanurejo
+        </div>
+    </a>
+
+    <nav class="nav">
+        <a href="./index.html">
+            <i class="fa-solid fa-house"></i> Beranda
+        </a>
+
+        <a href="./index.html#dashboard">
+            Dashboard
+        </a>
+
+        <a href="./peta.html" class="nav-active">
+            Ruang Peta
+        </a>
+
+        <a href="./olah_spasial.html">
+            Olah Spasial
+        </a>
+    </nav>
+</header>
+
+<main>
+
+<!-- PANEL KIRI -->
+
+<aside class="sidebar">
+
+    <div class="section">
+        <h2 class="section-title">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Pencarian Persil
+        </h2>
+
+        <div class="search-box">
+            <input id="searchInput"
+                   placeholder="Contoh: WNR-0001"
+                   autocomplete="off"
+                   aria-label="ID persil">
+
+            <button id="searchButton"
+                    aria-label="Cari persil">
+                <i class="fa-solid fa-search"></i>
+            </button>
+        </div>
+
+        <div id="searchMessage">
+            Memuat indeks pencarian persil...
+        </div>
+    </div>
+
+    <!-- ALAT PETA -->
+
+    <div class="section">
+        <h2 class="section-title">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            Alat Peta
+        </h2>
+
+        <div class="tool-grid">
+
+            <button class="tool-button" id="measureDistance">
+                <i class="fa-solid fa-ruler"></i>
+                Ukur Jarak
+            </button>
+
+            <button class="tool-button" id="measureArea">
+                <i class="fa-solid fa-draw-polygon"></i>
+                Ukur Luas
+            </button>
+
+            <button class="tool-button" id="locateMe">
+                <i class="fa-solid fa-location-crosshairs"></i>
+                Lokasi Saya
+            </button>
+
+            <button class="tool-button" id="printMap">
+                <i class="fa-solid fa-print"></i>
+                Cetak Peta
+            </button>
+
+        </div>
+
+        <div class="measure-actions">
+            <button id="finishMeasure">
+                Selesai
+            </button>
+
+            <button id="undoMeasure">
+                Urungkan
+            </button>
+
+            <button id="clearMeasure">
+                Hapus
+            </button>
+        </div>
+
+        <div id="measureResult" role="status">
+            Pilih alat untuk melakukan pengukuran.
+        </div>
+    </div>
+
+    <!-- LAYER -->
+
+    <div class="section">
+        <h2 class="section-title">
+            <i class="fa-solid fa-layer-group"></i>
+            Layer Peta
+        </h2>
+
+        <div id="layers"></div>
+    </div>
+
+    <!-- BASEMAP -->
+
+    <div class="section">
+        <h2 class="section-title">
+            <i class="fa-solid fa-map"></i>
+            Peta Dasar
+        </h2>
+
+        <select id="base" aria-label="Peta dasar">
+            <option value="osm">OpenStreetMap</option>
+            <option value="sat">Citra Satelit</option>
+        </select>
+
+        <button id="home" class="primary-button">
+            <i class="fa-solid fa-location-crosshairs"></i>
+            Ke Wanurejo
+        </button>
+    </div>
+
+    <!-- LEGENDA -->
+
+    <div class="section">
+        <h2 class="section-title">
+            <i class="fa-solid fa-list"></i>
+            Legenda
+        </h2>
+
+        <div id="legend"></div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">Status Data</h2>
+
+        <div id="status" role="status">
+            Memuat dataset spasial...
+        </div>
+    </div>
+
+</aside>
+
+<!-- PANEL TENGAH -->
+
+<div class="map-wrapper">
+
+    <div id="map"></div>
+
+    <div class="map-info">
+        <strong>Desa Wanurejo</strong>
+        Kecamatan Borobudur, Magelang
+        <div id="parcelCount">
+            Memuat persil...
+        </div>
+    </div>
+
+</div>
+
+<!-- PANEL KANAN -->
+
+<aside class="rightbar">
+
+    <div class="detail-header">
+        <small>BHUMIWANU WEBGIS</small>
+        <h2 id="detailTitle">
+            Informasi Objek
+        </h2>
+    </div>
+
+    <div id="detailContent" class="detail-content">
+
+        <div class="empty-state">
+            <i class="fa-solid fa-map-location-dot"></i>
+
+            <div>
+                Pilih objek pada peta atau cari ID persil
+                untuk menampilkan informasi pertanahan.
+            </div>
+        </div>
+
+    </div>
+
+</aside>
+
+</main>
+
+<div id="printLegend"></div>
+
+<footer>
+    <span>BHUMIWANU | Prototype Akademik 2026</span>
+    <span id="coordinates">Koordinat: —</span>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
+
+<script>
+"use strict";
+
+// ==========================================
+// 1. INISIALISASI PETA
+// ==========================================
+
+const map = L.map("map", {
+    minZoom: 8,
+    maxZoom: 19,
+    zoomControl: true
+}).setView([-7.61, 110.22], 14);
+
+const bases = {
+    osm: L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ),
+
+    sat: L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+            maxZoom: 19,
+            attribution: "Tiles &copy; Esri and imagery providers"
+        }
+    )
+};
+
+let currentBase = bases.osm.addTo(map);
+
+document.getElementById("base").onchange = event => {
+    map.removeLayer(currentBase);
+    currentBase = bases[event.target.value].addTo(map);
+};
+
+L.control.scale({
+    imperial: false,
+    metric: true,
+    position: "bottomleft"
+}).addTo(map);
+
+map.on("mousemove", event => {
+    document.getElementById("coordinates").textContent =
+        "Lintang: " + event.latlng.lat.toFixed(6) +
+        " | Bujur: " + event.latlng.lng.toFixed(6);
+});
+
+// ==========================================
+// 2. NORTH ARROW
+// ==========================================
+
+const northControl = L.control({
+    position: "bottomright"
+});
+
+northControl.onAdd = function () {
+    const div = L.DomUtil.create("div", "north-arrow");
+
+    div.innerHTML = `
+        N
+        <i class="fa-solid fa-location-arrow"
+           style="transform:rotate(-45deg)"></i>
+    `;
+
+    return div;
+};
+
+northControl.addTo(map);
+
+// ==========================================
+// 3. KLASIFIKASI POLA RUANG
+// ==========================================
+
+/*
+Warna yang belum terverifikasi menggunakan
+warna netral sementara.
+
+Acuan yang akan digunakan:
+Permen ATR/BPN Nomor 14 Tahun 2021.
+*/
+
+const zones = {
+    BA: ["Badan Air", "#97DBF2"],
+    BJ: ["Badan Jalan", "#A4AAA5"],
+    CB: ["Cagar Budaya", "#A4AAA5"],
+    K: ["Perdagangan dan Jasa", "#FFA5A5"],
+    KT: ["Perkantoran", "#9B9B9B"],
+    P: ["Pertanian", "#A4AAA5"],
+    PL: ["Peruntukan Lainnya", "#A4AAA5"],
+    R: ["Perumahan", "#FFF005"],
+    RTH: ["Ruang Terbuka Hijau", "#A4AAA5"],
+    SPU: ["Sarana Pelayanan Umum", "#A4AAA5"],
+    W: ["Pariwisata", "#FFA5FF"]
+};
+
+const subzoneColors = {
+    BA: "#97DBF2",
+    K: "#A4AAA5",
+    "K-3": "#FFA5A5",
+    KT: "#9B9B9B",
+    "PL-3": "#FFC869",
+    "R-3": "#FFF005",
+    "SPU-2": "#9B329B",
+    "SPU-3": "#B94BB9",
+    W: "#FFA5FF"
+};
+
+const actualZones = new Map();
+
+function normalize(value) {
+    return String(value ?? "").trim().toUpperCase();
+}
+
+function zoneCode(properties) {
+    return normalize(properties.KODE_ZON);
+}
+
+function subzoneCode(properties) {
+    return normalize(properties.KODE_SUBZ) ||
+           zoneCode(properties);
+}
+
+function zoneColor(properties) {
+    const sub = subzoneCode(properties);
+
+    return subzoneColors[sub] || "#A4AAA5";
+}
+
+// ==========================================
+// 4. KLASIFIKASI ZONA NILAI TANAH
+// ==========================================
+
+const znt = {
+    "100000-200000": "#FFF9F8",
+    "200000-500000": "#F4D5DA",
+    "500000-1000000": "#DFA0AB",
+    "1000000-2000000": "#BB596C",
+    "2000000-5000000": "#802638"
+};
+
+const numberFormat = new Intl.NumberFormat("id-ID", {
+    maximumFractionDigits: 2
+});
+
+function normalizeZNT(value) {
+    return String(value ?? "")
+        .replace(/Rp/gi, "")
+        .replace(/[.,\s]/g, "")
+        .replace(/[–—−]/g, "-")
+        .trim();
+}
+
+function formatZNT(value) {
+    const key = normalizeZNT(value);
+
+    if (!Object.prototype.hasOwnProperty.call(znt, key)) {
+        return "Belum terklasifikasi";
+    }
+
+    const parts = key.split("-").map(Number);
+
+    return "Rp" + numberFormat.format(parts[0]) +
+           " – Rp" + numberFormat.format(parts[1]);
+}
+
+function classifyParcelZNT(value) {
+    if (isEmpty(value)) {
+        return "Belum tersedia";
+    }
+
+    const n = Number(value);
+
+    if (!Number.isFinite(n)) {
+        return "Perlu verifikasi";
+    }
+
+    if (n >= 100000 && n < 200000) {
+        return formatZNT("100000-200000");
+    }
+
+    if (n >= 200000 && n < 500000) {
+        return formatZNT("200000-500000");
+    }
+
+    if (n >= 500000 && n < 1000000) {
+        return formatZNT("500000-1000000");
+    }
+
+    if (n >= 1000000 && n < 2000000) {
+        return formatZNT("1000000-2000000");
+    }
+
+    if (n >= 2000000 && n <= 5000000) {
+        return formatZNT("2000000-5000000");
+    }
+
+    return "Di luar lima kelas ZNT";
+}
+
+// ==========================================
+// 5. KLASIFIKASI JARINGAN JALAN
+// ==========================================
+
+function road(properties) {
+    const name = String(
+        properties.NAMOBJ ?? ""
+    ).toLowerCase();
+
+    const order = String(properties.ORDE03 ?? "");
+
+    if (
+        name.includes("kereta") ||
+        order === "22021000"
+    ) {
+        return ["Jalur Kereta", "#555555", 2];
+    }
+
+    if (name.includes("arteri")) {
+        return ["Jalan Arteri", "#A62C36", 5];
+    }
+
+    if (
+        name.includes("kolektor") ||
+        order === "22011200"
+    ) {
+        return ["Jalan Kolektor", "#D95335", 4];
+    }
+
+    if (
+        name.includes("lokal") ||
+        order === "22011300"
+    ) {
+        return ["Jalan Lokal", "#E5A335", 2.5];
+    }
+
+    return ["Jaringan Lainnya", "#888888", 2];
+}
+
+function polygon(color, fillColor, weight, fillOpacity) {
+    return {
+        color,
+        fillColor,
+        weight,
+        fillOpacity,
+        opacity: 1
+    };
+}
+
+// ==========================================
+// 6. DEFINISI TUJUH LAYER
+// ==========================================
+
+const defs = [
+
+    {
+        id: "pola_ruang",
+        name: "Rencana Pola Ruang",
+        visible: false,
+        order: 10,
+
+        style: p => polygon(
+            "#777777",
+            zoneColor(p),
+            0.7,
+            0.85
+        )
+    },
+
+    {
+        id: "znt_wanurejo",
+        name: "Zona Nilai Tanah",
+        visible: false,
+        order: 11,
+
+        style: p => polygon(
+            "#9A6973",
+            znt[normalizeZNT(p.ZNT)] || "#CCCCCC",
+            0.8,
+            0.9
+        )
+    },
+
+    {
+        id: "persil_wanurejo",
+        name: "Bidang Tanah",
+        visible: true,
+        order: 20,
+
+        style: p => polygon(
+            "#4682A9",
+            "#B4DEF4",
+            1.1,
+            0.12
+        )
+    },
+
+    {
+        id: "sungai",
+        name: "Jaringan Sungai",
+        visible: true,
+        order: 30,
+
+        style: p => polygon(
+            "#329DD9",
+            "#79C9EF",
+            2,
+            0.65
+        )
+    },
+
+    {
+        id: "jaringan_jalan",
+        name: "Jaringan Jalan",
+        visible: true,
+        order: 40,
+
+        style: p => ({
+            color: road(p)[1],
+            weight: road(p)[2],
+            opacity: 1,
+            dashArray: road(p)[0] === "Jalur Kereta"
+                ? "6 4"
+                : null
+        })
+    },
+
+    {
+        id: "adm_borobudur",
+        name: "Administrasi Borobudur",
+        visible: true,
+        order: 50,
+
+        style: p => ({
+            color: "#555555",
+            weight: 1.6,
+            dashArray: "7 5",
+            fill: false,
+            opacity: 1
+        })
+    },
+
+    {
+        id: "adm_wanurejo",
+        name: "Administrasi Wanurejo",
+        visible: true,
+        order: 60,
+
+        style: p => ({
+            color: "#793AB0",
+            weight: 3,
+            fill: false,
+            opacity: 1
+        })
+    }
+
+];
+
+// ==========================================
+// 7. VARIABEL SISTEM
+// ==========================================
+
+const loaded = {};
+const datasets = {};
+const active = {};
+const checks = {};
+const opacityValues = {};
+const parcelIndex = new Map();
+
+const errors = [];
+
+let count = 0;
+let finished = 0;
+let unknownZNT = false;
+
+let selectedLayer = null;
+let selectedId = null;
+let selectedFeature = null;
+
+let measureMode = null;
+let measurePoints = [];
+let locationLayer = null;
+
+const legend = document.getElementById("legend");
+const statusBox = document.getElementById("status");
+
+const detailTitle =
+    document.getElementById("detailTitle");
+
+const detailContent =
+    document.getElementById("detailContent");
+
+const searchMessage =
+    document.getElementById("searchMessage");
+
+const measureResult =
+    document.getElementById("measureResult");
+
+function isEmpty(value) {
+    return value === null ||
+           value === undefined ||
+           String(value).trim() === "";
+}
+
+// ==========================================
+// 8. ATRIBUT PUBLIK
+// ==========================================
+
+const parcelFields = {
+    id_persil: "ID Persil",
+    tahun_data: "Tahun Data",
+    luas_tanah: "Luas Tanah",
+    luas_bangunan: "Luas Bangunan",
+    jenis_tanah: "Jenis Tanah",
+    jenis_bangunan: "Jenis Bangunan",
+    nilai_znt: "Nilai Tanah",
+    status_data: "Status Data"
+};
+
+const generalFields = {
+    NAMOBJ: "Nama Objek",
+    WADMKC: "Kecamatan",
+    WADMKD: "Desa",
+    KECAMATAN: "Kecamatan",
+    DESA: "Desa",
+    KODE_ZON: "Kode Zona",
+    NAMA_ZON: "Nama Zona",
+    KODE_SUBZ: "Kode Subzona",
+    NAMA_SUBZ: "Nama Subzona",
+    ZNT: "Rentang Nilai Tanah",
+    LUAS_HA: "Luas Atribut (ha)",
+    FUNGSI: "Fungsi",
+    STATUS: "Status Rencana"
+};
+
+function formatValue(key, value) {
+
+    if (isEmpty(value)) {
+        return "Belum tersedia";
+    }
+
+    if (
+        key === "luas_tanah" ||
+        key === "luas_bangunan"
+    ) {
+        const n = Number(value);
+
+        return Number.isFinite(n) && n >= 0
+            ? numberFormat.format(n) + " m²"
+            : "Perlu verifikasi";
+    }
+
+    if (key === "nilai_znt") {
+        const n = Number(value);
+
+        return Number.isFinite(n) && n > 0
+            ? "Rp" + numberFormat.format(n)
+            : "Perlu verifikasi";
+    }
+
+    if (key === "ZNT") {
+        return formatZNT(value);
+    }
+
+    return String(value);
+}
+
+function createDetailRow(label, value, className) {
+    const row = document.createElement("div");
+    row.className = "detail-row";
+
+    const caption = document.createElement("span");
+    caption.className = "detail-label";
+    caption.textContent = label;
+
+    const text = document.createElement("div");
+    text.className = className || "detail-value";
+    text.textContent = value;
+
+    row.append(caption, text);
+
+    return row;
+}
+
+// ==========================================
+// 9. PANEL INFORMASI OBJEK
+// ==========================================
+
+function showDetail(def, feature) {
+
+    const p = feature.properties || {};
+    const isParcel = def.id === "persil_wanurejo";
+
+    const fields = isParcel
+        ? parcelFields
+        : generalFields;
+
+    detailTitle.textContent = isParcel
+        ? String(p.id_persil || "Detail Persil")
+        : def.name;
+
+    detailContent.replaceChildren();
+
+    let found = false;
+
+    for (const [key, label] of Object.entries(fields)) {
+
+        const value = p[key];
+
+        if (!isParcel && isEmpty(value)) {
+            continue;
+        }
+
+        found = true;
+
+        let className = "detail-value";
+
+        if (key === "status_data") {
+            className = normalize(value) === "LENGKAP"
+                ? "status-complete"
+                : "status-verify";
+        }
+
+        detailContent.append(
+            createDetailRow(
+                label,
+                formatValue(key, value),
+                className
+            )
+        );
+    }
+
+    if (isParcel) {
+        detailContent.append(
+            createDetailRow(
+                "Kelas Nilai Tanah",
+                classifyParcelZNT(p.nilai_znt)
+            )
+        );
+    }
+
+    if (!found) {
+        const empty = document.createElement("p");
+        empty.textContent = "Informasi atribut tidak tersedia.";
+        detailContent.append(empty);
+    }
+
+    if (isParcel) {
+        renderInsight(feature);
+    }
+
+    const note = document.createElement("div");
+    note.className = "detail-note";
+
+    note.textContent = isParcel
+        ? "Informasi bersifat indikatif untuk kepentingan akademik, bukan bukti legal kepemilikan tanah. Satuan nilai tanah mengikuti metadata sumber."
+        : "Informasi berdasarkan dataset spasial yang tersedia dan bukan penetapan tata ruang resmi.";
+
+    detailContent.append(note);
+
+    const button = document.createElement("button");
+    button.className = "clear-button";
+    button.textContent = "Tutup Informasi";
+    button.onclick = clearSelection;
+
+    detailContent.append(button);
+}
+
+// ==========================================
+// 10. POPUP RINGKAS
+// ==========================================
+
+function makePopup(def, properties) {
+
+    const p = properties || {};
+    const div = document.createElement("div");
+
+    const title = document.createElement("div");
+    title.className = "popup-title";
+
+    title.textContent = def.id === "persil_wanurejo"
+        ? String(p.id_persil || "Bidang Tanah")
+        : def.name;
+
+    div.append(title);
+
+    const fields = def.id === "persil_wanurejo"
+        ? {
+            luas_tanah: "Luas Tanah",
+            jenis_tanah: "Jenis Tanah",
+            nilai_znt: "Nilai Tanah",
+            status_data: "Status Data"
+        }
+        : generalFields;
+
+    for (const [key, label] of Object.entries(fields)) {
+
+        if (
+            def.id !== "persil_wanurejo" &&
+            isEmpty(p[key])
+        ) {
+            continue;
+        }
+
+        const row = document.createElement("div");
+        row.className = "popup-row";
+
+        const bold = document.createElement("strong");
+        bold.textContent = label + ": ";
+
+        row.append(
+            bold,
+            document.createTextNode(
+                formatValue(key, p[key])
+            )
+        );
+
+        div.append(row);
+    }
+
+    return div;
+}
+
+// ==========================================
+// 11. HIGHLIGHT OBJEK
+// ==========================================
+
+function applyLayerStyle(id, layer) {
+
+    const def = defs.find(item => item.id === id);
+
+    if (!def || !layer.setStyle) return;
+
+    const p = layer.feature?.properties || {};
+    const style = def.style(p);
+    const opacity = opacityValues[id] ?? 1;
+
+    style.opacity =
+        (style.opacity ?? 1) * opacity;
+
+    style.fillOpacity =
+        (style.fillOpacity ?? 0.2) * opacity;
+
+    layer.setStyle(style);
+}
+
+function highlightSelection() {
+
+    if (!selectedLayer?.setStyle) return;
+
+    const opacity = opacityValues[selectedId] ?? 1;
+
+    selectedLayer.setStyle({
+        color: "#092E20",
+        weight: 3,
+        fillColor: "#D5C3A0",
+        opacity: opacity,
+        fillOpacity: 0.55 * opacity
+    });
+
+    selectedLayer.bringToFront?.();
+}
+
+function resetHighlight() {
+
+    if (selectedLayer && selectedId) {
+        applyLayerStyle(selectedId, selectedLayer);
+    }
+
+    selectedLayer = null;
+    selectedId = null;
+    selectedFeature = null;
+}
+
+function selectFeature(def, feature, layer) {
+
+    resetHighlight();
+
+    selectedLayer = layer;
+    selectedId = def.id;
+    selectedFeature = feature;
+
+    highlightSelection();
+    showDetail(def, feature);
+}
+
+function clearSelection() {
+
+    resetHighlight();
+    map.closePopup();
+
+    detailTitle.textContent = "Informasi Objek";
+
+    detailContent.innerHTML = `
+        <div class="empty-state">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <div>
+                Pilih salah satu objek pada peta
+                untuk menampilkan informasi atribut.
+            </div>
+        </div>
+    `;
+}
+
+// ==========================================
+// 12. SMART PARCEL INSIGHT
+// ==========================================
+
+function renderInsight(feature) {
+
+    const card = document.createElement("div");
+    card.className = "insight-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Smart Parcel Insight";
+
+    card.append(heading);
+    detailContent.append(card);
+
+    const description = document.createElement("p");
+
+    description.textContent =
+        "Analisis irisan geometri bidang tanah " +
+        "dengan rencana pola ruang dan zona nilai tanah.";
+
+    card.append(description);
+
+    if (!window.turf) {
+        const message = document.createElement("p");
+        message.textContent =
+            "Pustaka analisis spasial tidak berhasil dimuat.";
+
+        card.append(message);
+        return;
+    }
+
+    try {
+
+        const totalArea = turf.area(feature);
+
+        if (!(totalArea > 0)) {
+            throw new Error("Luas geometri persil tidak valid.");
+        }
+
+        const areaInfo = document.createElement("p");
+
+        areaInfo.textContent =
+            "Luas geometri persil: " +
+            numberFormat.format(totalArea) + " m²";
+
+        card.append(areaInfo);
+
+        analyzeIntersection(
+            feature,
+            "pola_ruang",
+            "Rencana Pola Ruang",
+            totalArea,
+            card
+        );
+
+        analyzeIntersection(
+            feature,
+            "znt_wanurejo",
+            "Zona Nilai Tanah",
+            totalArea,
+            card
+        );
+
+        const note = document.createElement("p");
+
+        note.textContent =
+            "Persentase dihitung terhadap luas geometri persil. " +
+            "Tumpang tindih antarzona dapat menyebabkan " +
+            "jumlah persentase melebihi 100%. " +
+            "Hasil analisis bersifat indikatif.";
+
+        card.append(note);
+
+    } catch (error) {
+
+        const message = document.createElement("p");
+
+        message.textContent =
+            "Analisis tidak tersedia: " + error.message;
+
+        card.append(message);
+    }
+}
+
+function analyzeIntersection(
+    parcel,
+    datasetId,
+    title,
+    totalArea,
+    container
+) {
+
+    const heading = document.createElement("h4");
+    heading.textContent = title;
+
+    container.append(heading);
+
+    const dataset = datasets[datasetId];
+
+    if (!dataset) {
+        const message = document.createElement("p");
+        message.textContent = "Dataset belum tersedia.";
+        container.append(message);
+        return;
+    }
+
+    const parcelBounds = turf.bbox(parcel);
+    const groups = new Map();
+
+    let failed = 0;
+
+    for (const feature of dataset.features) {
+
+        try {
+
+            if (!["Polygon", "MultiPolygon"].includes(
+                feature.geometry?.type
+            )) {
+                continue;
+            }
+
+            const bounds = turf.bbox(feature);
+
+            const overlaps =
+                parcelBounds[0] <= bounds[2] &&
+                parcelBounds[2] >= bounds[0] &&
+                parcelBounds[1] <= bounds[3] &&
+                parcelBounds[3] >= bounds[1];
+
+            if (!overlaps) continue;
+
+            const intersection = turf.intersect(
+                turf.featureCollection([
+                    parcel,
+                    feature
+                ])
+            );
+
+            if (!intersection) continue;
+
+            const area = turf.area(intersection);
+
+            if (area <= 0) continue;
+
+            const p = feature.properties || {};
+
+            const name = datasetId === "pola_ruang"
+                ? String(
+                    p.NAMA_SUBZ ||
+                    p.NAMA_ZON ||
+                    p.KODE_ZON ||
+                    "Belum terklasifikasi"
+                )
+                : formatZNT(p.ZNT);
+
+            const color = datasetId === "pola_ruang"
+                ? zoneColor(p)
+                : znt[normalizeZNT(p.ZNT)] || "#CCCCCC";
+
+            if (!groups.has(name)) {
+                groups.set(name, {
+                    name,
+                    area: 0,
+                    color
+                });
+            }
+
+            groups.get(name).area += area;
+
+        } catch (error) {
+            failed++;
+        }
+    }
+
+    const results = [...groups.values()]
+        .sort((a, b) => b.area - a.area);
+
+    if (!results.length) {
+
+        const message = document.createElement("p");
+
+        message.textContent =
+            "Tidak ditemukan irisan yang berhasil dihitung.";
+
+        container.append(message);
+    }
+
+    results.forEach(item => {
+
+        const percent = item.area / totalArea * 100;
+
+        const row = document.createElement("div");
+        row.className = "insight-row";
+
+        const label = document.createElement("div");
+        label.className = "insight-label";
+        label.textContent = item.name;
+
+        const value = document.createElement("div");
+        value.className = "insight-value";
+
+        value.textContent =
+            numberFormat.format(item.area) + " m²" +
+            " (" + numberFormat.format(percent) + "%)";
+
+        const track = document.createElement("div");
+        track.className = "insight-track";
+
+        const fill = document.createElement("div");
+        fill.className = "insight-fill";
+
+        fill.style.background = item.color;
+
+        fill.style.width =
+            Math.min(100, percent) + "%";
+
+        track.append(fill);
+        row.append(label, value, track);
+        container.append(row);
+    });
+
+    const sum = results.reduce(
+        (total, item) => total + item.area,
+        0
+    );
+
+    if (sum > totalArea * 1.001) {
+
+        const warning = document.createElement("p");
+
+        warning.textContent =
+            "Indikasi tumpang tindih zona. " +
+            "Perlu pemeriksaan geometri.";
+
+        container.append(warning);
+    }
+
+    if (failed > 0) {
+
+        const warning = document.createElement("p");
+
+        warning.textContent =
+            failed + " geometri gagal dianalisis.";
+
+        container.append(warning);
+    }
+}
+
+// ==========================================
+// 13. PENGATURAN LAYER
+// ==========================================
+
+function setLayerActive(id, visible) {
+
+    const layer = loaded[id];
+
+    if (!layer) return;
+
+    active[id] = visible;
+
+    if (checks[id]) {
+        checks[id].checked = visible;
+    }
+
+    if (visible) {
+
+        if (!map.hasLayer(layer)) {
+            layer.addTo(map);
+        }
+
+    } else {
+
+        if (selectedId === id) {
+            clearSelection();
+        }
+
+        if (map.hasLayer(layer)) {
+            map.removeLayer(layer);
+        }
+    }
+
+    updateLegend();
+}
+
+function setOpacity(id, value) {
+
+    opacityValues[id] = value;
+
+    if (!loaded[id]) return;
+
+    loaded[id].eachLayer(layer => {
+        applyLayerStyle(id, layer);
+    });
+
+    if (selectedId === id) {
+        highlightSelection();
+    }
+}
+
+// ==========================================
+// 14. LEGENDA DINAMIS
+// ==========================================
+
+function legendItem(
+    parent,
+    name,
+    color,
+    type = "polygon",
+    weight = 2,
+    dashed = false
+) {
+
+    const row = document.createElement("div");
+    row.className = "legend-row";
+
+    const swatch = document.createElement("span");
+
+    if (type === "line") {
+
+        swatch.className = "legend-line";
+
+        swatch.style.borderTop =
+            weight + "px " +
+            (dashed ? "dashed " : "solid ") +
+            color;
+
+    } else {
+
+        swatch.className = "swatch";
+        swatch.style.background = color;
+    }
+
+    row.append(
+        swatch,
+        document.createTextNode(name)
+    );
+
+    parent.append(row);
+}
+
+function legendNote(parent, text) {
+
+    const note = document.createElement("small");
+
+    note.className = "legend-note";
+    note.textContent = text;
+
+    parent.append(note);
+}
+
+function updateLegend() {
+
+    legend.replaceChildren();
+
+    for (const def of defs) {
+
+        if (!active[def.id]) continue;
+
+        const group = document.createElement("details");
+
+        group.className = "legend-group";
+        group.open = true;
+
+        const summary = document.createElement("summary");
+        summary.textContent = def.name;
+
+        group.append(summary);
+
+        if (def.id === "pola_ruang") {
+
+            [...actualZones.entries()]
+                .sort((a, b) => a[0].localeCompare(b[0]))
+                .forEach(([code, item]) => {
+
+                    legendItem(
+                        group,
+                        code + " — " + item.name,
+                        item.color
+                    );
+                });
+
+            legendNote(
+                group,
+                "Klasifikasi berdasarkan KODE_SUBZ. " +
+                "Warna netral menandakan simbolisasi " +
+                "yang belum diverifikasi."
+            );
+
+        } else if (def.id === "znt_wanurejo") {
+
+            Object.entries(znt).forEach(([key, color]) => {
+
+                legendItem(
+                    group,
+                    formatZNT(key),
+                    color
+                );
+            });
+
+            if (unknownZNT) {
+                legendItem(
+                    group,
+                    "Belum terklasifikasi",
+                    "#CCCCCC"
+                );
+            }
+
+            legendNote(
+                group,
+                "Gradasi putih hingga burgundy " +
+                "menunjukkan nilai tanah rendah hingga tinggi."
+            );
+
+        } else if (def.id === "persil_wanurejo") {
+
+            legendItem(
+                group,
+                "Bidang Tanah",
+                "#B4DEF4"
+            );
+
+            legendItem(
+                group,
+                "Objek Terpilih",
+                "#D5C3A0"
+            );
+
+        } else if (def.id === "jaringan_jalan") {
+
+            legendItem(
+                group, "Jalan Arteri",
+                "#A62C36", "line", 5
+            );
+
+            legendItem(
+                group, "Jalan Kolektor",
+                "#D95335", "line", 4
+            );
+
+            legendItem(
+                group, "Jalan Lokal",
+                "#E5A335", "line", 2.5
+            );
+
+            legendItem(
+                group, "Jalur Kereta",
+                "#555555", "line", 2, true
+            );
+
+            legendItem(
+                group, "Jaringan Lainnya",
+                "#888888", "line", 2
+            );
+
+        } else if (def.id === "sungai") {
+
+            legendItem(
+                group, "Jaringan Sungai",
+                "#329DD9", "line", 2
+            );
+
+        } else if (def.id === "adm_borobudur") {
+
+            legendItem(
+                group, "Batas Kecamatan Borobudur",
+                "#555555", "line", 2, true
+            );
+
+        } else if (def.id === "adm_wanurejo") {
+
+            legendItem(
+                group, "Batas Desa Wanurejo",
+                "#793AB0", "line", 3
+            );
+        }
+
+        legend.append(group);
+    }
+
+    if (!legend.children.length) {
+        legendNote(legend, "Tidak ada layer aktif.");
+    }
+}
+
+// ==========================================
+// 15. ZOOM KE WANUREJO
+// ==========================================
+
+function home() {
+
+    const bounds = loaded.adm_wanurejo?.getBounds();
+
+    if (bounds?.isValid()) {
+
+        map.fitBounds(bounds, {
+            padding: [25, 25]
+        });
+
+    } else {
+
+        map.setView([-7.61, 110.22], 14);
+    }
+}
+
+document.getElementById("home").onclick = home;
+
+// ==========================================
+// 16. PENCARIAN PERSIL
+// ==========================================
+
+function searchParcel() {
+
+    const query = normalize(
+        document.getElementById("searchInput").value
+    );
+
+    if (!query) {
+
+        searchMessage.textContent =
+            "Masukkan ID persil terlebih dahulu.";
+
+        return;
+    }
+
+    if (!loaded.persil_wanurejo) {
+
+        searchMessage.textContent =
+            "Data persil belum berhasil dimuat.";
+
+        return;
+    }
+
+    const result = parcelIndex.get(query);
+
+    if (!result) {
+
+        searchMessage.textContent =
+            "ID persil tidak ditemukan: " + query;
+
+        return;
+    }
+
+    if (measureMode) {
+        clearMeasurement();
+    }
+
+    setLayerActive("persil_wanurejo", true);
+
+    const def = defs.find(
+        item => item.id === "persil_wanurejo"
+    );
+
+    selectFeature(
+        def,
+        result.feature,
+        result.layer
+    );
+
+    const bounds = result.layer.getBounds?.();
+
+    if (bounds?.isValid()) {
+
+        map.fitBounds(bounds, {
+            padding: [50, 50],
+            maxZoom: 19
+        });
+
+    } else if (result.layer.getLatLng) {
+
+        map.setView(result.layer.getLatLng(), 19);
+    }
+
+    result.layer.openPopup?.();
+
+    searchMessage.textContent =
+        "Persil " + query + " ditemukan.";
+}
+
+document.getElementById("searchButton")
+    .onclick = searchParcel;
+
+document.getElementById("searchInput")
+    .addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+            searchParcel();
+        }
+    });
+
+// ==========================================
+// 17. ALAT UKUR JARAK DAN LUAS
+// ==========================================
+
+map.createPane("measurementPane");
+
+map.getPane("measurementPane").style.zIndex = 650;
+map.getPane("measurementPane").style.pointerEvents = "none";
+
+const measurementLayer = L.layerGroup().addTo(map);
+
+function updateMeasureButtons() {
+
+    document.getElementById("measureDistance")
+        .classList.toggle(
+            "active",
+            measureMode === "distance"
+        );
+
+    document.getElementById("measureArea")
+        .classList.toggle(
+            "active",
+            measureMode === "area"
+        );
+}
+
+function startMeasurement(mode) {
+
+    if (mode === "area" && !window.turf) {
+
+        measureResult.textContent =
+            "Pustaka pengukuran luas belum tersedia.";
+
+        return;
+    }
+
+    clearSelection();
+
+    measureMode = mode;
+    measurePoints = [];
+
+    measurementLayer.clearLayers();
+
+    map.getContainer().style.cursor = "crosshair";
+
+    map.doubleClickZoom.disable();
+
+    updateMeasureButtons();
+
+    measureResult.textContent =
+        mode === "distance"
+            ? "Klik minimal dua titik pada peta."
+            : "Klik minimal tiga titik untuk membentuk poligon.";
+}
+
+function drawMeasurement() {
+
+    measurementLayer.clearLayers();
+
+    measurePoints.forEach(point => {
+
+        L.circleMarker(point, {
+            pane: "measurementPane",
+            radius: 4,
+            color: "#092E20",
+            fillColor: "#D5C3A0",
+            fillOpacity: 1,
+            weight: 2,
+            interactive: false
+        }).addTo(measurementLayer);
+    });
+
+    if (measurePoints.length < 2) {
+
+        measureResult.textContent =
+            measurePoints.length + " titik dipilih.";
+
+        return;
+    }
+
+    if (
+        measureMode === "area" &&
+        measurePoints.length >= 3
+    ) {
+
+        L.polygon(measurePoints, {
+            pane: "measurementPane",
+            color: "#092E20",
+            fillColor: "#D5C3A0",
+            fillOpacity: 0.35,
+            weight: 2,
+            interactive: false
+        }).addTo(measurementLayer);
+
+        try {
+
+            const ring = measurePoints.map(point => [
+                point.lng,
+                point.lat
+            ]);
+
+            ring.push([...ring[0]]);
+
+            const geometry = turf.polygon([ring]);
+
+            if (turf.kinks(geometry).features.length) {
+
+                measureResult.textContent =
+                    "Poligon berpotongan dengan dirinya sendiri. " +
+                    "Urungkan titik untuk memperbaiki bentuk.";
+
+                return;
+            }
+
+            const area = turf.area(geometry);
+
+            measureResult.textContent =
+                "Luas: " +
+                numberFormat.format(area) + " m²\n" +
+                "Hektar: " +
+                numberFormat.format(area / 10000) + " ha";
+
+        } catch (error) {
+
+            measureResult.textContent =
+                "Bentuk poligon belum valid.";
+        }
+
+    } else {
+
+        L.polyline(measurePoints, {
+            pane: "measurementPane",
+            color: "#092E20",
+            weight: 3,
+            dashArray: "6 4",
+            interactive: false
+        }).addTo(measurementLayer);
+
+        let distance = 0;
+
+        for (let i = 1; i < measurePoints.length; i++) {
+
+            distance += map.distance(
+                measurePoints[i - 1],
+                measurePoints[i]
+            );
+        }
+
+        measureResult.textContent =
+            "Jarak: " +
+            numberFormat.format(distance) + " m\n" +
+            "Kilometer: " +
+            numberFormat.format(distance / 1000) + " km";
+
+        if (measureMode === "area") {
+
+            measureResult.textContent =
+                "Tambahkan minimal satu titik lagi.";
+        }
+    }
+}
+
+map.on("click", event => {
+
+    if (!measureMode) return;
+
+    map.closePopup();
+
+    measurePoints.push(event.latlng);
+
+    drawMeasurement();
+});
+
+function finishMeasurement() {
+
+    if (!measureMode) return;
+
+    const minimum =
+        measureMode === "area" ? 3 : 2;
+
+    if (measurePoints.length < minimum) {
+
+        measureResult.textContent =
+            "Jumlah titik belum mencukupi.";
+
+        return;
+    }
+
+    if (measureMode === "area") {
+
+        try {
+
+            const ring = measurePoints.map(point => [
+                point.lng,
+                point.lat
+            ]);
+
+            ring.push([...ring[0]]);
+
+            const geometry = turf.polygon([ring]);
+
+            if (
+                turf.kinks(geometry).features.length ||
+                turf.area(geometry) <= 0
+            ) {
+
+                measureResult.textContent =
+                    "Poligon tidak valid. Perbaiki titik pengukuran.";
+
+                return;
+            }
+
+        } catch (error) {
+
+            measureResult.textContent =
+                "Poligon tidak valid.";
+
+            return;
+        }
+    }
+
+    measureMode = null;
+
+    map.getContainer().style.cursor = "";
+
+    map.doubleClickZoom.enable();
+
+    updateMeasureButtons();
+
+    measureResult.textContent +=
+        "\nPengukuran selesai.";
+}
+
+function clearMeasurement() {
+
+    measureMode = null;
+    measurePoints = [];
+
+    measurementLayer.clearLayers();
+
+    map.getContainer().style.cursor = "";
+
+    map.doubleClickZoom.enable();
+
+    updateMeasureButtons();
+
+    measureResult.textContent =
+        "Pilih alat untuk melakukan pengukuran.";
+}
+
+document.getElementById("measureDistance").onclick =
+    () => startMeasurement("distance");
+
+document.getElementById("measureArea").onclick =
+    () => startMeasurement("area");
+
+document.getElementById("finishMeasure").onclick =
+    finishMeasurement;
+
+document.getElementById("clearMeasure").onclick =
+    clearMeasurement;
+
+document.getElementById("undoMeasure").onclick = () => {
+
+    if (!measureMode) return;
+
+    measurePoints.pop();
+
+    drawMeasurement();
+};
+
+// ==========================================
+// 18. MY LOCATION
+// ==========================================
+
+document.getElementById("locateMe").onclick = () => {
+
+    measureResult.textContent =
+        "Mencari lokasi perangkat...";
+
+    map.locate({
+        setView: true,
+        maxZoom: 17,
+        enableHighAccuracy: true,
+        timeout: 15000
+    });
+};
+
+map.on("locationfound", event => {
+
+    if (locationLayer) {
+        map.removeLayer(locationLayer);
+    }
+
+    locationLayer = L.layerGroup([
+        L.circle(event.latlng, {
+            radius: event.accuracy,
+            color: "#092E20",
+            fillColor: "#D5C3A0",
+            fillOpacity: 0.2
+        }),
+
+        L.circleMarker(event.latlng, {
+            radius: 7,
+            color: "#FFFFFF",
+            fillColor: "#092E20",
+            fillOpacity: 1,
+            weight: 3
+        }).bindPopup("Lokasi perangkat")
+    ]).addTo(map);
+
+    measureResult.textContent =
+        "Lokasi ditemukan.\n" +
+        "Akurasi sekitar " +
+        numberFormat.format(event.accuracy) +
+        " meter.";
+});
+
+map.on("locationerror", () => {
+
+    measureResult.textContent =
+        "Lokasi tidak tersedia. " +
+        "Periksa izin lokasi pada browser.";
+});
+
+// ==========================================
+// 19. CETAK PETA / SIMPAN PDF
+// ==========================================
+
+document.getElementById("printMap").onclick = () => {
+
+    map.closePopup();
+
+    const printLegend =
+        document.getElementById("printLegend");
+
+    printLegend.replaceChildren();
+
+    for (const child of legend.children) {
+
+        const copy = child.cloneNode(true);
+
+        if (copy.tagName === "DETAILS") {
+            copy.open = true;
+        }
+
+        printLegend.append(copy);
+    }
+
+    const note = document.createElement("p");
+
+    note.textContent =
+        "BHUMIWANU — Informasi indikatif untuk " +
+        "kepentingan akademik. Bukan peta legal pertanahan.";
+
+    printLegend.append(note);
+
+    window.print();
+};
+
+window.addEventListener("beforeprint", () => {
+    map.invalidateSize();
+});
+
+window.addEventListener("afterprint", () => {
+    map.invalidateSize();
+});
+
+// ==========================================
+// 20. MEMUAT DATA GEOJSON
+// ==========================================
+
+async function load(def) {
+
+    const {
+        id,
+        name,
+        visible,
+        order
+    } = def;
+
+    const pane = map.createPane(id);
+    pane.style.zIndex = 400 + order;
+
+    opacityValues[id] = 1;
+
+    const item = document.createElement("div");
+    item.className = "layer-item";
+
+    const label = document.createElement("label");
+    label.className = "layer-label";
+
+    const check = document.createElement("input");
+
+    check.type = "checkbox";
+    check.checked = visible;
+    check.disabled = true;
+
+    checks[id] = check;
+
+    label.append(
+        check,
+        document.createTextNode(name)
+    );
+
+    const countText = document.createElement("div");
+
+    countText.className = "layer-count";
+    countText.textContent = "Memuat...";
+
+    const opacityRow = document.createElement("div");
+    opacityRow.className = "opacity-row";
+
+    const opacityLabel = document.createElement("span");
+    opacityLabel.textContent = "Opasitas";
+
+    const slider = document.createElement("input");
+
+    slider.type = "range";
+    slider.min = "0";
+    slider.max = "100";
+    slider.value = "100";
+    slider.disabled = true;
+
+    slider.setAttribute(
+        "aria-label",
+        "Opasitas " + name
+    );
+
+    const percent = document.createElement("span");
+    percent.textContent = "100%";
+
+    opacityRow.append(
+        opacityLabel,
+        slider,
+        percent
+    );
+
+    item.append(
+        label,
+        countText,
+        opacityRow
+    );
+
+    document.getElementById("layers").append(item);
+
+    try {
+
+        const response = await fetch(
+            "./data/" + id + ".geojson",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (
+            data.type !== "FeatureCollection" ||
+            !Array.isArray(data.features)
+        ) {
+            throw new Error("Format GeoJSON tidak valid");
+        }
+
+        datasets[id] = data;
+
+        // Klasifikasi pola ruang dari atribut asli
+
+        if (id === "pola_ruang") {
+
+            data.features.forEach(feature => {
+
+                const p = feature.properties || {};
+
+                const code =
+                    subzoneCode(p) || "UNKNOWN";
+
+                const name = String(
+                    p.NAMA_SUBZ ||
+                    p.NAMA_ZON ||
+                    zones[zoneCode(p)]?.[0] ||
+                    "Belum terklasifikasi"
+                );
+
+                actualZones.set(code, {
+                    name,
+                    color: zoneColor(p)
+                });
+            });
+        }
+
+        // Pemeriksaan kelas ZNT
+
+        if (id === "znt_wanurejo") {
+
+            unknownZNT = data.features.some(feature => {
+
+                return !Object.prototype.hasOwnProperty.call(
+                    znt,
+                    normalizeZNT(feature.properties?.ZNT)
+                );
+            });
+        }
+
+        // Membuat layer Leaflet
+
+        const layer = L.geoJSON(data, {
+
+            pane: id,
+
+            style: feature =>
+                def.style(feature.properties || {}),
+
+            pointToLayer: (feature, latlng) =>
+                L.circleMarker(latlng, {
+                    pane: id,
+                    radius: 4,
+                    ...def.style(feature.properties || {})
+                }),
+
+            onEachFeature: (feature, featureLayer) => {
+
+                const p = feature.properties || {};
+
+                featureLayer.on("click", event => {
+
+                    if (measureMode) return;
+
+                    selectFeature(
+                        def,
+                        feature,
+                        featureLayer
+                    );
+
+                    L.popup()
+                        .setLatLng(event.latlng)
+                        .setContent(makePopup(def, p))
+                        .openOn(map);
+                });
+
+                featureLayer.openPopup = function () {
+
+                    if (measureMode) return;
+
+                    const bounds =
+                        featureLayer.getBounds?.();
+
+                    const center = bounds?.isValid()
+                        ? bounds.getCenter()
+                        : featureLayer.getLatLng?.();
+
+                    if (!center) return;
+
+                    L.popup()
+                        .setLatLng(center)
+                        .setContent(makePopup(def, p))
+                        .openOn(map);
+                };
+
+                // Indeks pencarian persil
+
+                if (
+                    id === "persil_wanurejo" &&
+                    !isEmpty(p.id_persil)
+                ) {
+
+                    const key = normalize(p.id_persil);
+
+                    if (!parcelIndex.has(key)) {
+
+                        parcelIndex.set(key, {
+                            feature,
+                            layer: featureLayer
+                        });
+                    }
+                }
+            }
+        });
+
+        loaded[id] = layer;
+        active[id] = false;
+
+        setLayerActive(id, visible);
+
+        check.disabled = false;
+        slider.disabled = false;
+
+        countText.textContent =
+            numberFormat.format(data.features.length) +
+            " fitur";
+
+        if (id === "persil_wanurejo") {
+
+            document.getElementById("parcelCount")
+                .textContent =
+                    numberFormat.format(
+                        data.features.length
+                    ) + " fitur persil";
+        }
+
+        // Pola ruang dan ZNT ditampilkan bergantian
+
+        check.onchange = () => {
+
+            if (check.checked) {
+
+                if (id === "pola_ruang") {
+                    setLayerActive("znt_wanurejo", false);
+                }
+
+                if (id === "znt_wanurejo") {
+                    setLayerActive("pola_ruang", false);
+                }
+            }
+
+            setLayerActive(id, check.checked);
+        };
+
+        slider.oninput = () => {
+
+            percent.textContent = slider.value + "%";
+
+            setOpacity(
+                id,
+                Number(slider.value) / 100
+            );
+        };
+
+        count++;
+
+        if (id === "adm_wanurejo") {
+            home();
+        }
+
+    } catch (error) {
+
+        errors.push(name + ": " + error.message);
+
+        check.checked = false;
+        active[id] = false;
+
+        countText.textContent = "Gagal memuat";
+        countText.classList.add("error");
+
+        if (id === "persil_wanurejo") {
+
+            document.getElementById("parcelCount")
+                .textContent =
+                    "Data persil gagal dimuat";
+        }
+
+        console.error(
+            "Gagal memuat layer:",
+            id,
+            error
+        );
+
+    } finally {
+
+        finished++;
+
+        statusBox.textContent =
+            count + "/" + defs.length +
+            " layer berhasil dimuat" +
+
+            (finished < defs.length
+                ? "\nSedang memuat data..."
+                : "") +
+
+            (errors.length
+                ? "\n" + errors.join("\n")
+                : "");
+
+        updateLegend();
+    }
+}
+
+// ==========================================
+// 21. MENJALANKAN SELURUH LAYER
+// ==========================================
+
+Promise.all(defs.map(load)).then(() => {
+
+    map.invalidateSize();
+
+    if (loaded.persil_wanurejo) {
+
+        if (parcelIndex.size === 0) {
+
+            searchMessage.textContent =
+                "Atribut ID persil belum ditemukan.";
+
+        } else {
+
+            searchMessage.textContent =
+                numberFormat.format(parcelIndex.size) +
+                " ID persil tersedia untuk pencarian.";
+        }
+    }
+
+    if (
+        selectedId === "persil_wanurejo" &&
+        selectedFeature
+    ) {
+        showDetail(
+            defs.find(
+                item => item.id === "persil_wanurejo"
+            ),
+            selectedFeature
+        );
+    }
+
+    if (!window.turf) {
+
+        statusBox.textContent +=
+            "\nPustaka analisis spasial gagal dimuat.";
+    }
+});
+
+window.addEventListener("resize", () => {
+    map.invalidateSize();
+});
+
+</script>
+
+</body>
+</html>

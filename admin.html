@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelola Data | BHUMIWANU</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #092E20;
+    --dark: #061D15;
+    --gold: #D5C3A0;
+    --ivory: #F4F3EE;
+    --white: #FFFFFF;
+    --muted: #68736D;
+    --border: #DDE2DC;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--dark);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+}
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 22px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    text-decoration: none;
+    color: var(--gold);
+}
+
+.brand strong {
+    font-family: Cinzel, serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.brand small {
+    display: block;
+    color: white;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.account strong {
+    color: var(--gold);
+}
+
+.account small {
+    display: block;
+    margin-top: 4px;
+}
+
+main {
+    max-width: 1500px;
+    margin: auto;
+    padding: 40px 4%;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+}
+
+h1 {
+    font-size: 32px;
+    margin: 12px 0;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 28px 0;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.stat.primary {
+    background: var(--green);
+    color: white;
+}
+
+.stat strong {
+    display: block;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.stat small {
+    opacity: .75;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 24px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+button, .button {
+    border: 0;
+    background: var(--green);
+    color: white;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+button:hover, .button:hover {
+    opacity: .85;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button.secondary {
+    background: var(--ivory);
+    color: var(--green);
+    border: 1px solid var(--border);
+}
+
+button.danger {
+    background: #F8E9E9;
+    color: #A52D2D;
+}
+
+button.gold {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+button.outline {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: white;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 12px;
+    font: inherit;
+    background: white;
+    color: var(--dark);
+}
+
+.toolbar input {
+    flex: 2;
+    min-width: 180px;
+}
+
+.toolbar select {
+    flex: 1;
+    min-width: 150px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    background: var(--green);
+    color: white;
+    padding: 14px;
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+td {
+    padding: 15px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+tr:hover td {
+    background: #F8F9F6;
+}
+
+td button {
+    font-size: 12px;
+    padding: 8px 12px;
+    margin: 3px;
+}
+
+.tag {
+    background: #E6EEE8;
+    color: var(--green);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.note {
+    background: var(--ivory);
+    border-left: 3px solid var(--gold);
+    padding: 15px;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+#message {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    background: #E6EEE8;
+    color: var(--green);
+}
+
+#message.error {
+    background: #F8E9E9;
+    color: #A52D2D;
+}
+
+dialog {
+    width: min(620px, 94vw);
+    max-height: 90vh;
+    overflow: auto;
+    border: 0;
+    border-radius: 14px;
+    padding: 30px;
+    color: var(--dark);
+}
+
+dialog::backdrop {
+    background: rgba(6,29,21,.65);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.center-box {
+    max-width: 650px;
+    margin: 70px auto;
+    padding: 45px;
+    text-align: center;
+    background: white;
+    border-radius: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width: 850px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        align-items: flex-start;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}
+
+@media(max-width: 480px) {
+    .stats {
+        gap: 10px;
+    }
+
+    .stat, .panel {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="brand" href="./index.html">
+        <strong>BHUMIWANU</strong>
+        <small>Digital Land Information System of Wanurejo</small>
+    </a>
+
+    <nav>
+        <a href="./index.html">Beranda</a>
+        <a href="./peta.html">Ruang Peta</a>
+        <a id="adminNav" href="./admin.html" hidden>Kelola Data</a>
+        <a id="superLink" href="./super_admin.html" hidden>
+            Kelola Pengguna
+        </a>
+    </nav>
+
+    <div class="account" id="account" hidden>
+        <div>
+            <strong id="accountName"></strong>
+            <small id="accountRole"></small>
+        </div>
+        <button class="outline" id="logout">Keluar</button>
+    </div>
+</header>
+
+<main>
+
+    <section id="loading" class="center-box">
+        <h2>Memeriksa hak akses...</h2>
+        <p>Mohon tunggu sebentar.</p>
+    </section>
+
+    <section id="denied" class="center-box" hidden>
+        <h2>Akses Terbatas</h2>
+        <p>
+            Halaman ini khusus Admin dan Super Admin
+            yang aktif.
+        </p>
+        <a class="button" href="./index.html">
+            Kembali ke Beranda
+        </a>
+    </section>
+
+    <section id="workspace" hidden>
+
+        <div class="eyebrow">Administrasi Data Spasial</div>
+
+        <h1>Pengelolaan Data</h1>
+
+        <p>
+            Kelola katalog, metadata, dan catatan internal
+            data pertanahan Desa Wanurejo.
+        </p>
+
+        <div id="message" hidden></div>
+
+        <div class="stats">
+
+            <div class="stat primary">
+                <small>Layer Spasial Terdaftar</small>
+                <strong>7</strong>
+                <small>Katalog data publik</small>
+            </div>
+
+            <div class="stat">
+                <small>Bidang Tanah</small>
+                <strong id="parcelCount">—</strong>
+                <small>Fitur pada GeoJSON persil</small>
+            </div>
+
+            <div class="stat">
+                <small>Catatan Internal</small>
+                <strong id="recordCount">—</strong>
+                <small>Cloud Firestore</small>
+            </div>
+
+            <div class="stat">
+                <small>Perlu Verifikasi</small>
+                <strong id="verifyCount">—</strong>
+                <small>Atribut bidang tanah</small>
+            </div>
+
+        </div>
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Katalog Data Spasial</h2>
+                    <p>Inventarisasi layer spasial BHUMIWANU.</p>
+                </div>
+
+                <a class="button" href="./peta.html">
+                    Buka Ruang Peta
+                </a>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Layer</th>
+                            <th>Geometri</th>
+                            <th>Jumlah Fitur</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catalogBody"></tbody>
+                </table>
+            </div>
+
+            <div class="note">
+                Katalog menampilkan data GeoJSON publik.
+                Perubahan catatan internal tidak otomatis
+                mengubah geometri atau atribut file GeoJSON.
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Catatan dan Metadata Internal</h2>
+                    <p>
+                        Tambah, edit, dan hapus catatan
+                        yang tersimpan di Cloud Firestore.
+                    </p>
+                </div>
+
+                <button id="addButton" class="gold">
+                    + Tambah Data
+                </button>
+            </div>
+
+            <div class="toolbar">
+
+                <input id="search"
+                    placeholder="Cari judul, sumber, atau keterangan...">
+
+                <select id="filter">
+                    <option value="">Semua kategori</option>
+                    <option value="Persil Tanah">Persil Tanah</option>
+                    <option value="Pola Ruang">Pola Ruang</option>
+                    <option value="Zona Nilai Tanah">Zona Nilai Tanah</option>
+                    <option value="Administrasi">Administrasi</option>
+                    <option value="Jaringan Prasarana">Jaringan Prasarana</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+
+                <button id="refreshButton" class="secondary">
+                    Muat Ulang
+                </button>
+
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Judul Data</th>
+                            <th>Kategori</th>
+                            <th>Sumber</th>
+                            <th>Tahun</th>
+                            <th>Pengaturan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordBody"></tbody>
+                </table>
+
+            </div>
+
+            <p id="tableInfo"></p>
+
+        </section>
+
+    </section>
+
+</main>
+
+<dialog id="editor">
+
+    <h2 id="editorTitle">Tambah Data Internal</h2>
+
+    <p>
+        Informasi ini hanya dapat dikelola oleh
+        Admin dan Super Admin.
+    </p>
+
+    <form id="dataForm">
+
+        <div class="form-group">
+            <label for="title">Judul Data</label>
+            <input id="title" required maxlength="150">
+        </div>
+
+        <div class="form-group">
+            <label for="category">Kategori</label>
+            <select id="category" required>
+                <option value="Persil Tanah">Persil Tanah</option>
+                <option value="Pola Ruang">Pola Ruang</option>
+                <option value="Zona Nilai Tanah">Zona Nilai Tanah</option>
+                <option value="Administrasi">Administrasi</option>
+                <option value="Jaringan Prasarana">Jaringan Prasarana</option>
+                <option value="Lainnya">Lainnya</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="source">Sumber Data</label>
+            <input id="source" required maxlength="200">
+        </div>
+
+        <div class="form-group">
+            <label for="year">Tahun Data</label>
+            <input id="year" type="number"
+                min="1900" max="2100" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Keterangan</label>
+            <textarea id="description"
+                rows="4" maxlength="3000"></textarea>
+        </div>
+
+        <p id="formError" style="color:#A52D2D"></p>
+
+        <div class="form-actions">
+            <button type="button" class="secondary" id="cancel">
+                Batal
+            </button>
+            <button type="submit" id="saveButton">
+                Simpan Data
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+<footer>
+    BHUMIWANU © 2026 |
+    Digital Land Information System of Wanurejo
+</footer>
+
+<script type="module">
+
+import { auth, db } from "./firebase-config.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+    collection,
+    doc,
+    getDocFromServer,
+    getDocsFromServer,
+    addDoc,
+    updateDoc,
+    deleteDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+
+const recordsRef = collection(db, "internal_data");
+
+let records = [];
+let editingId = null;
+let authorized = false;
+let sessionVersion = 0;
+
+const layers = [
+    ["adm_borobudur", "Batas Kecamatan Borobudur"],
+    ["adm_wanurejo", "Batas Desa Wanurejo"],
+    ["persil_wanurejo", "Bidang Tanah"],
+    ["pola_ruang", "Rencana Pola Ruang"],
+    ["znt_wanurejo", "Zona Nilai Tanah"],
+    ["jaringan_jalan", "Jaringan Jalan"],
+    ["sungai", "Jaringan Sungai"]
+];
+
+function message(text, error = false) {
+    $("message").hidden = false;
+    $("message").textContent = text;
+    $("message").className = error ? "error" : "";
+}
+
+function addCell(row, value) {
+    const cell = row.insertCell();
+    cell.textContent = value ?? "—";
+    return cell;
+}
+
+function emptyRow(body, text, columns) {
+    body.replaceChildren();
+    const row = body.insertRow();
+    const cell = row.insertCell();
+    cell.colSpan = columns;
+    cell.textContent = text;
+    cell.style.textAlign = "center";
+}
+
+function denyAccess() {
+    authorized = false;
+    records = [];
+    $("recordBody").replaceChildren();
+    $("workspace").hidden = true;
+    $("loading").hidden = true;
+    $("denied").hidden = false;
+    $("superLink").hidden = true;
+    $("adminNav").hidden = true;
+    $("account").hidden = true;
+
+    if ($("editor").open) {
+        $("editor").close();
+    }
+}
+
+async function checkAccess(user = auth.currentUser) {
+    if (!user) return null;
+
+    const snapshot = await getDocFromServer(
+        doc(db, "users", user.uid)
+    );
+
+    if (!snapshot.exists()) return null;
+
+    const profile = snapshot.data();
+
+    if (
+        profile.active !== true ||
+        !["admin", "super_admin"].includes(profile.role)
+    ) {
+        return null;
+    }
+
+    return profile;
+}
+
+async function requireAccess() {
+    const profile = await checkAccess();
+
+    if (!profile) {
+        denyAccess();
+        throw new Error("Akses tidak diizinkan.");
+    }
+
+    return profile;
+}
+
+async function loadCatalog() {
+
+    const body = $("catalogBody");
+    body.replaceChildren();
+
+    for (let i = 0; i < layers.length; i++) {
+
+        const [file, name] = layers[i];
+
+        const row = body.insertRow();
+
+        addCell(row, i + 1);
+        addCell(row, name);
+
+        const geometry = addCell(row, "—");
+        const count = addCell(row, "—");
+        const status = addCell(row, "Memuat...");
+
+        try {
+
+            const response = await fetch(
+                "./data/" + file + ".geojson"
+            );
+
+            if (!response.ok) {
+                throw new Error("File tidak ditemukan.");
+            }
+
+            const data = await response.json();
+
+            if (!Array.isArray(data.features)) {
+                throw new Error("GeoJSON tidak valid.");
+            }
+
+            const types = [...new Set(
+                data.features
+                    .map(f => f.geometry?.type)
+                    .filter(Boolean)
+            )];
+
+            geometry.textContent = types.join(", ") || "—";
+
+            count.textContent =
+                data.features.length.toLocaleString("id-ID");
+
+            status.textContent = "Tersedia";
+
+            if (file === "persil_wanurejo") {
+
+                $("parcelCount").textContent =
+                    data.features.length.toLocaleString("id-ID");
+
+                const hasStatus = data.features.some(
+                    f => Object.hasOwn(
+                        f.properties || {},
+                        "status_data"
+                    )
+                );
+
+                if (hasStatus) {
+
+                    const total = data.features.filter(
+                        f => String(
+                            f.properties?.status_data || ""
+                        ).trim().toLowerCase() === "perlu verifikasi"
+                    ).length;
+
+                    $("verifyCount").textContent =
+                        total.toLocaleString("id-ID");
+                }
+            }
+
+        } catch (error) {
+
+            status.textContent = "Gagal dimuat";
+            console.error(file, error);
+
+        }
+    }
+}
+
+function renderRecords() {
+
+    const body = $("recordBody");
+
+    if (!authorized) {
+        body.replaceChildren();
+        return;
+    }
+
+    const keyword = $("search").value.toLowerCase().trim();
+    const category = $("filter").value;
+
+    const filtered = records.filter(item => {
+
+        const text = [
+            item.title,
+            item.category,
+            item.source,
+            item.description
+        ].join(" ").toLowerCase();
+
+        return text.includes(keyword) &&
+            (!category || item.category === category);
+    });
+
+    body.replaceChildren();
+
+    if (!filtered.length) {
+        emptyRow(body, "Belum ada data yang sesuai.", 6);
+    }
+
+    filtered.forEach((item, index) => {
+
+        const row = body.insertRow();
+
+        addCell(row, index + 1);
+        addCell(row, item.title);
+        addCell(row, item.category);
+        addCell(row, item.source);
+        addCell(row, item.year);
+
+        const actions = row.insertCell();
+
+        const edit = document.createElement("button");
+        edit.textContent = "Edit";
+        edit.className = "secondary";
+        edit.onclick = () => openEditor(item);
+
+        const remove = document.createElement("button");
+        remove.textContent = "Hapus";
+        remove.className = "danger";
+        remove.onclick = () => removeRecord(item);
+
+        actions.append(edit, remove);
+
+    });
+
+    $("recordCount").textContent =
+        records.length.toLocaleString("id-ID");
+
+    $("tableInfo").textContent =
+        `Menampilkan ${filtered.length} dari ${records.length} catatan.`;
+}
+
+async function loadRecords() {
+
+    const version = sessionVersion;
+
+    try {
+
+        await requireAccess();
+
+        const snapshot = await getDocsFromServer(recordsRef);
+
+        if (version !== sessionVersion || !authorized) return;
+
+        records = snapshot.docs.map(item => ({
+            ...item.data(),
+            id: item.id
+        }));
+
+        records.sort((a, b) =>
+            String(a.title || "").localeCompare(
+                String(b.title || "")
+            )
+        );
+
+        renderRecords();
+
+    } catch (error) {
+
+        records = [];
+        $("recordCount").textContent = "—";
+        emptyRow($("recordBody"), "Data gagal dimuat.", 6);
+
+        message("Gagal membaca data: " + error.message, true);
+
+    }
+}
+
+function openEditor(item = null) {
+
+    if (!authorized) return;
+
+    editingId = item?.id || null;
+
+    $("dataForm").reset();
+    $("formError").textContent = "";
+
+    $("editorTitle").textContent = editingId
+        ? "Edit Data Internal"
+        : "Tambah Data Internal";
+
+    $("title").value = item?.title || "";
+    $("category").value = item?.category || "Persil Tanah";
+    $("source").value = item?.source || "";
+    $("year").value = item?.year || new Date().getFullYear();
+    $("description").value = item?.description || "";
+
+    $("editor").showModal();
+}
+
+$("addButton").onclick = () => openEditor();
+
+$("cancel").onclick = () => $("editor").close();
+
+$("search").oninput = renderRecords;
+
+$("filter").onchange = renderRecords;
+
+$("refreshButton").onclick = loadRecords;
+
+$("dataForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const button = $("saveButton");
+
+    button.disabled = true;
+    button.textContent = "Menyimpan...";
+
+    $("formError").textContent = "";
+
+    try {
+
+        await requireAccess();
+
+        const payload = {
+
+            title: $("title").value.trim(),
+
+            category: $("category").value,
+
+            source: $("source").value.trim(),
+
+            year: Number($("year").value),
+
+            description: $("description").value.trim(),
+
+            updatedBy: auth.currentUser.uid,
+
+            updatedAt: serverTimestamp()
+
+        };
+
+        if (!payload.title || !payload.source) {
+            throw new Error("Judul dan sumber wajib diisi.");
+        }
+
+        if (editingId) {
+
+            await updateDoc(
+                doc(db, "internal_data", editingId),
+                payload
+            );
+
+        } else {
+
+            await addDoc(recordsRef, {
+                ...payload,
+                createdAt: serverTimestamp(),
+                createdBy: auth.currentUser.uid
+            });
+
+        }
+
+        $("editor").close();
+
+        message("Data berhasil disimpan ke Cloud Firestore.");
+
+        await loadRecords();
+
+    } catch (error) {
+
+        $("formError").textContent =
+            "Gagal menyimpan: " + error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Simpan Data";
+
+    }
+
+});
+
+async function removeRecord(item) {
+
+    if (!confirm(`Hapus catatan "${item.title}"?`)) {
+        return;
+    }
+
+    try {
+
+        await requireAccess();
+
+        await deleteDoc(
+            doc(db, "internal_data", item.id)
+        );
+
+        message("Catatan internal berhasil dihapus.");
+
+        await loadRecords();
+
+    } catch (error) {
+
+        message("Gagal menghapus: " + error.message, true);
+
+    }
+}
+
+$("logout").onclick = async () => {
+
+    try {
+
+        await signOut(auth);
+        window.location.href = "./index.html";
+
+    } catch (error) {
+
+        alert("Gagal keluar. Silakan coba kembali.");
+
+    }
+
+};
+
+onAuthStateChanged(auth, async user => {
+
+    const version = ++sessionVersion;
+
+    denyAccess();
+
+    $("denied").hidden = true;
+    $("loading").hidden = false;
+
+    try {
+
+        const profile = await checkAccess(user);
+
+        if (version !== sessionVersion) return;
+
+        if (!profile) {
+            denyAccess();
+            return;
+        }
+
+        authorized = true;
+
+        $("accountName").textContent =
+            profile.name || user.displayName || user.email;
+
+        $("accountRole").textContent =
+            profile.role === "super_admin"
+                ? "Super Admin"
+                : "Admin";
+
+        $("superLink").hidden =
+            profile.role !== "super_admin";
+
+        $("adminNav").hidden = false;
+        $("account").hidden = false;
+        $("loading").hidden = true;
+        $("workspace").hidden = false;
+
+        await Promise.all([
+            loadCatalog(),
+            loadRecords()
+        ]);
+
+    } catch (error) {
+
+        if (version !== sessionVersion) return;
+
+        console.error(error);
+        denyAccess();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

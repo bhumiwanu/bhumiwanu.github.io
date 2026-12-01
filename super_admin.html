@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kelola Pengguna | BHUMIWANU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --green: #092E20;
+    --charcoal: #202B30;
+    --gold: #D5C3A0;
+    --ivory: #F4F3EE;
+    --white: #FFFFFF;
+    --muted: #748079;
+    --border: #DFE4DF;
+    --danger: #A33D3D;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+button:disabled, select:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.header {
+    background: var(--green);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-family: "Cinzel", serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+.brand-subtitle {
+    font-size: 10px;
+    margin-top: 5px;
+    color: #E4E8E4;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.navigation a:hover {
+    color: var(--gold);
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.account-name {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.account-role {
+    font-size: 11px;
+    color: var(--gold);
+    margin-top: 4px;
+}
+
+.logout {
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 9px;
+}
+
+/* MAIN */
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 38px 5% 60px;
+}
+
+.eyebrow {
+    color: #65756C;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 12px 0;
+    letter-spacing: -1px;
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 800px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.button {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    background: var(--green);
+    color: white;
+    font-weight: 600;
+}
+
+.button.secondary {
+    background: white;
+    color: var(--charcoal);
+    border: 1px solid var(--border);
+}
+
+/* STATISTICS */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 24px;
+    min-height: 145px;
+}
+
+.stat-card.primary {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: .8;
+}
+
+.stat-number {
+    font-size: 38px;
+    font-weight: 800;
+    margin: 14px 0 6px;
+}
+
+.stat-caption {
+    font-size: 11px;
+    opacity: .7;
+}
+
+/* USER TABLE */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.panel-heading {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-heading h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+}
+
+.panel-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    padding: 20px 24px;
+}
+
+.filters input,
+.filters select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #FAFBF9;
+    color: var(--charcoal);
+    outline-color: var(--green);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+    text-align: left;
+}
+
+th {
+    background: var(--charcoal);
+    color: white;
+    font-size: 11px;
+    letter-spacing: .5px;
+    padding: 16px 20px;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #EBEEEB;
+    font-size: 12px;
+}
+
+tbody tr:hover {
+    background: #F7F9F6;
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #E5EBE5;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.person-name {
+    font-weight: 700;
+}
+
+.person-email {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.role-badge,
+.status-badge {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.role-super_admin {
+    background: #EDE3CE;
+    color: #735A28;
+}
+
+.role-admin {
+    background: #DDE8E0;
+    color: #21523A;
+}
+
+.role-user {
+    background: #E8EDF2;
+    color: #42566A;
+}
+
+.status-active {
+    background: #E3EFE5;
+    color: #28643B;
+}
+
+.status-inactive {
+    background: #F4E3E3;
+    color: var(--danger);
+}
+
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.role-select {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px;
+    background: white;
+    color: var(--charcoal);
+}
+
+.action-button {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--charcoal);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.action-button.danger {
+    color: var(--danger);
+    border-color: #E9CACA;
+}
+
+.table-footer {
+    padding: 18px 24px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+}
+
+/* PERMISSIONS */
+
+.permissions {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.permission-card {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: white;
+    padding: 22px;
+}
+
+.permission-card h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+}
+
+.permission-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* NOTIFICATIONS */
+
+.message {
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.message.success {
+    background: #E3EFE5;
+    color: #28643B;
+}
+
+.message.error {
+    background: #F4E3E3;
+    color: var(--danger);
+}
+
+.access-screen {
+    max-width: 520px;
+    margin: 90px auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.access-screen p {
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    font-size: 11px;
+}
+
+@media (max-width: 950px) {
+    .statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .permissions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 25px 4%;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .stat-number {
+        font-size: 30px;
+    }
+
+    .navigation {
+        gap: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <a href="./index.html">
+        <div class="brand">BHUMIWANU</div>
+        <div class="brand-subtitle">
+            Digital Land Information System of Wanurejo
+        </div>
+    </a>
+
+    <nav class="navigation">
+        <a href="./index.html">Beranda</a>
+        <a href="./peta.html">Ruang Peta</a>
+        <a href="./super_admin.html">Kelola Pengguna</a>
+    </nav>
+
+    <div class="account" id="account" hidden>
+        <div>
+            <div class="account-name" id="accountName"></div>
+            <div class="account-role">Super Admin</div>
+        </div>
+
+        <button class="logout" id="logoutBtn">
+            Keluar
+        </button>
+    </div>
+
+</header>
+
+<section class="access-screen" id="loadingScreen">
+    <h2>Memverifikasi akses</h2>
+    <p>Mohon tunggu, sistem sedang memeriksa hak akses akun Anda.</p>
+</section>
+
+<section class="access-screen" id="deniedScreen" hidden>
+
+    <h2>Akses Terbatas</h2>
+
+    <p id="deniedText">
+        Halaman ini hanya dapat diakses oleh Super Admin.
+    </p>
+
+    <a href="./index.html" class="button">
+        Kembali ke Beranda
+    </a>
+
+</section>
+
+<main class="container" id="mainContent" hidden>
+
+    <div class="page-heading">
+
+        <div>
+            <div class="eyebrow">Administrasi Sistem</div>
+
+            <h1>Pengelolaan Pengguna</h1>
+
+            <div class="description">
+                Kelola akun, tingkat hak akses, dan status pengguna
+                sistem informasi pertanahan BHUMIWANU.
+            </div>
+        </div>
+
+        <button class="button secondary" id="refreshBtn">
+            Muat Ulang Data
+        </button>
+
+    </div>
+
+    <div id="message" class="message" hidden></div>
+
+    <section class="statistics">
+
+        <div class="stat-card primary">
+            <div class="stat-label">Total Pengguna</div>
+            <div class="stat-number" id="totalUsers">0</div>
+            <div class="stat-caption">Profil akun terdaftar</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Super Admin</div>
+            <div class="stat-number" id="totalSuperAdmin">0</div>
+            <div class="stat-caption">Pengelola utama sistem</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Administrator</div>
+            <div class="stat-number" id="totalAdmin">0</div>
+            <div class="stat-caption">Pengelola data pertanahan</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Akun Aktif</div>
+            <div class="stat-number" id="totalActive">0</div>
+            <div class="stat-caption">Pengguna dengan akses aktif</div>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <h2>Direktori Pengguna</h2>
+            <p>Data profil pengguna bersumber dari Cloud Firestore.</p>
+        </div>
+
+        <div class="filters">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Cari nama atau alamat email..."
+            >
+
+            <select id="roleFilter">
+                <option value="all">Semua Hak Akses</option>
+                <option value="super_admin">Super Admin</option>
+                <option value="admin">Admin</option>
+                <option value="user">User</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="all">Semua Status</option>
+                <option value="active">Aktif</option>
+                <option value="inactive">Nonaktif</option>
+            </select>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Pengguna</th>
+                        <th>Hak Akses</th>
+                        <th>Status</th>
+                        <th>Pengaturan</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userTable"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="table-footer" id="tableInfo">
+            Memuat data pengguna...
+        </div>
+
+    </section>
+
+    <section class="permissions">
+
+        <div class="permission-card">
+            <h3>Super Admin</h3>
+            <p>
+                Mengelola pengguna, mengatur hak akses,
+                mengelola data, dan mengawasi sistem.
+            </p>
+        </div>
+
+        <div class="permission-card">
+            <h3>Administrator</h3>
+            <p>
+                Mengelola data internal dan informasi
+                pertanahan sesuai kewenangan.
+            </p>
+        </div>
+
+        <div class="permission-card">
+            <h3>User</h3>
+            <p>
+                Mengakses informasi publik, peta interaktif,
+                dan fasilitas analisis yang disediakan.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    BHUMIWANU &copy; 2026 |
+    Digital Land Information System of Wanurejo
+</footer>
+
+<script type="module">
+
+import { auth, db } from "./firebase-config.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+    collection,
+    doc,
+    getDocFromServer,
+    getDocsFromServer,
+    updateDoc
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+
+const $ = id => document.getElementById(id);
+
+const roleLabels = {
+    super_admin: "Super Admin",
+    admin: "Admin",
+    user: "User"
+};
+
+let users = [];
+let currentUser = null;
+let authorized = false;
+let busy = false;
+let sessionVersion = 0;
+
+
+/* NOTIFIKASI */
+
+function notify(text, success = true) {
+
+    $("message").hidden = false;
+
+    $("message").textContent = text;
+
+    $("message").className =
+        success ? "message success" : "message error";
+
+}
+
+
+/* PEMBATASAN AKSES */
+
+function denyAccess(text) {
+
+    authorized = false;
+
+    users = [];
+
+    $("userTable").replaceChildren();
+
+    $("loadingScreen").hidden = true;
+    $("mainContent").hidden = true;
+    $("account").hidden = true;
+
+    $("deniedScreen").hidden = false;
+    $("deniedText").textContent = text;
+
+}
+
+
+async function verifyAccess(user) {
+
+    if (!user) return false;
+
+    const snapshot = await getDocFromServer(
+        doc(db, "users", user.uid)
+    );
+
+    if (!snapshot.exists()) return false;
+
+    const profile = snapshot.data();
+
+    return profile.role === "super_admin"
+        && profile.active === true;
+
+}
+
+
+/* MEMUAT DATA */
+
+async function loadUsers() {
+
+    if (!authorized || !currentUser) return;
+
+    const version = sessionVersion;
+
+    try {
+
+        const allowed = await verifyAccess(currentUser);
+
+        if (version !== sessionVersion) return;
+
+        if (!allowed) {
+
+            denyAccess("Hak akses Super Admin tidak tersedia.");
+
+            return;
+
+        }
+
+        const snapshot = await getDocsFromServer(
+            collection(db, "users")
+        );
+
+        if (version !== sessionVersion) return;
+
+        users = snapshot.docs.map(item => ({
+            ...item.data(),
+            uid: item.id
+        }));
+
+        const order = {
+            super_admin: 0,
+            admin: 1,
+            user: 2
+        };
+
+        users.sort((a, b) => {
+
+            const rank =
+                (order[a.role] ?? 9)
+                - (order[b.role] ?? 9);
+
+            return rank || String(a.name || "")
+                .localeCompare(String(b.name || ""));
+
+        });
+
+        updateStatistics();
+
+        renderTable();
+
+    } catch (error) {
+
+        if (version !== sessionVersion) return;
+
+        console.error(error);
+
+        if (error.code === "permission-denied") {
+
+            denyAccess("Anda tidak memiliki izin membaca data pengguna.");
+
+        } else {
+
+            users = [];
+            updateStatistics();
+            renderTable();
+
+            notify("Data gagal dimuat. Periksa koneksi dan konfigurasi Firestore.", false);
+
+        }
+
+    }
+
+}
+
+
+/* STATISTIK */
+
+function updateStatistics() {
+
+    $("totalUsers").textContent = users.length;
+
+    $("totalSuperAdmin").textContent =
+        users.filter(u => u.role === "super_admin").length;
+
+    $("totalAdmin").textContent =
+        users.filter(u => u.role === "admin").length;
+
+    $("totalActive").textContent =
+        users.filter(u => u.active === true).length;
+
+}
+
+
+/* PEMBUATAN ELEMEN AMAN */
+
+function createElement(tag, className, text) {
+
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+
+    if (text !== undefined) {
+        element.textContent = text;
+    }
+
+    return element;
+
+}
+
+
+/* TABEL PENGGUNA */
+
+function renderTable() {
+
+    const search = $("searchInput").value
+        .trim().toLowerCase();
+
+    const role = $("roleFilter").value;
+
+    const status = $("statusFilter").value;
+
+    const filtered = users.filter(user => {
+
+        const name = String(user.name || "").toLowerCase();
+
+        const email = String(user.email || "").toLowerCase();
+
+        const matchSearch =
+            name.includes(search) || email.includes(search);
+
+        const matchRole =
+            role === "all" || user.role === role;
+
+        const matchStatus =
+            status === "all"
+            || (status === "active" && user.active === true)
+            || (status === "inactive" && user.active !== true);
+
+        return matchSearch && matchRole && matchStatus;
+
+    });
+
+    const table = $("userTable");
+
+    table.replaceChildren();
+
+    if (!filtered.length) {
+
+        const tr = document.createElement("tr");
+
+        const td = createElement(
+            "td",
+            "empty",
+            "Tidak ada pengguna yang ditemukan."
+        );
+
+        td.colSpan = 5;
+
+        tr.append(td);
+
+        table.append(tr);
+
+    }
+
+    filtered.forEach((user, index) => {
+
+        const tr = document.createElement("tr");
+
+        tr.append(createElement("td", "", index + 1));
+
+        const personCell = document.createElement("td");
+
+        const person = createElement("div", "person");
+
+        const name = String(user.name || "Tanpa Nama");
+
+        const initials = name.split(/\s+/)
+            .slice(0, 2)
+            .map(word => word.charAt(0))
+            .join("")
+            .toUpperCase();
+
+        const avatar = createElement(
+            "div", "avatar", initials
+        );
+
+        const identity = document.createElement("div");
+
+        identity.append(
+            createElement("div", "person-name", name),
+            createElement(
+                "div",
+                "person-email",
+                user.email || "Email tidak tersedia"
+            )
+        );
+
+        person.append(avatar, identity);
+
+        personCell.append(person);
+
+        tr.append(personCell);
+
+
+        /* ROLE */
+
+        const roleCell = document.createElement("td");
+
+        const safeRole = Object.hasOwn(roleLabels, user.role)
+            ? user.role : "unknown";
+
+        roleCell.append(
+            createElement(
+                "span",
+                "role-badge role-" + safeRole,
+                roleLabels[safeRole] || "Tidak diketahui"
+            )
+        );
+
+        tr.append(roleCell);
+
+
+        /* STATUS */
+
+        const statusCell = document.createElement("td");
+
+        statusCell.append(
+            createElement(
+                "span",
+                user.active === true
+                    ? "status-badge status-active"
+                    : "status-badge status-inactive",
+                user.active === true ? "Aktif" : "Nonaktif"
+            )
+        );
+
+        tr.append(statusCell);
+
+
+        /* PENGATURAN */
+
+        const actionCell = document.createElement("td");
+
+        const actions = createElement("div", "action-group");
+
+        const protectedAccount =
+            user.uid === currentUser?.uid
+            || user.role === "super_admin";
+
+        if (protectedAccount) {
+
+            actions.append(
+                createElement(
+                    "span",
+                    "",
+                    user.uid === currentUser?.uid
+                        ? "Akun Anda"
+                        : "Akun dilindungi"
+                )
+            );
+
+        } else {
+
+            const select = createElement(
+                "select",
+                "role-select"
+            );
+
+            if (!["admin", "user"].includes(user.role)) {
+
+                const option = new Option(
+                    "Pilih role", "", true, true
+                );
+
+                option.disabled = true;
+
+                select.add(option);
+
+            }
+
+            select.add(new Option("User", "user"));
+            select.add(new Option("Admin", "admin"));
+
+            select.value =
+                ["admin", "user"].includes(user.role)
+                    ? user.role : "";
+
+            select.disabled = busy;
+
+            select.addEventListener("change", () => {
+
+                changeRole(user, select.value);
+
+            });
+
+            const toggle = createElement(
+                "button",
+                user.active === true
+                    ? "action-button danger"
+                    : "action-button",
+                user.active === true
+                    ? "Nonaktifkan"
+                    : "Aktifkan"
+            );
+
+            toggle.disabled = busy;
+
+            toggle.addEventListener("click", () => {
+
+                changeStatus(user);
+
+            });
+
+            actions.append(select, toggle);
+
+        }
+
+        actionCell.append(actions);
+
+        tr.append(actionCell);
+
+        table.append(tr);
+
+    });
+
+    $("tableInfo").textContent =
+        "Menampilkan " + filtered.length
+        + " dari " + users.length + " pengguna.";
+
+}
+
+
+/* PERUBAHAN ROLE */
+
+async function changeRole(user, newRole) {
+
+    if (!authorized || busy) return;
+
+    if (
+        user.uid === currentUser?.uid
+        || user.role === "super_admin"
+        || !["admin", "user"].includes(newRole)
+    ) return;
+
+    if (user.role === newRole) return;
+
+    const confirmed = confirm(
+        "Ubah hak akses " + user.name
+        + " menjadi " + roleLabels[newRole] + "?"
+    );
+
+    if (!confirmed) {
+
+        renderTable();
+
+        return;
+
+    }
+
+    await saveChanges(
+        user.uid,
+        { role: newRole },
+        "Hak akses pengguna berhasil diperbarui."
+    );
+
+}
+
+
+/* PERUBAHAN STATUS */
+
+async function changeStatus(user) {
+
+    if (!authorized || busy) return;
+
+    if (
+        user.uid === currentUser?.uid
+        || user.role === "super_admin"
+    ) return;
+
+    const nextStatus = user.active !== true;
+
+    const confirmed = confirm(
+        (nextStatus ? "Aktifkan " : "Nonaktifkan ")
+        + user.name + "?"
+    );
+
+    if (!confirmed) return;
+
+    await saveChanges(
+        user.uid,
+        { active: nextStatus },
+        "Status pengguna berhasil diperbarui."
+    );
+
+}
+
+
+/* SIMPAN PERUBAHAN */
+
+async function saveChanges(uid, changes, successText) {
+
+    if (!authorized || busy) return;
+
+    busy = true;
+
+    const version = sessionVersion;
+
+    renderTable();
+
+    try {
+
+        const allowed = await verifyAccess(currentUser);
+
+        if (version !== sessionVersion) return;
+
+        if (!allowed) {
+
+            denyAccess("Hak akses Anda telah berubah.");
+
+            return;
+
+        }
+
+        await updateDoc(
+            doc(db, "users", uid),
+            changes
+        );
+
+        if (version !== sessionVersion) return;
+
+        notify(successText);
+
+        await loadUsers();
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (version === sessionVersion) {
+
+            notify(
+                "Perubahan gagal disimpan. Periksa hak akses dan koneksi.",
+                false
+            );
+
+        }
+
+    } finally {
+
+        busy = false;
+
+        if (authorized) renderTable();
+
+    }
+
+}
+
+
+/* FILTER DAN PENCARIAN */
+
+$("searchInput").addEventListener("input", renderTable);
+
+$("roleFilter").addEventListener("change", renderTable);
+
+$("statusFilter").addEventListener("change", renderTable);
+
+$("refreshBtn").addEventListener("click", async () => {
+
+    $("refreshBtn").disabled = true;
+
+    try {
+
+        await loadUsers();
+
+    } finally {
+
+        $("refreshBtn").disabled = false;
+
+    }
+
+});
+
+
+/* LOGOUT */
+
+$("logoutBtn").addEventListener("click", async () => {
+
+    $("logoutBtn").disabled = true;
+
+    try {
+
+        await signOut(auth);
+
+        window.location.href = "./index.html";
+
+    } catch (error) {
+
+        notify("Gagal keluar dari akun.", false);
+
+        $("logoutBtn").disabled = false;
+
+    }
+
+});
+
+
+/* VERIFIKASI SESI */
+
+onAuthStateChanged(auth, async user => {
+
+    const version = ++sessionVersion;
+
+    authorized = false;
+
+    currentUser = user;
+
+    users = [];
+
+    $("userTable").replaceChildren();
+
+    $("mainContent").hidden = true;
+    $("account").hidden = true;
+    $("deniedScreen").hidden = true;
+    $("loadingScreen").hidden = false;
+
+    if (!user) {
+
+        denyAccess("Silakan masuk menggunakan akun Super Admin.");
+
+        return;
+
+    }
+
+    try {
+
+        const allowed = await verifyAccess(user);
+
+        if (version !== sessionVersion) return;
+
+        if (!allowed) {
+
+            denyAccess("Halaman ini khusus Super Admin yang aktif.");
+
+            return;
+
+        }
+
+        authorized = true;
+
+        $("accountName").textContent =
+            user.displayName || user.email;
+
+        $("loadingScreen").hidden = true;
+        $("deniedScreen").hidden = true;
+        $("account").hidden = false;
+        $("mainContent").hidden = false;
+
+        await loadUsers();
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (version === sessionVersion) {
+
+            denyAccess(
+                "Verifikasi gagal. Periksa koneksi dan Security Rules Firestore."
+            );
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
