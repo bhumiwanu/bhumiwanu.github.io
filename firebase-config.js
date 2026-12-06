@@ -1,3 +1,7 @@
+import {
+    initializeAppCheck,
+    ReCaptchaEnterpriseProvider
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
 /* ==========================================
    BHUMIWANU
    Digital Land Information System of Wanurejo
@@ -22,6 +26,11 @@ const firebaseConfig = {
 
 // Inisialisasi Firebase
 const app = initializeApp(firebaseConfig);
+const appCheck = initializeAppCheck(app, {
+    provider: new ReCaptchaEnterpriseProvider("6LfHcUAuAAAAAPqmeBiWz1LljJw_crPTvGW2k0sp"),
+    isTokenAutoRefreshEnabled: true
+});
+
 
 // Firebase Authentication
 const auth = getAuth(app);
