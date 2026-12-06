@@ -501,6 +501,193 @@ footer{
  #resultList{display:block}
  .method{margin:0 12px 15px}
 }
+
+/* SMART ACCESSIBILITY ANALYSIS */
+
+.facility-intro {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 5px 0 12px;
+}
+
+.facility-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: #FAFBF9;
+}
+
+.facility-item.active {
+    border-color: #8DA99A;
+    background: #EDF3EC;
+}
+
+.facility-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.facility-heading input {
+    flex-shrink: 0;
+}
+
+.facility-symbol {
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    color: white;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.facility-name {
+    flex: 1;
+    font-size: 10px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.facility-count {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.facility-distance {
+    padding: 8px 0 0;
+}
+
+.facility-distance label {
+    font-size: 10px;
+    margin: 4px 0 6px;
+}
+
+.facility-distance input {
+    font-size: 11px;
+    min-height: 35px;
+}
+
+.facility-presets {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 7px;
+}
+
+.facility-presets button {
+    flex: 1;
+    padding: 6px 4px;
+    font-size: 9px;
+}
+
+.facility-presets button.active {
+    background: var(--green);
+    color: white;
+}
+
+.facility-status {
+    margin-top: 9px;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.facility-result {
+    background: #EDF3EC;
+    border: 1px solid #DDE6DA;
+    border-radius: 7px;
+    padding: 10px;
+    margin-top: 11px;
+}
+
+.facility-result-title {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.facility-result-row {
+    padding: 8px 0;
+    border-bottom: 1px solid #DDE6DA;
+}
+
+.facility-result-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.facility-result-category {
+    font-size: 9px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.facility-result-name {
+    font-size: 11px;
+    font-weight: 700;
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+}
+
+.facility-result-distance {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    font-size: 10px;
+}
+
+.facility-pass {
+    color: #28764C;
+    font-weight: 700;
+}
+
+.facility-fail {
+    color: #A06A24;
+    font-weight: 700;
+}
+
+.facility-map-icon {
+    background: transparent;
+    border: none;
+}
+
+.facility-map-symbol {
+    width: 30px;
+    height: 30px;
+    border: 2px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 13px;
+    box-shadow: 0 2px 8px #0005;
+}
+
+.facility-map-tooltip {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 10px;
+    max-width: 210px;
+    white-space: normal;
+}
+
+.facility-method-note {
+    font-size: 10px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
 </style>
 </head>
 
@@ -719,6 +906,60 @@ footer{
 
     </section>
 
+
+    <section class="filter-group">
+
+        <h3>
+            <i class="fa-solid fa-location-dot"></i>
+            Kedekatan Fasilitas
+        </h3>
+
+        <p class="facility-intro">
+            Pilih kategori fasilitas yang dibutuhkan,
+            kemudian tentukan jarak maksimum dari
+            bidang tanah menuju fasilitas terdekat.
+        </p>
+
+        <details class="filter" id="facilitySection">
+
+            <summary>
+                <i class="fa-solid fa-map-location-dot"></i>
+                Pilih Fasilitas
+                <span class="filter-count"
+                      id="facilityActiveCount">0</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+            </summary>
+
+            <div class="filter-content">
+
+                <div id="facilityFilters">
+                    Memuat klasifikasi toponim...
+                </div>
+
+                <button type="button"
+                        class="full"
+                        id="clearFacilities">
+                    Hapus Filter Fasilitas
+                </button>
+
+            </div>
+
+        </details>
+
+        <div class="facility-status"
+             id="facilityStatus">
+            Memuat dataset Toponim Wanurejo...
+        </div>
+
+        <p class="facility-method-note">
+            Setiap kategori yang dipilih menjadi
+            satu kriteria aktif. Jarak dihitung
+            secara garis lurus, bukan jarak
+            perjalanan melalui jaringan jalan.
+        </p>
+
+    </section>
+
     <section class="filter-group">
 
      <h3>Peruntukan Ruang</h3>
@@ -911,6 +1152,31 @@ footer{
  </p>
 
  <p>
+  Analisis aksesibilitas fasilitas menggunakan
+  dataset Toponim Wanurejo berdasarkan atribut
+  KLASIFIKAS. Sistem menghitung jarak geodesik
+  dari titik representatif bidang tanah menuju
+  titik fasilitas terdekat pada kategori terpilih.
+ </p>
+
+ <p>
+  Setiap kategori fasilitas yang diaktifkan
+  memiliki bobot yang sama dengan kriteria aktif
+  lainnya. Apabila beberapa kategori dipilih,
+  seluruh batas jarak harus terpenuhi agar
+  bidang dikategorikan sesuai.
+ </p>
+
+ <p>
+  Garis penghubung fasilitas merupakan
+  visualisasi jarak langsung dan bukan
+  rute perjalanan aktual. Hasil dipengaruhi
+  kelengkapan dan ketelitian dataset toponim.
+  Fasilitas di luar cakupan dataset tidak
+  diperhitungkan.
+ </p>
+
+ <p>
   Skor merupakan ukuran kesesuaian relatif,
   bukan probabilitas kelayakan investasi.
   ZNT bukan harga transaksi tanah.
@@ -949,7 +1215,8 @@ const FILES={
  roads:"jaringan_jalan.geojson",
  rivers:"sungai.geojson",
  zones:"pola_ruang.geojson",
- znt:"znt_wanurejo.geojson"
+ znt:"znt_wanurejo.geojson",
+ toponim:"toponim_wanurejo.geojson"
 };
 
 const S={
@@ -1114,7 +1381,8 @@ legend.onAdd=()=>{
   ["#A8C7DA","Bidang tanah"],
   ["#42A66A","Memenuhi kriteria"],
   ["#D5A54F","Alternatif"],
-  ["#F9E45B","Bidang terpilih"]
+  ["#F9E45B","Bidang terpilih"],
+  ["#376B51","Fasilitas terdekat"]
  ];
 
  for(const [color,label] of items){
@@ -1340,6 +1608,946 @@ function addReference(key,name,style,visible=false){
  return layer;
 }
 
+
+/* ========================================
+   SMART ACCESSIBILITY ENGINE
+======================================== */
+
+const facilityCategories = new Map();
+
+const facilityCache = new WeakMap();
+
+const facilitySymbols = {
+
+    "perekonomian dan perdagangan":
+        ["#D97706","fa-store"],
+
+    "pariwisata, seni, dan budaya":
+        ["#0D9488","fa-camera"],
+
+    "peribadatan":
+        ["#15803D","fa-place-of-worship"],
+
+    "pertahanan dan keamanan":
+        ["#475569","fa-shield-halved"],
+
+    "pendidikan dan iptek":
+        ["#2563EB","fa-graduation-cap"],
+
+    "vegetasi dan lahan terbuka":
+        ["#65A30D","fa-tree"],
+
+    "pemerintahan":
+        ["#854D0E","fa-landmark"],
+
+    "sarana kesehatan":
+        ["#DC2626","fa-kit-medical"],
+
+    "industri":
+        ["#7C3AED","fa-industry"],
+
+    "sosial":
+        ["#DB2777","fa-users"]
+};
+
+function facilityKey(value) {
+
+    return String(value ?? "")
+        .trim()
+        .replace(/^Toponim\s+/i,"")
+        .trim()
+        .toLocaleLowerCase("id-ID");
+}
+
+function facilityLabel(value) {
+
+    return String(value ?? "")
+        .trim()
+        .replace(/^Toponim\s+/i,"")
+        .trim() || "Tidak terklasifikasi";
+}
+
+function facilitySymbol(category) {
+
+    const key = facilityKey(category);
+
+    return Object.prototype.hasOwnProperty.call(
+        facilitySymbols,key
+    )
+        ? facilitySymbols[key]
+        : ["#68756D","fa-location-dot"];
+}
+
+function facilityCoordinates(feature) {
+
+    const g = feature?.geometry;
+
+    if (!g) return [];
+
+    let coordinates = [];
+
+    if (g.type === "Point") {
+        coordinates = [g.coordinates];
+    }
+
+    if (
+        g.type === "MultiPoint" &&
+        Array.isArray(g.coordinates)
+    ) {
+        coordinates = g.coordinates;
+    }
+
+    return coordinates.filter(c =>
+
+        Array.isArray(c) &&
+        c.length >= 2 &&
+        Number.isFinite(c[0]) &&
+        Number.isFinite(c[1]) &&
+        Math.abs(c[0]) <= 180 &&
+        Math.abs(c[1]) <= 90
+
+    ).map(c => c.slice(0,2));
+}
+
+function prepareFacilities(data) {
+
+    facilityCategories.clear();
+
+    let valid = 0;
+    let invalid = 0;
+
+    for (const feature of data?.features || []) {
+
+        const p = feature.properties || {};
+
+        const coordinates =
+            facilityCoordinates(feature);
+
+        const label =
+            facilityLabel(p.KLASIFIKAS);
+
+        const key =
+            facilityKey(label);
+
+        if (!coordinates.length) {
+
+            invalid++;
+
+            continue;
+        }
+
+        if (!facilityCategories.has(key)) {
+
+            facilityCategories.set(key,{
+
+                key,
+
+                label,
+
+                count:0,
+
+                points:[],
+
+                symbol:facilitySymbol(label)
+
+            });
+        }
+
+        const group =
+            facilityCategories.get(key);
+
+        group.count++;
+
+        valid++;
+
+        for (const coordinates2D of coordinates) {
+
+            group.points.push({
+
+                point:turf.point(coordinates2D),
+
+                coordinates:coordinates2D,
+
+                name:text(p.NAMA_OBJEK) ||
+                    "Objek tanpa nama",
+
+                objectId:p.OBJECTID ?? null,
+
+                classification:p.KLASIFIKAS ?? "",
+
+                type:text(p.JENIS),
+
+                activity:text(p.KEGIATAN_O)
+
+            });
+        }
+    }
+
+    renderFacilityFilters();
+
+    $("facilityStatus").textContent =
+
+        valid
+
+            ? fmt(valid) +
+              " objek toponim dalam " +
+              facilityCategories.size +
+              " klasifikasi siap dianalisis." +
+              (invalid
+                ? " "+invalid+" geometri dilewati."
+                : "")
+
+            : "Dataset fasilitas tidak tersedia.";
+
+    $("clearFacilities").disabled =
+        !facilityCategories.size;
+
+    return valid;
+}
+
+function renderFacilityFilters() {
+
+    const container = $("facilityFilters");
+
+    container.replaceChildren();
+
+    const categories =
+        [...facilityCategories.values()]
+
+            .sort((a,b) =>
+
+                a.label.localeCompare(
+                    b.label,"id"
+                )
+
+            );
+
+    for (const category of categories) {
+
+        const item =
+            el("div",undefined,"facility-item");
+
+        item.dataset.facilityKey =
+            category.key;
+
+        const heading =
+            el("label",undefined,"facility-heading");
+
+        const checkbox =
+            document.createElement("input");
+
+        checkbox.type = "checkbox";
+
+        checkbox.className = "facility-check";
+
+        checkbox.setAttribute(
+            "aria-label",
+            category.label
+        );
+
+        const symbol =
+            el("span",undefined,"facility-symbol");
+
+        symbol.style.background =
+            category.symbol[0];
+
+        const icon = document.createElement("i");
+
+        icon.className =
+            "fa-solid "+category.symbol[1];
+
+        symbol.append(icon);
+
+        heading.append(
+
+            checkbox,
+
+            symbol,
+
+            el(
+                "span",
+                category.label,
+                "facility-name"
+            ),
+
+            el(
+                "span",
+                category.count,
+                "facility-count"
+            )
+        );
+
+        const distanceBox =
+            el("div",undefined,"facility-distance");
+
+        distanceBox.hidden = true;
+
+        const label =
+            el("label","Jarak maksimum (meter)");
+
+        const distance =
+            document.createElement("input");
+
+        distance.type = "number";
+
+        distance.className =
+            "facility-distance-input";
+
+        distance.min = "1";
+
+        distance.step = "any";
+
+        distance.defaultValue = "500";
+
+        distance.value = "500";
+
+        distance.disabled = true;
+
+        distance.required = true;
+
+        distance.setAttribute(
+            "aria-label",
+            "Jarak maksimum "+category.label
+        );
+
+        label.append(distance);
+
+        const presets =
+            el("div",undefined,"facility-presets");
+
+        for (const metres of [100,300,500,1000]) {
+
+            const button =
+                el("button",metres+" m");
+
+            button.type = "button";
+
+            button.dataset.distance =
+                String(metres);
+
+            button.classList.toggle(
+                "active",
+                metres === 500
+            );
+
+            button.onclick = () => {
+
+                distance.value =
+                    String(metres);
+
+                syncFacilityControls();
+
+                scheduleSearch();
+            };
+
+            presets.append(button);
+        }
+
+        distanceBox.append(
+            label,
+            presets
+        );
+
+        checkbox.addEventListener(
+            "change",
+            syncFacilityControls
+        );
+
+        distance.addEventListener(
+            "input",
+            syncFacilityControls
+        );
+
+        item.append(
+            heading,
+            distanceBox
+        );
+
+        container.append(item);
+    }
+
+    if (!categories.length) {
+
+        container.append(
+            el(
+                "p",
+                "Tidak ada data fasilitas valid.",
+                "hint"
+            )
+        );
+    }
+}
+
+function syncFacilityControls() {
+
+    let count = 0;
+
+    document.querySelectorAll(".facility-item")
+        .forEach(item => {
+
+            const checkbox =
+                item.querySelector(".facility-check");
+
+            const distance =
+                item.querySelector(
+                    ".facility-distance-input"
+                );
+
+            const active = checkbox.checked;
+
+            item.classList.toggle(
+                "active",active
+            );
+
+            item.querySelector(
+                ".facility-distance"
+            ).hidden = !active;
+
+            distance.disabled = !active;
+
+            if (active) count++;
+
+            item.querySelectorAll(
+                "[data-distance]"
+            ).forEach(button => {
+
+                button.classList.toggle(
+
+                    "active",
+
+                    Number(button.dataset.distance) ===
+                    Number(distance.value)
+
+                );
+            });
+        });
+
+    $("facilityActiveCount").textContent =
+        count;
+}
+
+function facilityCriteria() {
+
+    const output = [];
+
+    document.querySelectorAll(".facility-item")
+        .forEach(item => {
+
+            const checkbox =
+                item.querySelector(".facility-check");
+
+            if (!checkbox.checked) return;
+
+            const category =
+                facilityCategories.get(
+                    item.dataset.facilityKey
+                );
+
+            if (!category) return;
+
+            const distance =
+                item.querySelector(
+                    ".facility-distance-input"
+                );
+
+            output.push({
+
+                key:category.key,
+
+                label:category.label,
+
+                max:distance.value === ""
+                    ? null
+                    : Number(distance.value)
+
+            });
+        });
+
+    return output;
+}
+
+function resetFacilityFilters() {
+
+    document.querySelectorAll(".facility-item")
+        .forEach(item => {
+
+            item.querySelector(
+                ".facility-check"
+            ).checked = false;
+
+            item.querySelector(
+                ".facility-distance-input"
+            ).value = "500";
+        });
+
+    syncFacilityControls();
+}
+
+$("clearFacilities").onclick = () => {
+
+    resetFacilityFilters();
+
+    scheduleSearch();
+};
+
+function nearestFacility(parcel,key) {
+
+    let cache = facilityCache.get(parcel);
+
+    if (!cache) {
+
+        cache = new Map();
+
+        facilityCache.set(parcel,cache);
+    }
+
+    if (cache.has(key)) {
+
+        return cache.get(key);
+    }
+
+    const category =
+        facilityCategories.get(key);
+
+    let nearest = null;
+
+    let best = Infinity;
+
+    for (const facility of category?.points || []) {
+
+        try {
+
+            const distance = turf.distance(
+
+                parcel.center,
+
+                facility.point,
+
+                {units:"meters"}
+
+            );
+
+            if (
+                Number.isFinite(distance) &&
+                distance < best
+            ) {
+
+                best = distance;
+
+                nearest = {
+
+                    ...facility,
+
+                    distance
+
+                };
+            }
+
+        } catch (error) {
+
+            console.warn(
+                "Geometri fasilitas tidak valid.",
+                error
+            );
+        }
+    }
+
+    cache.set(key,nearest);
+
+    return nearest;
+}
+
+function evaluateFacilities(parcel,criteria) {
+
+    const output = [];
+
+    for (const filter of criteria.facilities || []) {
+
+        const facility =
+            nearestFacility(parcel,filter.key);
+
+        const distance =
+            facility?.distance ?? null;
+
+        const label =
+            "Jarak "+filter.label;
+
+        const result =
+            range(
+                label,
+                distance,
+                null,
+                filter.max
+            );
+
+        /*
+         * Konsisten dengan scoring kedekatan
+         * jalan dan sungai pada sistem lama.
+         */
+
+        if (
+            result.pass &&
+            filter.max > 0
+        ) {
+
+            result.score = clamp(
+
+                1 - .2 * distance / filter.max
+
+            );
+        }
+
+        output.push({
+
+            filter,
+
+            facility,
+
+            distance,
+
+            test:result,
+
+            pass:result.pass
+
+        });
+    }
+
+    return output;
+}
+
+function buildFacilityResult(result) {
+
+    const items = result.facilities || [];
+
+    if (!items.length) return null;
+
+    const container =
+        el("div",undefined,"facility-result");
+
+    const heading =
+        el("div",undefined,"facility-result-title");
+
+    const icon = document.createElement("i");
+
+    icon.className =
+        "fa-solid fa-location-crosshairs";
+
+    heading.append(
+
+        icon,
+
+        document.createTextNode(
+            " Aksesibilitas Fasilitas"
+        )
+
+    );
+
+    container.append(heading);
+
+    for (const item of items) {
+
+        const row =
+            el("div",undefined,"facility-result-row");
+
+        row.append(
+
+            el(
+                "div",
+                item.filter.label,
+                "facility-result-category"
+            ),
+
+            el(
+                "div",
+                item.facility?.name ||
+                "Data tidak tersedia",
+                "facility-result-name"
+            )
+
+        );
+
+        const distanceRow =
+            el(
+                "div",
+                undefined,
+                "facility-result-distance"
+            );
+
+        distanceRow.append(
+
+            el(
+                "span",
+
+                item.distance === null
+
+                    ? "Jarak tidak tersedia"
+
+                    : fmt(item.distance)+" m"
+
+            ),
+
+            el(
+
+                "span",
+
+                item.pass
+                    ? "Sesuai"
+                    : "Belum sesuai",
+
+                item.pass
+                    ? "facility-pass"
+                    : "facility-fail"
+
+            )
+        );
+
+        row.append(
+
+            distanceRow,
+
+            el(
+                "div",
+                "Batas: "+fmt(item.filter.max)+" m",
+                "hint"
+            )
+        );
+
+        container.append(row);
+    }
+
+    return container;
+}
+
+/* ========================================
+   VISUALISASI KONEKSI SPASIAL
+======================================== */
+
+const facilityConnectionLayer =
+    L.featureGroup().addTo(map);
+
+layers.addOverlay(
+    facilityConnectionLayer,
+    "Koneksi Fasilitas Terdekat"
+);
+
+function showFacilityConnections(result) {
+
+    facilityConnectionLayer.clearLayers();
+
+    const items = result.facilities || [];
+
+    if (!items.length) return null;
+
+    if (!map.hasLayer(facilityConnectionLayer)) {
+
+        facilityConnectionLayer.addTo(map);
+    }
+
+    const center =
+        result.p.center.geometry.coordinates;
+
+    const origin = [
+        center[1],
+        center[0]
+    ];
+
+    const bounds = L.latLngBounds([origin]);
+
+    for (const item of items) {
+
+        if (!item.facility) continue;
+
+        const c =
+            item.facility.coordinates;
+
+        const destination = [
+            c[1],
+            c[0]
+        ];
+
+        const symbol =
+            facilitySymbol(item.filter.label);
+
+        bounds.extend(destination);
+
+        const line = L.polyline(
+
+            [origin,destination],
+
+            {
+
+                color:symbol[0],
+
+                weight:3,
+
+                dashArray:"7 6",
+
+                opacity:.95,
+
+                interactive:false
+
+            }
+
+        ).addTo(facilityConnectionLayer);
+
+        const distanceLabel =
+            el(
+                "span",
+                fmt(item.distance)+" m"
+            );
+
+        line.bindTooltip(
+            distanceLabel,
+            {sticky:true}
+        );
+
+        const markerContent =
+            el(
+                "div",
+                undefined,
+                "facility-map-symbol"
+            );
+
+        markerContent.style.background =
+            symbol[0];
+
+        const icon = document.createElement("i");
+
+        icon.className =
+            "fa-solid "+symbol[1];
+
+        markerContent.append(icon);
+
+        const marker = L.marker(
+
+            destination,
+
+            {
+
+                icon:L.divIcon({
+
+                    className:"facility-map-icon",
+
+                    html:markerContent,
+
+                    iconSize:[30,30],
+
+                    iconAnchor:[15,15],
+
+                    popupAnchor:[0,-15]
+
+                })
+
+            }
+
+        ).addTo(facilityConnectionLayer);
+
+        const popupContent = el("div");
+
+        popupContent.append(
+
+            el("strong",item.facility.name),
+
+            el(
+                "div",
+                item.filter.label
+            ),
+
+            el(
+                "div",
+                "Jenis: "+
+                (item.facility.type || "Tidak tersedia")
+            ),
+
+            el(
+                "div",
+                "Kegiatan: "+
+                (item.facility.activity || "Tidak tersedia")
+            ),
+
+            el(
+                "div",
+                "Jarak dari persil: "+
+                fmt(item.distance)+" m"
+            ),
+
+            el(
+                "div",
+                "Jarak garis lurus, bukan rute jalan."
+            )
+
+        );
+
+        marker.bindPopup(popupContent);
+
+        marker.bindTooltip(
+
+            el(
+                "span",
+                item.facility.name
+            ),
+
+            {
+
+                direction:"top",
+
+                className:"facility-map-tooltip"
+
+            }
+
+        );
+    }
+
+    return bounds;
+}
+
+function facilityExport(result) {
+
+    const output = {};
+
+    for (const [index,item] of
+        (result.facilities || []).entries()
+    ) {
+
+        const prefix =
+            "fasilitas_"+(index+1)+"_";
+
+        output[prefix+"klasifikasi"] =
+            item.filter.label;
+
+        output[prefix+"nama_terdekat"] =
+            item.facility?.name ?? null;
+
+        output[prefix+"objectid"] =
+            item.facility?.objectId ?? null;
+
+        output[prefix+"jenis"] =
+            item.facility?.type ?? null;
+
+        output[prefix+"kegiatan"] =
+            item.facility?.activity ?? null;
+
+        output[prefix+"jarak_m"] =
+
+            item.distance === null
+
+                ? null
+
+                : Number(
+                    item.distance.toFixed(2)
+                );
+
+        output[prefix+"batas_jarak_m"] =
+            item.filter.max;
+
+        output[prefix+"status"] =
+            item.pass ? "Sesuai" : "Belum sesuai";
+
+    }
+
+    return output;
+}
+
 async function initialize(){
 
  try{
@@ -1363,8 +2571,8 @@ async function initialize(){
      count++;
 
      status(
-      "Memuat "+count+" dari 7 dataset...",
-      count/7*80
+      "Memuat "+count+" dari "+Object.keys(FILES).length+" dataset...",
+      count/Object.keys(FILES).length*80
      );
     }
 
@@ -1387,6 +2595,8 @@ async function initialize(){
 
   if(S.data.zones)
    S.zones=prepareZones(S.data.zones);
+
+  prepareFacilities(S.data.toponim);
 
   options("landType",
    S.parcels.map(p=>p.landType));
@@ -1664,6 +2874,7 @@ function criteria(){
   riverDistance:input("riverDistance"),
   zone:$("zone").disabled
    ?"":$("zone").value,
+  facilities:facilityCriteria(),
   verified:$("verifiedOnly").checked,
   near:$("showNear").checked,
   limit:Number($("limit").value)
@@ -1678,7 +2889,7 @@ function criteria(){
   Boolean(c.riverMode),
   Boolean(c.zone),
   c.verified
- ].filter(Boolean).length;
+ ].filter(Boolean).length+c.facilities.length;
 
  c.count=c.advancedCount+
   Number(c.area!==null);
@@ -1727,6 +2938,22 @@ function validate(c){
 
  if(c.zone&&!S.zones.length)
   throw Error("Data pola ruang tidak tersedia.");
+
+ for(const facility of c.facilities){
+
+  if(!facilityCategories.has(facility.key))
+   throw Error("Dataset fasilitas tidak tersedia.");
+
+  if(
+   facility.max===null ||
+   !Number.isFinite(facility.max) ||
+   facility.max<=0
+  )
+   throw Error(
+    "Masukkan jarak maksimum yang valid untuk "+
+    facility.label+"."
+   );
+ }
 }
 
 function updateRiver(){
@@ -1746,6 +2973,8 @@ function updateRiver(){
 }
 
 function updateInterface(){
+
+ syncFacilityControls();
 
  const c=criteria();
 
@@ -1791,6 +3020,16 @@ function updateInterface(){
   );
 
  if(c.zone)chips.push("Zona "+c.zone);
+
+ for(const facility of c.facilities){
+
+  chips.push(
+   facility.label+
+   (facility.max===null
+    ?""
+    :" ≤ "+fmt(facility.max)+" m")
+  );
+ }
 
  if(c.verified)chips.push("Data lengkap");
 
@@ -1894,6 +3133,8 @@ $("clearAdvanced").onclick=()=>{
   $(id).value="";
 
  $("verifiedOnly").checked=false;
+
+ resetFacilityFilters();
 
  $("advancedFilter").open=false;
 
@@ -2061,6 +3302,13 @@ function evaluate(p,c){
   ));
  }
 
+ const facilities=evaluateFacilities(p,c);
+
+ for(const facility of facilities){
+
+  tests.push(facility.test);
+ }
+
  const passed=tests.filter(t=>t.pass).length;
 
  const score=tests.reduce(
@@ -2069,6 +3317,7 @@ function evaluate(p,c){
 
  return {
   p,
+  facilities,
   passed,
   total:tests.length,
   score,
@@ -2106,6 +3355,8 @@ function running(value){
 }
 
 function clearResults(){
+
+ facilityConnectionLayer.clearLayers();
 
  S.results=[];
 
@@ -2329,6 +3580,10 @@ $("resetButton").onclick=()=>{
 
  $("searchForm").reset();
 
+ resetFacilityFilters();
+
+ $("facilitySection").open=false;
+
  $("advancedFilter").open=false;
 
  updateRiver();
@@ -2413,6 +3668,29 @@ function rows(r){
      fmt(p.zone.percentage)+"%)"
     :"Tidak tersedia"
   ]);
+
+ for(const item of r.facilities||[]){
+
+  data.push([
+
+   "Fasilitas terdekat — "+item.filter.label,
+
+   item.facility?.name||"Tidak tersedia"
+
+  ]);
+
+  data.push([
+
+   "Jarak — "+item.filter.label,
+
+   item.distance===null
+
+    ?"Tidak tersedia"
+
+    :fmt(item.distance)+" m"
+
+  ]);
+ }
 
  data.push([
   "Kriteria terpenuhi",
@@ -2520,6 +3798,13 @@ function card(r,index){
 
  box.append(detail);
 
+ const facilityInfo=buildFacilityResult(r);
+
+ if(facilityInfo){
+
+  box.append(facilityInfo);
+ }
+
  if(r.failures.length){
 
   const fail=el(
@@ -2617,6 +3902,9 @@ function renderResults(){
 
 function selectResult(r,zoom){
 
+ const connectionBounds=
+  showFacilityConnections(r);
+
  selectedLayer.clearLayers();
 
  const layer=L.geoJSON(r.p.feature,{
@@ -2637,11 +3925,20 @@ function selectResult(r,zoom){
 
  selectedLayer.addLayer(layer);
 
- if(zoom&&layer.getBounds().isValid())
-  map.fitBounds(layer.getBounds(),{
+ if(zoom&&layer.getBounds().isValid()){
+
+  const bounds=layer.getBounds();
+
+  if(connectionBounds?.isValid()){
+
+   bounds.extend(connectionBounds);
+  }
+
+  map.fitBounds(bounds,{
    padding:[45,45],
    maxZoom:20
   });
+ }
 
  const c=r.p.center.geometry.coordinates;
 
@@ -2711,6 +4008,8 @@ function properties(r,i){
    c.zone&&p.zone
     ?Number(p.zone.percentage.toFixed(2))
     :null,
+
+  ...facilityExport(r),
 
   skor:Number(r.score.toFixed(2)),
   kriteria_terpenuhi:r.passed,

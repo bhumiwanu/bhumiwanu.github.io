@@ -443,7 +443,7 @@ footer {
 
             <div class="stat primary">
                 <small>Layer Spasial Terdaftar</small>
-                <strong>7</strong>
+                <strong>8</strong>
                 <small>Katalog data publik</small>
             </div>
 
@@ -509,7 +509,7 @@ footer {
                 <div>
                     <h2>Catatan dan Metadata Internal</h2>
                     <p>
-                        Tambah, edit, dan hapus catatan
+                        Tambah dan edit catatan. Penghapusan khusus Super Admin.
                         yang tersimpan di Cloud Firestore.
                     </p>
                 </div>
@@ -657,7 +657,9 @@ const recordsRef = collection(db, "internal_data");
 
 let records = [];
 let editingId = null;
+/* BHUMIWANU SECURITY V3 */
 let authorized = false;
+let currentRole = null;
 let sessionVersion = 0;
 
 const layers = [
@@ -667,7 +669,8 @@ const layers = [
     ["pola_ruang", "Rencana Pola Ruang"],
     ["znt_wanurejo", "Zona Nilai Tanah"],
     ["jaringan_jalan", "Jaringan Jalan"],
-    ["sungai", "Jaringan Sungai"]
+    ["sungai", "Jaringan Sungai"],
+    ["toponim_wanurejo", "Toponim Wanurejo"]
 ];
 
 function message(text, error = false) {
@@ -693,7 +696,17 @@ function emptyRow(body, text, columns) {
 
 function denyAccess() {
     authorized = false;
+    currentRole = null;
+    editingId = null;
     records = [];
+    $("dataForm").reset();
+    $("formError").textContent = "";
+    $("message").hidden = true;
+    $("message").textContent = "";
+    $("recordCount").textContent = "—";
+    $("tableInfo").textContent = "";
+    $("accountName").textContent = "";
+    $("accountRole").textContent = "";
     $("recordBody").replaceChildren();
     $("workspace").hidden = true;
     $("loading").hidden = true;
@@ -720,6 +733,8 @@ async function checkAccess(user = auth.currentUser) {
 
     if (
         profile.active !== true ||
+        !user.email ||
+        profile.email !== user.email ||
         !["admin", "super_admin"].includes(profile.role)
     ) {
         return null;
@@ -729,12 +744,34 @@ async function checkAccess(user = auth.currentUser) {
 }
 
 async function requireAccess() {
-    const profile = await checkAccess();
+    const user = auth.currentUser;
+    const version = sessionVersion;
+
+    if (!authorized || !user) {
+        throw new Error("Akses tidak diizinkan.");
+    }
+
+    const profile = await checkAccess(user);
+
+    if (version !== sessionVersion ||
+        auth.currentUser?.uid !== user.uid) {
+        throw new Error("Sesi telah berubah.");
+    }
 
     if (!profile) {
         denyAccess();
         throw new Error("Akses tidak diizinkan.");
     }
+
+    currentRole = profile.role;
+
+    $("accountRole").textContent =
+        currentRole === "super_admin"
+            ? "Super Admin"
+            : "Admin";
+
+    $("superLink").hidden =
+        currentRole !== "super_admin";
 
     return profile;
 }
@@ -873,7 +910,11 @@ function renderRecords() {
         remove.className = "danger";
         remove.onclick = () => removeRecord(item);
 
-        actions.append(edit, remove);
+        actions.append(edit);
+
+        if (currentRole === "super_admin") {
+            actions.append(remove);
+        }
 
     });
 
@@ -915,7 +956,15 @@ async function loadRecords() {
         $("recordCount").textContent = "—";
         emptyRow($("recordBody"), "Data gagal dimuat.", 6);
 
-        message("Gagal membaca data: " + error.message, true);
+        if (version !== sessionVersion) return;
+
+        if (error.code === "permission-denied") {
+            denyAccess();
+            return;
+        }
+
+        console.error("BHUMIWANU read:", error.code || "unknown");
+        message("Data gagal dimuat. Periksa koneksi dan hak akses.", true);
 
     }
 }
@@ -1015,7 +1064,7 @@ $("dataForm").addEventListener("submit", async event => {
     } catch (error) {
 
         $("formError").textContent =
-            "Gagal menyimpan: " + error.message;
+            "Data gagal disimpan. Periksa isian, koneksi, dan hak akses.";
 
     } finally {
 
@@ -1028,13 +1077,22 @@ $("dataForm").addEventListener("submit", async event => {
 
 async function removeRecord(item) {
 
+    if (!authorized ||
+        currentRole !== "super_admin") return;
+
     if (!confirm(`Hapus catatan "${item.title}"?`)) {
         return;
     }
 
     try {
 
-        await requireAccess();
+        const profile = await requireAccess();
+
+        if (profile.role !== "super_admin") {
+            renderRecords();
+            message("Penghapusan hanya diizinkan untuk Super Admin.", true);
+            return;
+        }
 
         await deleteDoc(
             doc(db, "internal_data", item.id)
@@ -1046,7 +1104,7 @@ async function removeRecord(item) {
 
     } catch (error) {
 
-        message("Gagal menghapus: " + error.message, true);
+        message("Data gagal dihapus. Periksa koneksi dan hak akses.", true);
 
     }
 }
@@ -1087,6 +1145,7 @@ onAuthStateChanged(auth, async user => {
         }
 
         authorized = true;
+        currentRole = profile.role;
 
         $("accountName").textContent =
             profile.name || user.displayName || user.email;

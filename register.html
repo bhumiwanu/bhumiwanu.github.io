@@ -367,7 +367,7 @@
                         <input type="password" id="password"
                             placeholder="Buat kata sandi"
                             autocomplete="new-password"
-                            minlength="6"
+                            minlength="12" maxlength="4096"
                             aria-describedby="passwordHint"
                             required>
 
@@ -379,7 +379,7 @@
                     </div>
 
                     <small class="hint" id="passwordHint">
-                        Minimal 6 karakter. Disarankan menggunakan
+                        Minimal 12 karakter, memuat huruf kapital, huruf kecil, angka, dan simbol. Gunakan
                         kata sandi yang panjang dan unik.
                     </small>
                 </div>
@@ -393,7 +393,7 @@
                         <input type="password" id="confirmPassword"
                             placeholder="Ulangi kata sandi"
                             autocomplete="new-password"
-                            minlength="6" required>
+                            minlength="12" maxlength="4096" required>
 
                         <button type="button" class="toggle"
                             data-toggle-password="confirmPassword"

@@ -720,6 +720,7 @@ const roleLabels = {
 
 let users = [];
 let currentUser = null;
+/* BHUMIWANU SECURITY V3 */
 let authorized = false;
 let busy = false;
 let sessionVersion = 0;
@@ -748,6 +749,11 @@ function denyAccess(text) {
     users = [];
 
     $("userTable").replaceChildren();
+    $("accountName").textContent = "";
+    $("message").textContent = "";
+    $("message").hidden = true;
+    $("tableInfo").textContent = "";
+    updateStatistics();
 
     $("loadingScreen").hidden = true;
     $("mainContent").hidden = true;
@@ -772,7 +778,10 @@ async function verifyAccess(user) {
     const profile = snapshot.data();
 
     return profile.role === "super_admin"
-        && profile.active === true;
+        && profile.active === true
+        && !!user.email
+        && profile.email === user.email
+        && auth.currentUser?.uid === user.uid;
 
 }
 
@@ -1182,7 +1191,21 @@ async function changeStatus(user) {
 
 async function saveChanges(uid, changes, successText) {
 
-    if (!authorized || busy) return;
+    if (!authorized || busy || !currentUser) return;
+
+    if (uid === currentUser.uid) return;
+
+    const keys = Object.keys(changes);
+
+    if (keys.length !== 1) return;
+
+    if (keys[0] === "role") {
+        if (!["admin", "user"].includes(changes.role)) return;
+    } else if (keys[0] === "active") {
+        if (typeof changes.active !== "boolean") return;
+    } else {
+        return;
+    }
 
     busy = true;
 
@@ -1202,6 +1225,18 @@ async function saveChanges(uid, changes, successText) {
 
             return;
 
+        }
+
+        const target = await getDocFromServer(
+            doc(db, "users", uid)
+        );
+
+        if (version !== sessionVersion || !authorized) return;
+
+        if (!target.exists() ||
+            target.data().role === "super_admin") {
+            notify("Akun tersebut tidak dapat diubah.", false);
+            return;
         }
 
         await updateDoc(

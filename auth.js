@@ -14,7 +14,7 @@ import {
     updateProfile,
     sendPasswordResetEmail,
     setPersistence,
-    browserLocalPersistence
+    browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 import {
@@ -217,10 +217,12 @@ function errorMessage(error) {
             "Email atau kata sandi tidak sesuai.",
 
         "auth/email-already-in-use":
-            "Email sudah terdaftar. Silakan login.",
+            "Registrasi tidak dapat diproses. Silakan masuk atau gunakan reset kata sandi.",
+
+        "auth/password-does-not-meet-requirements": "Kata sandi belum memenuhi persyaratan keamanan.",
 
         "auth/weak-password":
-            "Kata sandi minimal 6 karakter.",
+            "Kata sandi minimal 12 karakter.",
 
         "auth/network-request-failed":
             "Koneksi internet bermasalah.",
@@ -241,7 +243,7 @@ function errorMessage(error) {
             "Akun telah dinonaktifkan.",
 
         "permission-denied":
-            "Akses ditolak. Periksa Firestore Security Rules.",
+            "Anda tidak memiliki izin untuk melakukan tindakan ini.",
 
         "unavailable":
             "Database tidak dapat diakses. Periksa koneksi.",
@@ -260,7 +262,7 @@ function errorMessage(error) {
 
     };
 
-    console.error("BHUMIWANU Authentication:", error);
+    console.warn("Authentication request failed.");
 
     return messages[error.code] ||
         "Terjadi kesalahan. Silakan coba kembali.";
@@ -312,7 +314,7 @@ if (loginForm) {
 
             await setPersistence(
                 auth,
-                browserLocalPersistence
+                browserSessionPersistence
             );
 
             const result =
@@ -400,12 +402,30 @@ if (registerForm) {
 
         }
 
-        if (password.length < 6) {
+        if (password.length < 12) {
 
-            showMessage("Kata sandi minimal 6 karakter.");
+            showMessage("Kata sandi minimal 12 karakter.");
 
             return;
 
+        }
+
+        if (
+            password.length > 4096 ||
+            !/[A-Z]/.test(password) ||
+            !/[a-z]/.test(password) ||
+            !/[0-9]/.test(password) ||
+            !/[^\p{L}\p{N}\s]/u.test(password)
+        ) {
+            showMessage(
+                "Kata sandi wajib memuat huruf kapital, huruf kecil, angka, dan simbol."
+            );
+            return;
+        }
+
+        if (name.length > 100) {
+            showMessage("Nama maksimal 100 karakter.");
+            return;
         }
 
         if (password !== confirmPassword) {
